@@ -2,6 +2,12 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-04 — Live + indexing
+- exoticfreshfruitsllc.com and www connected to the Worker (www → apex 301). Nameservers moved from name.com to Cloudflare; old parking A records removed.
+- Search Console: sc-domain:exoticfreshfruitsllc.com verified by DNS TXT on the owner's Google account; /sitemap.xml submitted (first fetch showed "Couldn't fetch" — normal for a new property; Googlebot gets 200); homepage indexing requested.
+- IndexNow: all 46 sitemap URLs submitted (HTTP 202).
+- Live crawl: 46/46 sitemap URLs 200, titles ≤ 65, descriptions 110–160, canonicals correct.
+
 ## 2026-12-04 — Launch setup
 - Site built on a plain Cloudflare Worker: home (scroll-story hero), /shop + 3 category pages, 29 product pages (/fruit/<slug>), /wholesale (case list + quote form), /how-to-order, /shipping, /canada, /faq, /about, /contact, /guides.
 - Schema: GroceryStore (site-wide, Perrysburg OH address), WebSite, ItemList, Product + Offer on product pages, FAQPage on /faq and /wholesale, Article on guides, BreadcrumbList everywhere.
