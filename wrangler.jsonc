@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "exoticfreshfruitsllc",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": false },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "exoticfreshfruitsllc", "database_id": "84a35cde-5e88-4432-b25d-58876ab61649", "migrations_dir": "migrations" }
+  ],
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "SALES_EMAIL": "sales@exoticfreshfruitsllc.com",
+    "EMAIL_FROM": "Exotic Fresh Fruits <orders@exoticfreshfruitsllc.com>"
+  },
+  "observability": { "enabled": true }
+}

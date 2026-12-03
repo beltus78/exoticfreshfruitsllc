@@ -1,0 +1,76 @@
+import { esc } from "./html";
+import { PROMISES, SITE, addressLine } from "./site";
+
+/** Tiny markdown: ## / ### headings, "- " lists, blank-line paragraphs, **bold**, [text](/link). */
+export function md(src: string) {
+  const inline = (s: string) =>
+    esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, t, h) => `<a href="${h}">${t}</a>`);
+  const out: string[] = [];
+  let list: string[] = [];
+  const flush = () => { if (list.length) { out.push(`<ul>${list.map((l) => `<li>${inline(l)}</li>`).join("")}</ul>`); list = []; } };
+  let para: string[] = [];
+  const flushP = () => { if (para.length) { out.push(`<p>${inline(para.join(" "))}</p>`); para = []; } };
+  for (const block of src.trim().split(/\n\s*\n/)) {
+    for (const line of block.split("\n")) {
+      const t = line.trim();
+      if (t.startsWith("- ")) { flushP(); list.push(t.slice(2)); continue; }
+      flush();
+      if (t.startsWith("### ")) { flushP(); out.push(`<h3>${inline(t.slice(4))}</h3>`); }
+      else if (t.startsWith("## ")) { flushP(); out.push(`<h2>${inline(t.slice(3))}</h2>`); }
+      else if (t) para.push(t);
+    }
+    flush(); flushP();
+  }
+  return out.join("\n");
+}
+
+export const FAQ: [string, string][] = [
+  ["Where do you deliver?", `Home delivery goes to the lower 48 US states, Washington DC and every Canadian province and territory we can reach by courier. We don't deliver to Alaska, Hawaii or P.O. boxes. Wholesale orders ship by refrigerated freight across the US and Canada.`],
+  ["How much is shipping?", `Shipping depends on where you are and how much you order, so we quote it after you place your order. Within ${PROMISES.replyHours} we email your final total — fruit plus shipping — together with payment instructions. Nothing is charged before you agree to the total.`],
+  ["How is the fruit kept fresh?", `Orders are packed in insulated boxes with cold packs at our warehouse in ${PROMISES.shipsFrom} and ${PROMISES.shipping}.`],
+  ["How do I pay?", `We accept Zelle, Chime, Apple Pay, Cash App and bank transfer. After you order we email your total and the payment details. Your fruit ships once payment arrives. We never ask for card numbers on this site.`],
+  ["Can I order from Canada?", `Yes. Exotic Fresh Fruits ships both home and wholesale orders to Canada. Prices are in US dollars (we show an approximate CAD price for reference). Your quote includes shipping and the import paperwork for fresh produce. See [ordering from Canada](/canada).`],
+  ["Do you sell wholesale?", `Yes — grocery stores, restaurants, juice bars, caterers, hotels and resellers can buy by the case or pallet. The minimum wholesale order is $${PROMISES.wholesaleMinUsd.toLocaleString("en-US")}. See [wholesale](/wholesale) for case prices and the quote form.`],
+  ["Why do prices say \"from\" on wholesale?", `Produce prices move with the season, the origin and the quality grade. The case price shown is where prices start; we confirm the exact price in your quote before you pay.`],
+  ["What if fruit arrives damaged?", `Email us at ${SITE.email} within 24 hours of delivery with your order number and photos of the box and the fruit. We'll make it right with a replacement or a refund for the affected items.`],
+  ["Is exotic fruit ripe when it arrives?", `Some fruit arrives ready to eat (berries, lychee, mangosteen, rambutan). Others — like papaya, soursop, mangoes and bananas — are shipped slightly firm so they survive the trip and finish ripening in your kitchen. Each product page explains how to tell when it's ready.`],
+  ["Can I send fruit as a gift?", `Yes. Choose any fruit box or gift basket, enter the recipient's address at checkout and add a gift message.`],
+];
+
+export const TERMS = `
+## Who we are
+This website is operated by ${SITE.company}, ${addressLine()}, USA. Email: ${SITE.email}.
+
+## Orders and prices
+Prices are in US dollars. Placing an order is a request to buy: within ${PROMISES.replyHours} we email you the final total including shipping, and the order is confirmed when you accept that total and pay. Fresh produce prices and availability change with the season; if an item is unavailable we will tell you before you pay and offer a substitute or remove it.
+
+## Payment
+We accept Zelle, Chime, Apple Pay, Cash App and bank transfer (ACH or wire). Payment details are sent only by email from ${SITE.email}. Orders are held for ${PROMISES.holdHours} hours while payment arrives.
+
+## Delivery
+We deliver to the lower 48 US states, Washington DC and Canada. Risk passes to you on delivery. Please make sure someone can bring the box inside promptly — fresh fruit should not be left outside in heat or frost.
+
+## Damaged or missing fruit
+Contact us within 24 hours of delivery with photos. We replace or refund affected items. Because fruit is perishable, we can't accept returns of fruit that arrived in good condition.
+
+## Wholesale
+Wholesale orders have a minimum value of $${PROMISES.wholesaleMinUsd.toLocaleString("en-US")}. Case prices shown on the website are starting prices; the price, pack, count and delivery date in your written quote apply. Canadian wholesale buyers are responsible for import requirements agreed in the quote.
+
+## Contact
+Questions about these terms: ${SITE.email}.`;
+
+export const PRIVACY = `
+## What we collect
+When you order or contact us we collect your name, email, phone number and delivery address, and the details of your order or request.
+
+## Why
+Only to quote, deliver and support your order, answer your messages and keep the records the law requires. We don't sell your data.
+
+## Where it is stored
+Order data is stored securely with our hosting provider (Cloudflare) and in our email account. We keep order records for as long as tax and accounting rules require.
+
+## Your choices
+Email ${SITE.email} to see, correct or delete your data.
+
+## Cookies
+We use one small cookie to remember whether you want prices in USD or CAD, and your browser's local storage for your cart. No advertising cookies.`;
