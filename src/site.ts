@@ -24,7 +24,7 @@ export const addressLine = () => `${SITE.street}, ${SITE.city}, ${SITE.region} $
 export const PROMISES = {
   wholesaleMinUsd: 1000, // minimum wholesale order value
   shipsFrom: "Perrysburg, Ohio",
-  shipping: "packed cold and shipped overnight or 2-day, depending on distance",
+  shipping: "shipped with the carrier service that suits the distance",
   replyHours: "one business day", // we reply to every order with the final total within this time
   holdHours: 48, // an order is held this long while payment arrives
 };

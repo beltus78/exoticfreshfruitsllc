@@ -29,7 +29,10 @@ const cookieOf = (req: Request, k: string) => req.headers.get("cookie")?.match(n
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
-    if (url.hostname.startsWith("www.")) { url.hostname = url.hostname.slice(4); return Response.redirect(url.toString(), 301); }
+    // One 301 from http:// and/or www. to the canonical https apex (local dev hosts are left alone).
+    if (url.hostname.endsWith("exoticfreshfruitsllc.com") && (url.protocol === "http:" || url.hostname.startsWith("www."))) {
+      return new Response(null, { status: 301, headers: { location: `https://exoticfreshfruitsllc.com${url.pathname}${url.search}` } });
+    }
     const path = url.pathname;
     if (path.length > 1 && path.endsWith("/")) return Response.redirect(new URL(path.replace(/\/+$/, "") + url.search, url).toString(), 301);
     setVerify({ google: env.GOOGLE_SITE_VERIFICATION, bing: env.BING_SITE_VERIFICATION });

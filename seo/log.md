@@ -2,6 +2,12 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-05 — Daily site check
+- Checks: `npm run check` passes; local (wrangler dev) and live crawl of all 47 sitemap URLs — 200, one H1, titles ≤ 65 and unique, descriptions 110–160, canonicals correct, OG tags, JSON-LD valid (Product always with Offer), no broken internal links/images, alt text present, no mixed content. /cart, /thanks, /terms, /privacy noindex as intended. robots.txt + sitemap OK. Live: HSTS, nosniff, X-Frame-Options present; www → apex single 301; TLS valid to 2027-01-03 (Cloudflare auto-renews).
+- Fixed: delivery-time promise removed ("shipped overnight or 2-day") from `PROMISES.shipping` (shown on /shipping and the /faq answer + FAQPage schema) and from the /shipping meta description — the site must not publish delivery times. This also fixed the doubled "packed cold … packed cold" sentence on /shipping and /faq.
+- Fixed: kiwi blurb "packed with vitamin C" (nutrition/health-style claim) → "Bright green flesh in a fuzzy brown skin." (/fruit/kiwi, /shop, /shop/everyday-fruit).
+- Fixed: http:// requests returned 200 instead of redirecting. The Worker now sends http:// and www. to https://exoticfreshfruitsllc.com in one 301.
+
 ## 2026-12-04 — New guide: exotic fruit gift boxes for the holidays
 - Added /guides/exotic-fruit-gift-box-holiday-guide ("Exotic Fruit Gift Box Guide: Holiday Fruit Gifts That Wow", ~1,100 words). Main keyword: "exotic fruit gift box"; secondary: holiday/Christmas fruit gift, tropical fruit gift basket.
 - Search Console: SC not available via connector (site launched today) — topic picked from keyword research and the season.

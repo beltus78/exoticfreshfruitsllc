@@ -117,7 +117,7 @@ export const PRODUCTS: Product[] = [
     eat: "Rinse gently just before eating. Great with yogurt or in cobblers.",
     keep: "Refrigerate unwashed and eat within 2–3 days." },
   { slug: "kiwi", name: "Kiwifruit", cat: "everyday-fruit", img: "kiwi", pack: "2 lb (about 8–10 fruits)", price: 6.99, origin: "Chile, Italy or California", season: "All year",
-    blurb: "Bright green flesh packed with vitamin C.",
+    blurb: "Bright green flesh in a fuzzy brown skin.",
     taste: "Tangy-sweet and juicy with tiny crunchy seeds.",
     eat: "Halve and scoop with a spoon, or peel and slice. The fuzzy skin is edible too.",
     keep: "Ripen at room temperature until it yields slightly, then refrigerate up to 2 weeks." },

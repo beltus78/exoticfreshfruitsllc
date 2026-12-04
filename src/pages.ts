@@ -245,7 +245,7 @@ We never ask for card numbers, passwords or one-time codes. If someone contacts 
 ## Wholesale orders
 Stores and restaurants use the [wholesale quote form](/wholesale). Minimum order ${MIN}.`)}`);
 
-export const shipping = () => info("/shipping", "Fruit Delivery Across the US & Canada", "How Exotic Fresh Fruits delivers: packed cold in insulated boxes in Perrysburg, Ohio and shipped overnight or 2-day across the lower 48 states and Canada.", "Delivery across the US & Canada",
+export const shipping = () => info("/shipping", "Fruit Delivery Across the US & Canada", "How Exotic Fresh Fruits delivers: packed cold in insulated boxes in Perrysburg, Ohio and shipped across the lower 48 states, DC and Canada.", "Delivery across the US & Canada",
   md(`
 ## Where we deliver
 - **United States:** the lower 48 states and Washington DC.
