@@ -7,6 +7,7 @@ Every SEO change goes here (newest first): date, what changed, why.
 - Fixed: delivery-time promise removed ("shipped overnight or 2-day") from `PROMISES.shipping` (shown on /shipping and the /faq answer + FAQPage schema) and from the /shipping meta description — the site must not publish delivery times. This also fixed the doubled "packed cold … packed cold" sentence on /shipping and /faq.
 - Fixed: kiwi blurb "packed with vitamin C" (nutrition/health-style claim) → "Bright green flesh in a fuzzy brown skin." (/fruit/kiwi, /shop, /shop/everyday-fruit).
 - Fixed: http:// requests returned 200 instead of redirecting. The Worker now sends http:// and www. to https://exoticfreshfruitsllc.com in one 301.
+- IndexNow: full sitemap submitted 2026-12-05 (47 URLs, HTTP 200).
 
 ## 2026-12-04 — New guide: exotic fruit gift boxes for the holidays
 - Added /guides/exotic-fruit-gift-box-holiday-guide ("Exotic Fruit Gift Box Guide: Holiday Fruit Gifts That Wow", ~1,100 words). Main keyword: "exotic fruit gift box"; secondary: holiday/Christmas fruit gift, tropical fruit gift basket.
