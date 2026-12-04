@@ -2,6 +2,13 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-04 — New guide: exotic fruit gift boxes for the holidays
+- Added /guides/exotic-fruit-gift-box-holiday-guide ("Exotic Fruit Gift Box Guide: Holiday Fruit Gifts That Wow", ~1,100 words). Main keyword: "exotic fruit gift box"; secondary: holiday/Christmas fruit gift, tropical fruit gift basket.
+- Search Console: SC not available via connector (site launched today) — topic picked from keyword research and the season.
+- Competitor findings: Google results for "exotic fruit gift box christmas" are dominated by marketplaces and big gift-basket retailers (Goldbelly listings, 1-800-Flowers, Food Network roundups, Sam's Club/Walmart tropical boxes) and a European exotic-fruit shop. They are product listings, not buying guides — none explains box vs basket, which exotic fruits travel well in winter, ripening on arrival or gift-message tips. That is the gap this guide fills.
+- Internal links (6): /shop/fruit-boxes, /fruit/tropical-discovery-box-medium, /fruit/exotic-fruit-gift-basket, /guides/what-is-mangosteen-and-how-to-eat-it, /guides/rambutan-vs-lychee-vs-longan, /how-to-order. No prices, shipping fees, delivery times or health claims.
+- Ideas for next time: Lunar New Year fruit gifts (late Jan/Feb), "exotic fruit delivery" city/state pages (New York, Chicago, Toronto), soursop and passion fruit how-to guides, corporate fruit gifts (wholesale angle), juice bar wholesale fruit buying guide.
+
 ## 2026-12-04 — Live + indexing
 - exoticfreshfruitsllc.com and www connected to the Worker (www → apex 301). Nameservers moved from name.com to Cloudflare; old parking A records removed.
 - Search Console: sc-domain:exoticfreshfruitsllc.com verified by DNS TXT on the owner's Google account; /sitemap.xml submitted (first fetch showed "Couldn't fetch" — normal for a new property; Googlebot gets 200); homepage indexing requested.

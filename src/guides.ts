@@ -147,5 +147,87 @@ Produce is priced by the market. The same case can cost more at the start of a s
 ## Ordering wholesale from Exotic Fresh Fruits
 Our minimum wholesale order is $1,000. Choose your cases on the [wholesale page](/wholesale), send the quote request, and we reply with prices, availability and a delivery date for anywhere in the US or Canada. Canadian buyers: see [ordering from Canada](/canada).`,
   },
+  {
+    slug: "exotic-fruit-gift-box-holiday-guide",
+    title: "Exotic Fruit Gift Box Guide: Holiday Fruit Gifts That Wow",
+    description: "How to choose an exotic fruit gift box for the holidays: which box suits whom, fruits that travel well, gift message tips and how to order for the US or Canada.",
+    published: "2026-12-04",
+    img: "basket",
+    body: `
+A box of exotic fruit is one of the few holiday gifts that nobody already owns. It's colorful, it gets opened the day it arrives, and it usually starts a conversation: "What is this purple one, and how do I eat it?" This guide walks you through choosing the right exotic fruit gift box, picking fruit that travels well in winter, writing the gift message and placing the order so the box reaches the right door.
+
+## Why exotic fruit makes a good holiday gift
+Most fruit gifts in December are pears, apples and oranges. They're lovely, but they're familiar. An exotic fruit box gives the recipient something they probably can't find at their local store: mangosteen, rambutan, dragon fruit, passion fruit, lychee and other tropical fruit, packed together in one box.
+
+It also works for people who are hard to shop for:
+- **The person who has everything.** Fruit is used up, not stored in a closet.
+- **Food lovers and home cooks.** Passion fruit, guava and star fruit turn an ordinary dessert into a holiday one.
+- **Families with kids.** Opening a rambutan or scooping out a dragon fruit is an activity as much as a snack.
+- **Clients and teams.** A large box or basket can be shared around an office.
+
+## Box or basket: which one should you send?
+We offer two styles of fruit gift, and they suit different people. You can see them all on our [fruit boxes and gift baskets page](/shop/fruit-boxes).
+
+### Tropical discovery boxes
+A discovery box is a seasonal mix of exotic fruit chosen for variety. It's the best pick when the goal is tasting as many new fruits as possible.
+- **Small discovery box:** a first taste of the tropics for one person or a couple.
+- **[Medium discovery box](/fruit/tropical-discovery-box-medium):** enough to share with a family over the holidays.
+- **Large discovery box:** the full tour, ideal for parties, offices and fruit fans.
+
+### Gift baskets
+A gift basket is hand-packed to look good the moment it's opened, with your gift message inside.
+- **[Exotic fruit gift basket](/fruit/exotic-fruit-gift-basket):** colorful and easy to place on a table or kitchen counter.
+- **Large gift basket:** a showpiece for a family gathering, a thank-you to a host or a client gift.
+
+### The most generous option
+For a once-a-year gift — parents, a mentor, your best client — the deluxe exotic collection brings together 25 or more varieties, including premium fruit.
+
+**A quick rule:** choose a box when the recipient is curious about food, and a basket when presentation matters most.
+
+## Fruits that travel well in winter
+Every box is packed in insulated packaging with cold packs, but some fruits handle a winter trip better than others. That matters if you're choosing single fruits to add to a gift.
+
+- **Dragon fruit:** a thick skin protects the flesh. It arrives looking as dramatic as it does in photos. A ripe one gives slightly to a gentle press.
+- **Passion fruit:** the hard shell is built for travel, and wrinkles mean it's ready, not damaged.
+- **Rambutan, lychee and longan:** small, sturdy and fun to peel. If the recipient hasn't met them before, share [rambutan vs lychee vs longan](/guides/rambutan-vs-lychee-vs-longan).
+- **Mangosteen:** the "queen of fruits" is a natural centerpiece. See [how to eat mangosteen](/guides/what-is-mangosteen-and-how-to-eat-it).
+- **Papaya, soursop and mangoes:** often packed slightly underripe so they survive the trip and finish ripening on the counter. Mention this in your gift message so nobody cuts them too early.
+
+Large or strong-smelling fruit such as durian and jackfruit is better as a gift for an adventurous eater who knows what they're getting — not as a surprise for a host.
+
+## How to write the gift message
+At checkout, tick "This is a gift" and add a short message. A few ideas that work:
+- Name the occasion and the sender clearly, so the recipient knows who to thank.
+- Add one practical line, such as "Some fruit may need a day or two on the counter to ripen."
+- Suggest a fruit to try first. "Start with the purple one — press it with your thumbs" turns the box into a little game.
+- Keep it short. The fruit is the star.
+
+## Ordering tips for holiday fruit gifts
+A little planning makes the difference between a gift that delights and one that waits on a cold porch.
+
+### Check the address before you order
+We deliver to the lower 48 US states, Washington DC and Canada. We can't ship to Alaska, Hawaii, P.O. boxes or freight forwarders. Use a street address where someone can bring the box inside soon after it arrives. For an office, check the recipient will be there and not on holiday leave.
+
+### Order early in December
+Holiday weeks are busy for carriers everywhere. Ordering early gives you time to receive your total, pay and let the box ship on a normal shipping day. If you need the gift around a particular date, add it to the order notes — our reply with your total tells you when we can ship.
+
+### Understand how payment works
+There's no card checkout. You place the order, we email your final total including shipping within one business day, and you pay by Zelle, Chime, Apple Pay, Cash App or bank transfer. The box is packed once payment arrives. Read [how to order and pay](/how-to-order) for the full steps.
+
+### Sending a gift to Canada
+Canadian recipients get the same boxes and baskets. Prices are charged in US dollars, with an approximate Canadian-dollar figure shown on the site. Shipping and any import paperwork are covered in the quote we email you.
+
+### Tell the recipient to unpack right away
+Fruit should come out of the box and into the fridge or fruit bowl soon after delivery. A quick text — "a cold box is on its way, please bring it in" — avoids a box sitting outside overnight. If anything arrives damaged, email us within 24 hours of delivery with photos and the order number.
+
+## Ideas beyond Christmas
+The same boxes work all winter: New Year's parties, Lunar New Year (when fruit gifts are a long tradition in many families), Valentine's Day, birthdays and thank-you gifts. Because contents change with the season, a box sent in January won't look exactly like one sent in December — which keeps repeat gifts interesting.
+
+## Gifts for a whole team or customer list?
+Sending fruit to many addresses, or stocking a store, café or hotel with exotic fruit for the season? Businesses can request a wholesale quote by the case — use the Wholesale link at the top of any page.
+
+## Send an exotic fruit gift box today
+Browse every [fruit box and gift basket](/shop/fruit-boxes), add your gift message at checkout and we'll take care of the packing. Prefer to build your own mix? Start from the full range of exotic fruit.`,
+  },
 ];
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));
