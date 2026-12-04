@@ -23,7 +23,7 @@ Wholesale: customer picks cases (estimate at "from" prices, minimum $1,000) → 
 - Zone exoticfreshfruitsllc.com on Cloudflare (nameservers betty/rayden.ns.cloudflare.com, set at name.com).
 - Worker `exoticfreshfruitsllc` builds from `beltus78/exoticfreshfruitsllc` `main` (deploy command `npx wrangler deploy`); custom domains exoticfreshfruitsllc.com + www.
 - D1 `exoticfreshfruitsllc` (id 84a35cde-5e88-4432-b25d-58876ab61649).
-- Email Routing: sales@ forwards to the Cloudflare account owner's inbox (change the destination to the client's inbox when they have one). Email Sending onboarded: the site sends from orders@.
+- All site emails go to sales@exoticfreshfruitsllc.com only. The sales@ mailbox is being created; until it exists, orders, quotes and messages are still saved in D1 (see below). When it exists, point the domain's MX records to its mail provider. Email Sending onboarded: the site sends from orders@.
 - Search Console verified (DNS TXT — keep it), sitemap submitted.
 
 ## See orders
