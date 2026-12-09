@@ -56,7 +56,7 @@ export function layout(pg: Page) {
   const nav: [string, string][] = [["/shop", "Shop all"], ["/shop/exotic-fruit", "Exotic fruit"], ["/shop/fruit-boxes", "Boxes & gifts"], ["/wholesale", "Wholesale"], ["/shipping", "Delivery"], ["/guides", "Fruit guides"]];
   const other = pg.cur === "USD" ? "CAD" : "USD";
   const phone = shown(SITE.phone), wa = shown(SITE.whatsapp);
-  return `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script async src="https://www.googletagmanager.com/gtag/js?id=G-TWK3D5W4EF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TWK3D5W4EF');</script>
 <title>${esc(title)}</title><meta name="description" content="${esc(d)}">
 ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="canonical" href="${url}">`}
 <meta property="og:site_name" content="${SITE.name}"><meta property="og:type" content="${pg.ogType ?? "website"}"><meta property="og:title" content="${esc(title)}">
