@@ -11,14 +11,21 @@ export const GUIDES: Guide[] = [
   {
     slug: "what-is-mangosteen-and-how-to-eat-it",
     title: "What Is Mangosteen? Taste, How to Eat It & How to Pick One",
-    description: "Mangosteen explained: what the queen of fruits tastes like, how to open it without staining, how to choose a ripe one and how long it keeps.",
+    description: "Mangosteen explained: what the queen of fruits tastes like, when it is in season, how to open it without staining, how to pick a ripe one and how long it keeps.",
     published: "2026-12-04",
+    updated: "2026-12-09",
     img: "mangosteen",
     body: `
 Mangosteen is a small, round tropical fruit with a thick purple shell and a green cap. Inside are soft, snow-white segments arranged like the cloves of a garlic bulb. It is often called the "queen of fruits", and once you taste one it's easy to see why.
 
 ## What does mangosteen taste like?
 The flavor is sweet and gently tangy. Most people describe it as a mix of peach, lychee, pineapple and a hint of vanilla. The texture is soft and juicy — it melts rather than crunches.
+
+### Is mangosteen sweet?
+Yes. A ripe mangosteen is clearly sweet, balanced by a light, fresh acidity, so it never tastes sugary or heavy. Fruit that tastes sharp or sour was usually picked too early; fruit with dry, yellowish or translucent segments is past its best.
+
+### Mangosteen vs lychee and longan
+If you like lychee or longan you will probably love mangosteen. All three have white, juicy flesh, but mangosteen is softer and more delicate, with more tang and a peachy note. Lychee is more floral and longan milder and muskier — see [rambutan vs lychee vs longan](/guides/rambutan-vs-lychee-vs-longan) for a side-by-side.
 
 ## How to open a mangosteen
 - Hold the fruit with the green cap facing up.
@@ -32,6 +39,14 @@ Tip: the purple juice in the shell stains fabric and cutting boards, so open man
 Look for a deep, even purple shell and a fresh-looking green cap. The shell should give slightly when you press it. A rock-hard shell usually means an old, dried-out fruit. A small yellow drip of resin on the outside is normal.
 
 Fun fact: count the petal-like bumps on the bottom of the fruit — the number usually matches the number of white segments inside.
+
+## When is mangosteen in season?
+Mangosteen is a seasonal fruit, and the supply moves around the world during the year:
+- **Thailand and Southeast Asia:** the main harvest runs roughly from late spring through summer.
+- **Mexico, Central America and Puerto Rico:** fruit comes mostly in summer and fall.
+- **Winter and early spring:** supply is smaller, so availability can change from week to week.
+
+That is why our [mangosteen](/fruit/mangosteen) is sourced from Thailand, Mexico or Puerto Rico depending on the time of year, with the best supply from spring to fall. If it is out of stock, a [tropical discovery box](/shop/fruit-boxes) is a good way to try other exotic fruit in the meantime.
 
 ## How long does mangosteen keep?
 Eat mangosteens within three or four days. Keep them at room temperature for a day or two, or refrigerate to slow them down. Don't freeze whole fruit — the shell hardens and the flesh turns mushy.
@@ -83,6 +98,7 @@ Eat the flesh only. The seeds and the shells of all three fruits are not eaten.`
     title: "How to Tell If a Dragon Fruit Is Ripe (and How to Cut It)",
     description: "Learn how to pick a ripe dragon fruit by color, feel and leaves, how to cut and eat it, and the difference between white, red and yellow pitaya.",
     published: "2026-12-04",
+    updated: "2026-12-09",
     img: "dragon-fruit",
     body: `
 Dragon fruit — also called pitaya or pitahaya — is the fruit of a climbing cactus. The bright pink skin with green "scales" looks dramatic, but picking a good one is simple once you know what to look for.
@@ -93,6 +109,21 @@ Dragon fruit — also called pitaya or pitahaya — is the fruit of a climbing c
 - **Leaves:** the tips of the green scales start to dry and brown a little. Completely shriveled scales mean an old fruit.
 
 An under-ripe dragon fruit will soften at room temperature over a day or two.
+
+## Dragon fruit ripeness chart
+- **Not ready:** dull or greenish skin, very firm, bright green scales. Leave it at room temperature for a day or two.
+- **Ripe:** bright, even pink (or yellow) skin, gives slightly to gentle pressure, scale tips just starting to dry. Eat now or refrigerate.
+- **Very ripe:** softer, a few small dark spots, scales drier. Eat today — great for smoothies.
+- **Gone bad:** see the signs below.
+
+## How to tell if a dragon fruit is bad
+- The skin has large brown or black patches, or it is wrinkled and shriveled.
+- It feels mushy, or the skin breaks when you press it.
+- It smells sour, fermented or moldy instead of fresh and faintly sweet.
+- Inside, the flesh is brown, gray, slimy or watery instead of white, magenta or pink. If the flesh looks dull and tastes off, throw it out.
+- There is any mold on the skin or flesh.
+
+When in doubt, leave it out — dragon fruit is mild, so a bad one is easy to taste.
 
 ## How to cut a dragon fruit
 - Cut it in half lengthwise with a sharp knife.
@@ -106,10 +137,13 @@ The small black seeds are edible, like kiwi seeds. The skin is not eaten.
 - **Red-fleshed (pink skin):** deeper flavor and a stunning magenta color that stains.
 - **Yellow (yellow skin, white flesh):** usually the sweetest of the three.
 
+### How to tell if yellow dragon fruit is ripe
+Yellow dragon fruit is smaller, with bumps instead of big scales. It is ripe when the skin is a deep, even golden yellow with no green left, the fruit gives slightly when pressed. Green-tinged yellow fruit needs a few more days at room temperature.
+
 ## How to store dragon fruit
 Keep ripe dragon fruit in the fridge and eat it within a few days. Wrap cut fruit tightly and eat it within a day.
 
-[Order dragon fruit](/fruit/dragon-fruit) or browse all [exotic fruit](/shop/exotic-fruit).`,
+[Order dragon fruit](/fruit/dragon-fruit), browse all [exotic fruit](/shop/exotic-fruit), or try it in a [tropical discovery box](/shop/fruit-boxes). Curious about other tropical fruit? Read [what mangosteen tastes like](/guides/what-is-mangosteen-and-how-to-eat-it).`,
   },
   {
     slug: "wholesale-produce-case-sizes-and-pallet-counts",

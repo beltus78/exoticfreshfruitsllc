@@ -82,7 +82,7 @@ ${flies.map(([i, im, name, pos]) => `<div class="fly-pos" style="${pos}"><a clas
 }
 
 // ---------------- shop ----------------
-const shopBody = (cur: Cur, items: Product[], active: string, h1: string, intro: string) => `
+const shopBody = (cur: Cur, items: Product[], active: string, h1: string, intro: string, more = "") => `
 <section class="page-h"><div class="wrap">${crumbs(active ? [["/shop", "Shop"], [`/shop/${active}`, CAT_BY.get(active)!.name]] : [["/shop", "Shop"]])}
 <h1 class="h1">${esc(h1)}</h1><p class="lead">${esc(intro)}</p>
 <nav class="pills" aria-label="Categories"><a href="/shop"${active ? "" : ' aria-current="page"'}>All</a>${CATS.map((c) => `<a href="/shop/${c.slug}"${active === c.slug ? ' aria-current="page"' : ""}>${esc(c.short)}</a>`).join("")}<a href="/wholesale">Wholesale</a></nav></div></section>
@@ -91,7 +91,7 @@ const shopBody = (cur: Cur, items: Product[], active: string, h1: string, intro:
 <label><span class="sr">Sort</span><select name="sort"><option value="">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label><output data-count-out></output></form>
 <div class="grid" data-list>${items.map((p, i) => card(p, cur, i < 4)).join("")}</div><p data-empty hidden class="lead">No fruit matches that search.</p>
 <p class="note">Prices in US dollars${cur === "CAD" ? ` (CAD shown at about ${CAD_RATE} for reference)` : ""}. Shipping is quoted by email after you order — <a href="/how-to-order">how it works</a>.</p>
-</div></section>`;
+</div></section>${more ? `<section class="sec tight"><div class="wrap narrow prose">${md(more)}</div></section>` : ""}`;
 
 export function shop(cur: Cur): P {
   return {
@@ -107,7 +107,7 @@ export function category(cur: Cur, slug: string): P | null {
   return {
     path: `/shop/${slug}`, title: c.title, rawTitle: true, description: c.intro,
     jsonLd: [listLd(c.name, items), crumbLd([["/shop", "Shop"], [`/shop/${slug}`, c.name]])], scriptData: { catalog: catalogData() },
-    body: shopBody(cur, items, slug, c.name, c.intro),
+    body: shopBody(cur, items, slug, c.name, c.intro, c.more),
   };
 }
 

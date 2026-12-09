@@ -2,6 +2,14 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-09 — Quick wins from first Search Console data
+- Source: Search Console (now connected in Windsor.ai), Dec 4–7: 394 impressions, 2 clicks, avg position ~29. Mangosteen guide 159 impressions (pos 31), dragon fruit guide 99 (pos 22).
+- /guides/what-is-mangosteen-and-how-to-eat-it: added "Is mangosteen sweet?", "Mangosteen vs lychee and longan" and "When is mangosteen in season?" (queries: mangosteen flavor/sweet/season); description mentions season; updated 2026-12-09.
+- /guides/how-to-tell-if-dragon-fruit-is-ripe: added a ripeness chart (list), "How to tell if a dragon fruit is bad" and a yellow dragon fruit section (queries: dragon fruit bad, ripeness chart, yellow dragon fruit ripe); links to /shop/fruit-boxes and the mangosteen guide; updated 2026-12-09.
+- /shop/fruit-boxes: new text under the grid ("Send fruit online as a gift", "Which fruit box should I choose?") for "send fruits online" (pos 6.5) and "order fruit box" (pos 11); links each box, the holiday gift guide, /how-to-order and /wholesale. Categories can now carry optional `more` text (src/catalog.ts).
+- CONTENT_UPDATED bumped to 2026-12-09 (/shop/fruit-boxes changed; /shipping, /faq and /fruit/kiwi changed Dec 5).
+- No prices, shipping fees, delivery times or health claims added.
+
 ## 2026-12-05 — Daily site check
 - Checks: `npm run check` passes; local (wrangler dev) and live crawl of all 47 sitemap URLs — 200, one H1, titles ≤ 65 and unique, descriptions 110–160, canonicals correct, OG tags, JSON-LD valid (Product always with Offer), no broken internal links/images, alt text present, no mixed content. /cart, /thanks, /terms, /privacy noindex as intended. robots.txt + sitemap OK. Live: HSTS, nosniff, X-Frame-Options present; www → apex single 301; TLS valid to 2027-01-03 (Cloudflare auto-renews).
 - Fixed: delivery-time promise removed ("shipped overnight or 2-day") from `PROMISES.shipping` (shown on /shipping and the /faq answer + FAQPage schema) and from the /shipping meta description — the site must not publish delivery times. This also fixed the doubled "packed cold … packed cold" sentence on /shipping and /faq.
