@@ -112,6 +112,42 @@ export function category(cur: Cur, slug: string): P | null {
 }
 
 // ---------------- product ----------------
+/** Guide that explains a product (internal link on the product page). */
+const PRODUCT_GUIDE: Record<string, string> = {
+  mangosteen: "what-is-mangosteen-and-how-to-eat-it", rambutan: "rambutan-vs-lychee-vs-longan", lychee: "rambutan-vs-lychee-vs-longan", longan: "rambutan-vs-lychee-vs-longan",
+  "dragon-fruit": "how-to-tell-if-dragon-fruit-is-ripe",
+};
+/** Wholesale case(s) that match a retail product. */
+const PRODUCT_CASES: Record<string, string[]> = {
+  bananas: ["bananas-green", "bananas-yellow"], strawberries: ["strawberries"], blueberries: ["blueberries-peru", "blueberries-mexico"], blackberries: ["blackberries"],
+  "valencia-oranges": ["oranges-valencia"], lemons: ["lemons"], limes: ["limes"], cantaloupe: ["cantaloupes"], "red-delicious-apples": ["apples-red-delicious"],
+  "ataulfo-mangoes": ["mangoes-tommy-atkins"], kiwi: ["kiwifruit"],
+};
+/** "Buy … online" text under the product: where we deliver, how ordering works, related guide and wholesale link. */
+function productMore(p: Product): string {
+  const box = p.cat === "fruit-boxes";
+  const g = GUIDE_BY.get(box ? "exotic-fruit-gift-box-holiday-guide" : PRODUCT_GUIDE[p.slug] ?? "");
+  const cases = (PRODUCT_CASES[p.slug] ?? []).map((s) => CASES.find((c) => c.slug === s)).filter((c) => c !== undefined);
+  const wholesale = cases.length
+    ? `## ${p.name} wholesale
+Buying for a store, restaurant, juice bar or office? We also sell ${cases.map((c) => `${c.name.toLowerCase()} (${c.pack})`).join(" and ")} by the case and pallet. The wholesale minimum is ${MIN} — see [wholesale case prices](/wholesale) and our guide to [case sizes and pallet counts](/guides/wholesale-produce-case-sizes-and-pallet-counts).`
+    : box ? `## Fruit boxes for teams and events
+Ordering several boxes for staff, clients or an event? Tell us how many on the [wholesale quote form](/wholesale) or [contact us](/contact).`
+    : `## Buying for a business?
+Restaurants, juice bars and stores can ask about ${p.name.toLowerCase()} and other exotic fruit by the case on our [wholesale page](/wholesale) (minimum order ${MIN}).`;
+  return md(`
+## ${box ? `Order the ${p.name.toLowerCase()} online` : `Buy ${p.name.toLowerCase()} online`}
+Order ${box ? "this box" : p.name.toLowerCase()} (${p.pack}) here for delivery to homes in the lower 48 US states, Washington DC and across Canada (no Alaska, Hawaii or P.O. boxes). ${box ? "Contents change with the season" : `Origin: ${p.origin}. Season: ${p.season.charAt(0).toLowerCase() + p.season.slice(1)}`}. Every order is packed in an insulated box with cold packs at our warehouse in ${PROMISES.shipsFrom}.${box ? " Sending it as a gift? Tick \"This is a gift\" at checkout and add your message." : ""}
+
+## How ordering works
+- Add it to your cart and place your order — nothing is charged yet.
+- Within ${PROMISES.replyHours} we email your final total, including shipping, with payment instructions (${PAY.map((m) => m === "bank" ? "bank transfer" : PAY_LABEL[m]).join(", ").replace(/, ([^,]+)$/, " or $1")}).
+- Once your payment arrives, we pack and ship. Read [how to order and pay](/how-to-order) or the [delivery details](/shipping)${box ? "" : `, and Canadian customers can read [ordering from Canada](/canada)`}.
+${g ? `
+New to ${box ? "exotic fruit gifts" : p.name.toLowerCase()}? Read our guide: [${g.title}](/guides/${g.slug}).
+` : ""}
+${wholesale}`);
+}
 export function product(cur: Cur, slug: string): P | null {
   const p = BY_SLUG.get(slug); if (!p) return null;
   const c = CAT_BY.get(p.cat)!;
@@ -138,6 +174,7 @@ export function product(cur: Cur, slug: string): P | null {
 <div class="pdp-acc"><details open><summary>What it tastes like</summary><p>${esc(p.taste)}</p></details><details><summary>How to eat it</summary><p>${esc(p.eat)}</p></details><details><summary>Ripeness &amp; storage</summary><p>${esc(p.keep)}</p></details></div>
 <p class="note">Buying for a store or restaurant? <a href="/wholesale">Get wholesale case prices</a>.</p></div>
 </div></section>
+<section class="sec tight"><div class="wrap narrow prose">${productMore(p)}</div></section>
 ${related.length ? `<section class="sec sec-cream"><div class="wrap"><div class="sec-h row"><h2 class="h2">You may also like</h2><a class="link" href="/shop/${c.slug}">All ${esc(c.short.toLowerCase())} →</a></div><div class="grid">${related.map((x) => card(x, cur)).join("")}</div></div></section>` : ""}`,
   };
 }
@@ -287,13 +324,28 @@ Your quote explains any customs fees and taxes that apply to your order.
 
 export const faq = () => info("/faq", "FAQ — Ordering, Delivery & Payment", "Answers about exotic fruit delivery, shipping costs, payment, Canada orders, wholesale minimums and damaged fruit at Exotic Fresh Fruits.", "Frequently asked questions", faqHtml(FAQ), { jsonLd: [faqLd(FAQ)] });
 
-export const about = () => info("/about", "About Exotic Fresh Fruits", "Exotic Fresh Fruits is an Ohio fruit company selling exotic and fresh fruit to homes and businesses across the US and Canada, packed cold in Perrysburg.", "About us",
+export const about = () => info("/about", "About Exotic Fresh Fruits — Ohio Exotic Fruit Wholesaler", "Exotic Fresh Fruits is an Ohio exotic fruit wholesaler and online fruit shop, packing fruit cold in Perrysburg for homes and businesses in the US and Canada.", "About us",
   md(`
 **${SITE.company}** is a fresh fruit company based in Perrysburg, Ohio, just outside Toledo. We sell exotic and tropical fruit — and the everyday fruit everyone needs — to homes, stores and restaurants across the United States and Canada.
 
 ## What we do
 - **Home delivery:** exotic fruit, fresh fruit and gift boxes, packed cold and shipped to your door.
 - **Wholesale:** bananas, berries, citrus, melons, apples, mangoes, kiwifruit and exotic fruit by the case or pallet for businesses.
+
+## Exotic fruit wholesaler for businesses
+Our wholesale service is for grocery stores, restaurants, juice bars, caterers and offices that want fruit by the case or by the pallet, delivered by refrigerated freight across the US and Canada. The minimum wholesale order is ${MIN}. Case prices on our [wholesale page](/wholesale) are "from" prices — they move with season and quality, so every order is confirmed by quote. New to buying produce by the case? Read [wholesale case sizes and pallet counts explained](/guides/wholesale-produce-case-sizes-and-pallet-counts).
+
+## Exotic and fresh fruit delivered to your home
+In our [online shop](/shop) you'll find [exotic and tropical fruit](/shop/exotic-fruit) such as [mangosteen](/fruit/mangosteen), [rambutan](/fruit/rambutan), [lychee](/fruit/lychee) and [dragon fruit](/fruit/dragon-fruit), [everyday fruit](/shop/everyday-fruit), and [fruit boxes and gift baskets](/shop/fruit-boxes). We deliver to the lower 48 US states, Washington DC and Canada.
+
+## How we work
+- Prices are in US dollars; Canadian visitors also see an approximate price in Canadian dollars.
+- You place your order first. Within ${PROMISES.replyHours} we email your final total, including shipping, with payment instructions — nothing is charged before you agree. See [how to order and pay](/how-to-order).
+- We accept ${PAY.map((m) => m === "bank" ? "bank transfer" : PAY_LABEL[m]).join(", ").replace(/, ([^,]+)$/, " and $1")}.
+- Every order is packed in an insulated box with cold packs at our warehouse in ${PROMISES.shipsFrom}.
+
+## Learn about exotic fruit
+Not sure where to start? Our [fruit guides](/guides) explain [what mangosteen is and how to eat it](/guides/what-is-mangosteen-and-how-to-eat-it), [rambutan vs lychee vs longan](/guides/rambutan-vs-lychee-vs-longan) and [how to tell if dragon fruit is ripe](/guides/how-to-tell-if-dragon-fruit-is-ripe).
 
 ## Where we are
 ${addressLine()}, USA. Email ${SITE.email}.
@@ -312,7 +364,13 @@ export function contact(): P {
 
 **Hours:** ${SITE.hours}
 
-Wholesale buyers: the fastest way to get prices is the [wholesale quote form](/wholesale).`)}</div>
+Wholesale buyers: the fastest way to get prices is the [wholesale quote form](/wholesale).
+
+## Quick answers
+- **Placing an order:** [how to order and pay](/how-to-order) — we email your total, including shipping, within ${PROMISES.replyHours}.
+- **Delivery areas:** the lower 48 US states, Washington DC and Canada — see [delivery details](/shipping) and [ordering from Canada](/canada).
+- **Gifts:** browse [fruit boxes and gift baskets](/shop/fruit-boxes) and add your message at checkout.
+- **Everything else:** our [FAQ](/faq) covers payment, damaged fruit and wholesale minimums.`)}</div>
 <form class="form" data-contact novalidate><div class="f2"><label>Name<input name="name" required maxlength="120"></label><label>Email<input name="email" type="email" required maxlength="200"></label></div>
 <div class="f2"><label>Phone (optional)<input name="phone" type="tel" maxlength="40"></label><label>Topic<select name="topic"><option>An order</option><option>Delivery</option><option>Gift boxes</option><option>Wholesale</option><option>Other</option></select></label></div>
 <label>Message<textarea name="message" rows="5" required maxlength="3000"></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
