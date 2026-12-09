@@ -2,7 +2,7 @@
 // Slugs are permanent URLs — never rename; add a redirect in src/index.ts if one must change.
 // Retail prices are starting prices set at launch (USD) — the client can change any of them here.
 
-export type Cat = { slug: string; name: string; short: string; title: string; intro: string; img: string };
+export type Cat = { slug: string; name: string; short: string; title: string; intro: string; img: string; /** optional mini-markdown shown under the product grid */ more?: string };
 export const CATS: Cat[] = [
   {
     slug: "exotic-fruit", name: "Exotic & tropical fruit", short: "Exotic fruit", img: "mangosteen",
@@ -18,6 +18,18 @@ export const CATS: Cat[] = [
     slug: "fruit-boxes", name: "Fruit boxes & gift baskets", short: "Boxes & gifts", img: "basket",
     title: "Exotic Fruit Boxes & Gift Baskets — Ship a Fruit Gift",
     intro: "Mixed tropical boxes and hand-packed gift baskets. Add a gift message at checkout and send fruit to someone you love.",
+    more: `
+## Send fruit online as a gift
+Ordering a fruit box online works the same way as ordering fruit for yourself: pick a box or basket, enter the recipient's address at checkout (anywhere in the lower 48 US states, Washington DC or Canada) and add your gift message. We pack it cold in Ohio and email you the final total, including shipping, before anything is charged — see [how ordering works](/how-to-order).
+
+## Which fruit box should I choose?
+- **[Tropical discovery box — small](/fruit/tropical-discovery-box-small):** a first taste of exotic fruit for one or two people.
+- **[Tropical discovery box — medium](/fruit/tropical-discovery-box-medium):** our best value, enough variety for a family or an office to share.
+- **[Tropical discovery box — large](/fruit/tropical-discovery-box-large):** for big households, parties and serious fruit lovers.
+- **[Exotic fruit gift basket](/fruit/exotic-fruit-gift-basket)** and the **[large basket](/fruit/exotic-fruit-gift-basket-large):** hand-packed in a reusable basket to look good the moment it's opened.
+- **[Deluxe exotic collection](/fruit/deluxe-exotic-collection):** the widest selection, for a gift that really stands out.
+
+Box contents change with the season, so each one is packed with the best exotic fruit we have that week. For ideas on who gets which box, read our [exotic fruit gift box guide](/guides/exotic-fruit-gift-box-holiday-guide). Ordering boxes for a team, clients or an event? Ask about [wholesale](/wholesale).`,
   },
 ];
 export const CAT_BY = new Map(CATS.map((c) => [c.slug, c]));
