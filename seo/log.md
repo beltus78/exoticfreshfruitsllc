@@ -2,6 +2,13 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-09 — Product pages, About and Contact (Search Console follow-up)
+- Fix Queue sheet: no Exotic Fresh Fruits rows (Fix Queue, Search Demand, Competitor Watch), so changes were picked from Search Console (last 28 days, 134 query/page rows; still ~0 clicks).
+- All 29 /fruit/<slug> pages: new "Buy … online" text under the product — delivery area (lower 48 + DC, Canada; no AK/HI/P.O. boxes), origin and season, how ordering works (total incl. shipping emailed within one business day, manual payment methods), links to /how-to-order, /shipping, /canada. Exotic fruit links its guide (mangosteen; rambutan/lychee/longan; dragon fruit); boxes link the gift box guide; everyday fruit with a matching wholesale case gets a "<fruit> wholesale" section with the case pack and links to /wholesale and the case-size guide (queries: "fresh strawberries wholesale", "longan fruit where to buy", "kiwi fruit online order", "send fruits online").
+- /about: title "About Exotic Fresh Fruits — Ohio Exotic Fruit Wholesaler", new description; new sections "Exotic fruit wholesaler for businesses", "Exotic and fresh fruit delivered to your home", "How we work", "Learn about exotic fruit" with links to categories, top fruit and guides (query: "exotic fruits distributor", pos ~88).
+- /contact: "Quick answers" list linking /how-to-order, /shipping, /canada, /shop/fruit-boxes, /faq.
+- No prices in text, no shipping fees, delivery times, health claims or new company facts. CONTENT_UPDATED already 2026-12-09.
+
 ## 2026-12-09 — Quick wins from first Search Console data
 - Source: Search Console (now connected in Windsor.ai), Dec 4–7: 394 impressions, 2 clicks, avg position ~29. Mangosteen guide 159 impressions (pos 31), dragon fruit guide 99 (pos 22).
 - /guides/what-is-mangosteen-and-how-to-eat-it: added "Is mangosteen sweet?", "Mangosteen vs lychee and longan" and "When is mangosteen in season?" (queries: mangosteen flavor/sweet/season); description mentions season; updated 2026-12-09.
