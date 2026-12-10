@@ -1,5 +1,6 @@
 import { BY_SLUG, CASE_BY, CATS, PRODUCTS } from "./catalog";
 import { GUIDES } from "./guides";
+import { CITIES, COUNTRIES, LOCATIONS_UPDATED, REGIONS } from "./locations";
 import { esc, layout, setVerify, type Page } from "./html";
 import * as P from "./pages";
 import { CA_PROV, PAY, PAY_LABEL, PROMISES, SITE, US_STATES, addressLine, money, type Cur, type PayMethod } from "./site";
@@ -76,16 +77,19 @@ function route(cur: Cur, path: string, url: URL) {
     case "/terms": return P.terms();
     case "/privacy": return P.privacy();
     case "/guides": return P.guides();
+    case "/exotic-fruit-delivery": return P.deliveryHub();
   }
   let m;
   if ((m = path.match(/^\/shop\/([a-z0-9-]+)$/))) return P.category(cur, m[1]!);
   if ((m = path.match(/^\/fruit\/([a-z0-9-]+)$/))) return P.product(cur, m[1]!);
   if ((m = path.match(/^\/guides\/([a-z0-9-]+)$/))) return P.guide(m[1]!);
+  if ((m = path.match(/^\/exotic-fruit-delivery\/([a-z0-9-]+)$/))) return P.countryHub(m[1]!) ?? P.region(m[1]!);
+  if ((m = path.match(/^\/exotic-fruit-delivery\/([a-z0-9-]+)\/([a-z0-9-]+)$/))) return P.city(m[1]!, m[2]!);
   return null;
 }
 
 // ---------- sitemap ----------
-const CONTENT_UPDATED = "2026-12-09";
+const CONTENT_UPDATED = "2026-12-10";
 function sitemap() {
   const pages: [string, string][] = [
     ...["/", "/shop", "/wholesale", "/how-to-order", "/shipping", "/canada", "/faq", "/about", "/contact"].map((p) => [p, CONTENT_UPDATED] as [string, string]),
@@ -93,6 +97,10 @@ function sitemap() {
     ...PRODUCTS.map((p) => [`/fruit/${p.slug}`, CONTENT_UPDATED] as [string, string]),
     ["/guides", GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)!],
     ...GUIDES.map((g) => [`/guides/${g.slug}`, g.updated ?? g.published] as [string, string]),
+    ["/exotic-fruit-delivery", LOCATIONS_UPDATED],
+    ...COUNTRIES.map((c) => [`/exotic-fruit-delivery/${c.slug}`, LOCATIONS_UPDATED] as [string, string]),
+    ...REGIONS.map((r) => [`/exotic-fruit-delivery/${r.slug}`, r.published] as [string, string]),
+    ...CITIES.map((c) => [`/exotic-fruit-delivery/${c.region}/${c.slug}`, c.published] as [string, string]),
   ];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([p, d]) => `<url><loc>${SITE.url}${p}</loc><lastmod>${d}</lastmod></url>`).join("")}</urlset>`,
     { headers: { "content-type": "application/xml", "cache-control": "public, max-age=3600" } });

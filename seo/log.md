@@ -2,6 +2,13 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — Delivery-area pages, batch 1 (state/province hubs)
+- New section /exotic-fruit-delivery: hub, /united-states and /canada country pages, and 28 state/province pages (all 13 Canadian provinces and territories; OH, CA, TX, FL, NY, IL, PA, GA, NC, MI, NJ, VA, WA, MA, DC). Content in src/locations.ts + src/locations/*.ts; pages in src/pages.ts (deliveryHub, countryHub, region, city).
+- Each region page has a unique, hand-written local section (what grows locally vs imported, the communities and markets that drive demand, local weather and receiving advice, local wholesale buyer types) plus shared useful blocks (cities list, seasonal fruit list from the catalog, ordering steps, FAQ). FAQPage + BreadcrumbList schema. City pages are supported but none added yet — only add one with real local substance (doorway-page risk).
+- Competitor research: "exotic fruit delivery" + location queries are dominated by tropicalfruitbox.com, miamifruit.org, melissas.com, Goldbelly listings, Weee!/Instacart/HEB product pages and listicles (foodfornet, Taste of Home, Reviewed). None has state/province pages for exotic fruit delivery; Canada results are local Toronto services (Muddy Crops) and gift-basket sites. Search Console via Windsor was paused (plan limit) so no query data was used.
+- Footer "Delivery areas" link on every page; /shipping links the hub (CONTENT_UPDATED → 2026-12-10).
+- No prices, shipping fees, delivery times or health claims added.
+
 ## 2026-12-09 — Product pages, About and Contact (Search Console follow-up)
 - Fix Queue sheet: no Exotic Fresh Fruits rows (Fix Queue, Search Demand, Competitor Watch), so changes were picked from Search Console (last 28 days, 134 query/page rows; still ~0 clicks).
 - All 29 /fruit/<slug> pages: new "Buy … online" text under the product — delivery area (lower 48 + DC, Canada; no AK/HI/P.O. boxes), origin and season, how ordering works (total incl. shipping emailed within one business day, manual payment methods), links to /how-to-order, /shipping, /canada. Exotic fruit links its guide (mangosteen; rambutan/lychee/longan; dragon fruit); boxes link the gift box guide; everyday fruit with a matching wholesale case gets a "<fruit> wholesale" section with the case pack and links to /wholesale and the case-size guide (queries: "fresh strawberries wholesale", "longan fruit where to buy", "kiwi fruit online order", "send fruits online").

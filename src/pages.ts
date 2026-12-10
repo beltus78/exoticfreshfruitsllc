@@ -1,6 +1,7 @@
 import { BY_SLUG, CASES, CATS, CAT_BY, PRODUCTS, img, type Product } from "./catalog";
 import { FAQ, PRIVACY, TERMS, md } from "./content";
 import { GUIDES, GUIDE_BY } from "./guides";
+import { CITIES, CITY_BY, COUNTRIES, REGIONS, REGION_BY, slugify, type Region } from "./locations";
 import { card, crumbLd, crumbs, esc, type Page } from "./html";
 import { CAD_RATE, CA_PROV, PAY, PAY_LABEL, PROMISES, SITE, US_STATES, addressLine, money, shown, type Cur } from "./site";
 
@@ -289,6 +290,8 @@ export const shipping = () => info("/shipping", "Fruit Delivery Across the US & 
 - **Canada:** all provinces we can reach by courier; see [ordering from Canada](/canada).
 - **Not available:** Alaska, Hawaii, P.O. boxes and freight forwarders.
 
+Find your state or province in our [delivery areas](/exotic-fruit-delivery) for local fruit tips and the cities we deliver to.
+
 ## How your fruit travels
 Orders are packed at our warehouse in ${PROMISES.shipsFrom} in insulated boxes with cold packs and ${PROMISES.shipping}. Delicate fruit such as berries, lychee and mangosteen is packed to arrive ready to eat; firmer fruit such as papaya, soursop and mangoes may arrive slightly underripe so it survives the trip and finishes ripening at home.
 
@@ -408,3 +411,115 @@ export const notFound = (): P => ({
   description: "This page could not be found.",
   body: `<section class="page-h"><div class="wrap narrow center"><h1 class="h1">This fruit rolled away.</h1><p class="lead">We couldn't find that page.</p><p><a class="btn btn-mango" href="/shop">Shop fruit</a> <a class="btn btn-line" href="/">Home</a></p></div></section>`,
 });
+
+// ---------------- delivery areas (country hubs, states/provinces, cities) ----------------
+const DA = "/exotic-fruit-delivery";
+const EXOTIC = () => PRODUCTS.filter((p) => p.cat === "exotic-fruit");
+const regionCrumbs = (r: Region): [string, string][] => [[DA, "Delivery areas"], [`${DA}/${r.country === "US" ? "united-states" : "canada"}`, r.country === "US" ? "United States" : "Canada"], [`${DA}/${r.slug}`, r.name]];
+const seasonList = () => EXOTIC().map((p) => `- **[${p.name}](/fruit/${p.slug}):** ${p.season.charAt(0).toLowerCase() + p.season.slice(1)} · from ${p.origin}`).join("\n");
+const regionFaq = (r: Region): [string, string][] => {
+  const top = r.cities.slice(0, 3).join(", ").replace(/, ([^,]+)$/, " and $1");
+  const ca = r.country === "CA";
+  return [
+    [`Do you deliver exotic fruit to ${r.name}?`, ca
+      ? `Yes. We deliver home and wholesale orders across ${r.name}, including ${top}. Your emailed quote covers shipping and the paperwork for bringing fresh fruit into Canada. See [ordering from Canada](/canada).`
+      : `Yes. We deliver to street addresses across ${r.name}, including ${top}. We can't deliver to P.O. boxes or freight forwarders.`],
+    [`How much does delivery to ${r.name} cost?`, `Shipping is quoted by email after you place your order, based on your address and the size of your order. Within ${PROMISES.replyHours} we send your full total, and nothing is charged before you agree to it.`],
+    [`Can businesses in ${r.name} buy fruit wholesale?`, `Yes. Stores, restaurants, juice bars, caterers and offices in ${r.name} can order by the case or pallet. The minimum wholesale order is ${MIN}, and every order is confirmed by quote. See [wholesale](/wholesale).`],
+    ...(ca ? [[`Do I pay in Canadian dollars?`, `Prices are charged in US dollars. Canadian visitors see an approximate Canadian-dollar price next to each item for reference, and your quote explains any customs fees or taxes.`] as [string, string]] : []),
+    [`How do I pay for my order?`, `After you order we email your total with payment details. We accept ${PAY.map((m) => m === "bank" ? "bank transfer" : PAY_LABEL[m]).join(", ").replace(/, ([^,]+)$/, " and $1")}. There's no card checkout on this site.`],
+  ];
+};
+const cityHref = (r: Region, c: string) => { const x = CITY_BY.get(`${r.slug}/${slugify(c)}`); return x ? `[${c}](${DA}/${r.slug}/${x.slug})` : c; };
+
+export function deliveryHub(): P {
+  const us = REGIONS.filter((r) => r.country === "US"), ca = REGIONS.filter((r) => r.country === "CA");
+  return info(DA, "Exotic Fruit Delivery Areas — US States & Canada", "Where Exotic Fresh Fruits delivers exotic and fresh fruit: every lower-48 US state, Washington DC and every Canadian province and territory. Find your area.", "Exotic fruit delivery areas",
+    md(`
+We pack exotic and fresh fruit cold at our warehouse in ${PROMISES.shipsFrom} and deliver it to homes and businesses in the lower 48 US states, Washington DC and all of Canada. Pick your state or province for local fruit tips, the cities we deliver to and how ordering works where you live.
+
+## United States
+[Exotic fruit delivery across the United States](${DA}/united-states) — ${us.length} areas including Washington DC. Not available: Alaska, Hawaii and P.O. boxes.
+
+${us.map((r) => `- [${r.name}](${DA}/${r.slug})`).join("\n")}
+
+## Canada
+[Exotic fruit delivery across Canada](${DA}/canada) — every province and territory, home and wholesale.
+
+${ca.map((r) => `- [${r.name}](${DA}/${r.slug})`).join("\n")}
+
+## How it works everywhere
+- Place your order online; nothing is charged yet.
+- Within ${PROMISES.replyHours} we email your final total, including shipping to your address.
+- Pay by Zelle, Chime, Apple Pay, Cash App or bank transfer and we pack your box cold and ship it.
+
+Read [how to order and pay](/how-to-order), [delivery details](/shipping) or browse [all exotic fruit](/shop/exotic-fruit).`), { jsonLd: [{ "@context": "https://schema.org", "@type": "ItemList", name: "Delivery areas", itemListElement: REGIONS.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE.url}${DA}/${r.slug}`, name: r.name })) }] });
+}
+
+export function countryHub(slug: string): P | null {
+  const c = COUNTRIES.find((x) => x.slug === slug); if (!c) return null;
+  const regs = REGIONS.filter((r) => r.country === c.code);
+  const path = `${DA}/${c.slug}`;
+  return {
+    path, title: c.title, rawTitle: true, description: c.description,
+    jsonLd: [crumbLd([[DA, "Delivery areas"], [path, c.name]]), { "@context": "https://schema.org", "@type": "ItemList", name: `Exotic fruit delivery in ${c.name}`, itemListElement: regs.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE.url}${DA}/${r.slug}`, name: r.name })) }],
+    body: `<section class="page-h"><div class="wrap narrow">${crumbs([[DA, "Delivery areas"], [path, c.name]])}<h1 class="h1">${esc(c.h1)}</h1></div></section>
+<section class="sec tight"><div class="wrap narrow prose">${md(c.body)}${md(`## ${c.code === "US" ? "States" : "Provinces and territories"} we deliver to\n${regs.map((r) => `- [${r.name}](${DA}/${r.slug}) — ${r.cities.slice(0, 4).join(", ")}`).join("\n")}`)}</div></section>`,
+  };
+}
+
+export function region(slug: string): P | null {
+  const r = REGION_BY.get(slug); if (!r) return null;
+  const path = `${DA}/${r.slug}`, faq = regionFaq(r), cr = regionCrumbs(r);
+  const title = `Exotic Fruit Delivery in ${r.name}`;
+  return {
+    path, title: title.length <= 65 ? title : `Exotic Fruit Delivery ${r.short ?? r.name}`, rawTitle: true, image: SITE.url + img(r.img ?? "market"),
+    description: r.description,
+    jsonLd: [crumbLd(cr), faqLd(faq)],
+    body: `<section class="page-h"><div class="wrap narrow">${crumbs(cr)}<h1 class="h1">${esc(title)}</h1><p class="lead">${esc(r.lead)}</p></div></section>
+<section class="sec tight"><div class="wrap narrow prose"><img class="g-hero" src="${img(r.img ?? "market")}" alt="" width="800" height="600">${md(r.body)}
+${md(`## Cities we deliver to in ${r.name}
+We deliver to street addresses in every part of ${r.name}${r.country === "US" ? " (no P.O. boxes)" : ""}, including:
+${r.cities.map((c) => `- ${cityHref(r, c)}`).join("\n")}
+
+## Exotic fruit you can order in ${r.name}
+Our supply follows the harvest in each growing region, so availability changes through the year:
+${seasonList()}
+
+Can't decide? A [tropical discovery box](/shop/fruit-boxes) brings a seasonal mix of 6 to 16 varieties in one delivery.
+
+## How ordering works from ${r.name}
+- Add fruit, boxes or gift baskets to your cart and place the order — no payment yet.
+- Within ${PROMISES.replyHours} we email your final total, including shipping to your ${r.country === "US" ? "address" : "address in Canada"}.
+- Pay by Zelle, Chime, Apple Pay, Cash App or bank transfer. Your fruit is packed cold in ${PROMISES.shipsFrom} and shipped.
+${r.country === "CA" ? `\nPrices are charged in US dollars with an approximate Canadian-dollar price shown for reference. Read [ordering from Canada](/canada) for import details.` : ""}
+
+More: [how to order and pay](/how-to-order) · [delivery details](/shipping) · [all delivery areas](${DA})`)}
+<h2>${esc(r.name)} delivery questions</h2>${faqHtml(faq)}</div></section>
+${nearby(r)}`,
+  };
+}
+
+const nearby = (r: Region) => {
+  const n = (r.near ?? []).map((s) => REGION_BY.get(s)).filter((x): x is Region => !!x);
+  return n.length ? `<section class="sec sec-cream"><div class="wrap narrow"><h2 class="h2">Nearby delivery areas</h2><p>${n.map((x) => `<a href="${DA}/${x.slug}">${esc(x.name)}</a>`).join(" · ")}</p></div></section>` : "";
+};
+
+export function city(regionSlug: string, slug: string): P | null {
+  const c = CITY_BY.get(`${regionSlug}/${slug}`); if (!c) return null;
+  const r = REGION_BY.get(c.region)!;
+  const path = `${DA}/${r.slug}/${c.slug}`, cr: [string, string][] = [...regionCrumbs(r), [path, c.name]];
+  const faq = regionFaq({ ...r, name: c.name, cities: [c.name, ...(c.areas ?? [])] }).slice(0, 3);
+  const title = `Exotic Fruit Delivery in ${c.name}${c.name.length < 18 ? `, ${r.code}` : ""}`;
+  return {
+    path, title, rawTitle: true, description: c.description, image: SITE.url + img(c.img ?? r.img ?? "market"),
+    jsonLd: [crumbLd(cr), faqLd(faq)],
+    body: `<section class="page-h"><div class="wrap narrow">${crumbs(cr)}<h1 class="h1">${esc(title)}</h1><p class="lead">${esc(c.lead)}</p></div></section>
+<section class="sec tight"><div class="wrap narrow prose"><img class="g-hero" src="${img(c.img ?? r.img ?? "market")}" alt="" width="800" height="600">${md(c.body)}
+${md(`## Ordering from ${c.name}
+Place your order online, and within ${PROMISES.replyHours} we email your total, including shipping to your ${c.name} address. Pay by Zelle, Chime, Apple Pay, Cash App or bank transfer, and we pack your fruit cold in ${PROMISES.shipsFrom}. Start with [exotic fruit](/shop/exotic-fruit), [fruit boxes and gift baskets](/shop/fruit-boxes) or [wholesale by the case](/wholesale).
+
+More about delivery across [${r.name}](${DA}/${r.slug}).`)}
+<h2>${esc(c.name)} delivery questions</h2>${faqHtml(faq)}</div></section>`,
+  };
+}
