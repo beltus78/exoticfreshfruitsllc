@@ -2,6 +2,11 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — Wholesale and occasion guides (batch 5)
+- 5 guides in src/guides-trade.ts: wholesale-fruit-for-juice-bars-and-smoothie-shops, wholesale-exotic-fruit-for-restaurants-and-caterers, how-to-sell-exotic-fruit-in-a-grocery-store, lunar-new-year-fruit-gifts (LNY 2027 is Feb 6), office-fruit-delivery-and-corporate-fruit-gifts. Linked from the /wholesale FAQ note.
+- Wholesale queries are dominated by directories (REKKI, ProduceMarketGuide, Tridge) with no buying advice — these guides fill that gap. No prices in text.
+- Sitemap now 162 URLs; crawl clean.
+
 ## 2026-12-10 — Fruit guides batch (10 new how-to guides)
 - New guides in src/guides-fruit.ts (spread into GUIDES): how-to-eat-soursop, how-to-eat-passion-fruit, what-does-durian-taste-like, how-to-cut-jackfruit, how-to-eat-guava, how-to-tell-if-papaya-is-ripe, how-to-eat-star-fruit, exotic-fruit-season-calendar, how-to-store-and-ripen-tropical-fruit, exotic-fruits-list-names-and-how-to-eat-them.
 - Target queries ("how to eat soursop", "what does durian taste like", "how to cut jackfruit", "is papaya ripe", "exotic fruits list", "tropical fruit season") are ranked today by media how-tos (MasterClass, Tasting Table, Daily Meal, AOL) and shop pages (Miami Fruit, Tropical Fruit Box) — our guides answer the same questions and link straight to the product and delivery pages.
