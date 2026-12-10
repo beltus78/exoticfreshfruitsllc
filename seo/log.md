@@ -2,6 +2,10 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — Delivery-area pages, batch 3 (metro city pages)
+- 35 city pages in src/locations/cities.ts (27 US metros incl. Columbus, Cleveland, Cincinnati, Toledo; 8 Canadian: Toronto, Ottawa, Montreal, Vancouver, Calgary, Edmonton, Winnipeg, Halifax). Each is written for that city (neighborhoods and markets, local communities, building/climate delivery tips, local wholesale buyers). Linked from their state/province page and a "Popular cities" list on the hub.
+- Sitemap: 147 URLs; crawl clean.
+
 ## 2026-12-10 — Delivery-area pages, batch 2 (remaining US states)
 - 34 more state pages in src/locations/us2.ts, so every lower-48 state, DC and every Canadian province/territory now has a page (62 regions). Each body is hand-written for that state (local crops vs imported fruit, the communities, markets and bases that drive demand, weather, local wholesale buyers).
 - Sitemap: 112 URLs. Local crawl: all 200, titles ≤ 65, descriptions 110–160, unique, no broken links.

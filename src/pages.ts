@@ -448,6 +448,9 @@ ${us.map((r) => `- [${r.name}](${DA}/${r.slug})`).join("\n")}
 
 ${ca.map((r) => `- [${r.name}](${DA}/${r.slug})`).join("\n")}
 
+## Popular cities
+${CITIES.map((c) => `[${c.name}](${DA}/${c.region}/${c.slug})`).join(" · ")}
+
 ## How it works everywhere
 - Place your order online; nothing is charged yet.
 - Within ${PROMISES.replyHours} we email your final total, including shipping to your address.
