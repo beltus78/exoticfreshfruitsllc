@@ -2,6 +2,12 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — Fruit guides batch (10 new how-to guides)
+- New guides in src/guides-fruit.ts (spread into GUIDES): how-to-eat-soursop, how-to-eat-passion-fruit, what-does-durian-taste-like, how-to-cut-jackfruit, how-to-eat-guava, how-to-tell-if-papaya-is-ripe, how-to-eat-star-fruit, exotic-fruit-season-calendar, how-to-store-and-ripen-tropical-fruit, exotic-fruits-list-names-and-how-to-eat-them.
+- Target queries ("how to eat soursop", "what does durian taste like", "how to cut jackfruit", "is papaya ripe", "exotic fruits list", "tropical fruit season") are ranked today by media how-tos (MasterClass, Tasting Table, Daily Meal, AOL) and shop pages (Miami Fruit, Tropical Fruit Box) — our guides answer the same questions and link straight to the product and delivery pages.
+- Product pages now link their guide (PRODUCT_GUIDE in src/pages.ts) for soursop, passion fruit, durian, jackfruit, guava, papaya, star fruit, mangoes, bananas, kiwi.
+- Star fruit guide carries a kidney-disease caution (safety note, not a health claim). No prices, shipping fees or delivery times.
+
 ## 2026-12-10 — Delivery-area pages, batch 3 (metro city pages)
 - 35 city pages in src/locations/cities.ts (27 US metros incl. Columbus, Cleveland, Cincinnati, Toledo; 8 Canadian: Toronto, Ottawa, Montreal, Vancouver, Calgary, Edmonton, Winnipeg, Halifax). Each is written for that city (neighborhoods and markets, local communities, building/climate delivery tips, local wholesale buyers). Linked from their state/province page and a "Popular cities" list on the hub.
 - Sitemap: 147 URLs; crawl clean.

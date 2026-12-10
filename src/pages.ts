@@ -116,7 +116,9 @@ export function category(cur: Cur, slug: string): P | null {
 /** Guide that explains a product (internal link on the product page). */
 const PRODUCT_GUIDE: Record<string, string> = {
   mangosteen: "what-is-mangosteen-and-how-to-eat-it", rambutan: "rambutan-vs-lychee-vs-longan", lychee: "rambutan-vs-lychee-vs-longan", longan: "rambutan-vs-lychee-vs-longan",
-  "dragon-fruit": "how-to-tell-if-dragon-fruit-is-ripe",
+  "dragon-fruit": "how-to-tell-if-dragon-fruit-is-ripe", soursop: "how-to-eat-soursop", "passion-fruit": "how-to-eat-passion-fruit",
+  durian: "what-does-durian-taste-like", jackfruit: "how-to-cut-jackfruit", guava: "how-to-eat-guava", papaya: "how-to-tell-if-papaya-is-ripe",
+  "star-fruit": "how-to-eat-star-fruit", "ataulfo-mangoes": "how-to-store-and-ripen-tropical-fruit", bananas: "how-to-store-and-ripen-tropical-fruit", kiwi: "how-to-store-and-ripen-tropical-fruit",
 };
 /** Wholesale case(s) that match a retail product. */
 const PRODUCT_CASES: Record<string, string[]> = {
