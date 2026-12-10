@@ -73,4 +73,4 @@ Order data is stored securely with our hosting provider (Cloudflare) and in our 
 Email ${SITE.email} to see, correct or delete your data.
 
 ## Cookies
-We use one small cookie to remember whether you want prices in USD or CAD, and your browser's local storage for your cart. No advertising cookies.`;
+We use one small cookie to remember whether you want prices in USD or CAD, and your browser's local storage for your cart. We also use Google Analytics, which sets its own cookies, to count visits and see which pages are useful. No advertising cookies.`;
