@@ -2,6 +2,9 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — PR #4 merged (delivery areas + guides live)
+- PR #4 squash-merged at 21:47 UTC; Cloudflare Workers Builds did not start a build for the merge commit (no entry in build history), so this log-only commit was pushed to main to trigger the deploy.
+
 ## 2026-12-10 — Wholesale and occasion guides (batch 5)
 - 5 guides in src/guides-trade.ts: wholesale-fruit-for-juice-bars-and-smoothie-shops, wholesale-exotic-fruit-for-restaurants-and-caterers, how-to-sell-exotic-fruit-in-a-grocery-store, lunar-new-year-fruit-gifts (LNY 2027 is Feb 6), office-fruit-delivery-and-corporate-fruit-gifts. Linked from the /wholesale FAQ note.
 - Wholesale queries are dominated by directories (REKKI, ProduceMarketGuide, Tridge) with no buying advice — these guides fill that gap. No prices in text.
