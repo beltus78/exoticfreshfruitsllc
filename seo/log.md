@@ -2,6 +2,32 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — Wholesale and occasion guides (batch 5)
+- 5 guides in src/guides-trade.ts: wholesale-fruit-for-juice-bars-and-smoothie-shops, wholesale-exotic-fruit-for-restaurants-and-caterers, how-to-sell-exotic-fruit-in-a-grocery-store, lunar-new-year-fruit-gifts (LNY 2027 is Feb 6), office-fruit-delivery-and-corporate-fruit-gifts. Linked from the /wholesale FAQ note.
+- Wholesale queries are dominated by directories (REKKI, ProduceMarketGuide, Tridge) with no buying advice — these guides fill that gap. No prices in text.
+- Sitemap now 162 URLs; crawl clean.
+
+## 2026-12-10 — Fruit guides batch (10 new how-to guides)
+- New guides in src/guides-fruit.ts (spread into GUIDES): how-to-eat-soursop, how-to-eat-passion-fruit, what-does-durian-taste-like, how-to-cut-jackfruit, how-to-eat-guava, how-to-tell-if-papaya-is-ripe, how-to-eat-star-fruit, exotic-fruit-season-calendar, how-to-store-and-ripen-tropical-fruit, exotic-fruits-list-names-and-how-to-eat-them.
+- Target queries ("how to eat soursop", "what does durian taste like", "how to cut jackfruit", "is papaya ripe", "exotic fruits list", "tropical fruit season") are ranked today by media how-tos (MasterClass, Tasting Table, Daily Meal, AOL) and shop pages (Miami Fruit, Tropical Fruit Box) — our guides answer the same questions and link straight to the product and delivery pages.
+- Product pages now link their guide (PRODUCT_GUIDE in src/pages.ts) for soursop, passion fruit, durian, jackfruit, guava, papaya, star fruit, mangoes, bananas, kiwi.
+- Star fruit guide carries a kidney-disease caution (safety note, not a health claim). No prices, shipping fees or delivery times.
+
+## 2026-12-10 — Delivery-area pages, batch 3 (metro city pages)
+- 35 city pages in src/locations/cities.ts (27 US metros incl. Columbus, Cleveland, Cincinnati, Toledo; 8 Canadian: Toronto, Ottawa, Montreal, Vancouver, Calgary, Edmonton, Winnipeg, Halifax). Each is written for that city (neighborhoods and markets, local communities, building/climate delivery tips, local wholesale buyers). Linked from their state/province page and a "Popular cities" list on the hub.
+- Sitemap: 147 URLs; crawl clean.
+
+## 2026-12-10 — Delivery-area pages, batch 2 (remaining US states)
+- 34 more state pages in src/locations/us2.ts, so every lower-48 state, DC and every Canadian province/territory now has a page (62 regions). Each body is hand-written for that state (local crops vs imported fruit, the communities, markets and bases that drive demand, weather, local wholesale buyers).
+- Sitemap: 112 URLs. Local crawl: all 200, titles ≤ 65, descriptions 110–160, unique, no broken links.
+
+## 2026-12-10 — Delivery-area pages, batch 1 (state/province hubs)
+- New section /exotic-fruit-delivery: hub, /united-states and /canada country pages, and 28 state/province pages (all 13 Canadian provinces and territories; OH, CA, TX, FL, NY, IL, PA, GA, NC, MI, NJ, VA, WA, MA, DC). Content in src/locations.ts + src/locations/*.ts; pages in src/pages.ts (deliveryHub, countryHub, region, city).
+- Each region page has a unique, hand-written local section (what grows locally vs imported, the communities and markets that drive demand, local weather and receiving advice, local wholesale buyer types) plus shared useful blocks (cities list, seasonal fruit list from the catalog, ordering steps, FAQ). FAQPage + BreadcrumbList schema. City pages are supported but none added yet — only add one with real local substance (doorway-page risk).
+- Competitor research: "exotic fruit delivery" + location queries are dominated by tropicalfruitbox.com, miamifruit.org, melissas.com, Goldbelly listings, Weee!/Instacart/HEB product pages and listicles (foodfornet, Taste of Home, Reviewed). None has state/province pages for exotic fruit delivery; Canada results are local Toronto services (Muddy Crops) and gift-basket sites. Search Console via Windsor was paused (plan limit) so no query data was used.
+- Footer "Delivery areas" link on every page; /shipping links the hub (CONTENT_UPDATED → 2026-12-10).
+- No prices, shipping fees, delivery times or health claims added.
+
 ## 2026-12-09 — Product pages, About and Contact (Search Console follow-up)
 - Fix Queue sheet: no Exotic Fresh Fruits rows (Fix Queue, Search Demand, Competitor Watch), so changes were picked from Search Console (last 28 days, 134 query/page rows; still ~0 clicks).
 - All 29 /fruit/<slug> pages: new "Buy … online" text under the product — delivery area (lower 48 + DC, Canada; no AK/HI/P.O. boxes), origin and season, how ordering works (total incl. shipping emailed within one business day, manual payment methods), links to /how-to-order, /shipping, /canada. Exotic fruit links its guide (mangosteen; rambutan/lychee/longan; dragon fruit); boxes link the gift box guide; everyday fruit with a matching wholesale case gets a "<fruit> wholesale" section with the case pack and links to /wholesale and the case-size guide (queries: "fresh strawberries wholesale", "longan fruit where to buy", "kiwi fruit online order", "send fruits online").

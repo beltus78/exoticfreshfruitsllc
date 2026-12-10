@@ -82,7 +82,7 @@ ${[storeLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+jso
 <div class="ft-grid">
 <div>${LOGO}<p class="small">${esc(SITE.company)}<br>${esc(SITE.street)}<br>${esc(`${SITE.city}, ${SITE.region} ${SITE.postal}`)}<br><a href="mailto:${SITE.email}">${SITE.email}</a>${phone ? `<br><a href="tel:${phone.replace(/[^\d+]/g, "")}">${esc(phone)}</a>` : ""}${wa ? `<br><a href="https://wa.me/${wa.replace(/\D/g, "")}">WhatsApp ${esc(wa)}</a>` : ""}<br>${esc(SITE.hours)}</p></div>
 <div><h4>Shop</h4><a href="/shop">All fruit</a>${CATS.map((c) => `<a href="/shop/${c.slug}">${esc(c.name)}</a>`).join("")}<a href="/wholesale">Wholesale &amp; trade</a></div>
-<div><h4>Help</h4><a href="/how-to-order">How to order &amp; pay</a><a href="/shipping">Delivery US &amp; Canada</a><a href="/canada">Ordering from Canada</a><a href="/faq">FAQ</a><a href="/guides">Fruit guides</a></div>
+<div><h4>Help</h4><a href="/how-to-order">How to order &amp; pay</a><a href="/shipping">Delivery US &amp; Canada</a><a href="/canada">Ordering from Canada</a><a href="/exotic-fruit-delivery">Delivery areas</a><a href="/faq">FAQ</a><a href="/guides">Fruit guides</a></div>
 <div><h4>Company</h4><a href="/about">About us</a><a href="/contact">Contact</a><a href="/terms">Terms of sale</a><a href="/privacy">Privacy</a></div>
 </div>
 <p class="small ft-pay">We accept: ${PAY.map((m) => PAY_LABEL[m]).join(" · ")}. Payment details are sent by email with your order total.</p>

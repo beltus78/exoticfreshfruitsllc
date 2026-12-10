@@ -5,6 +5,9 @@
 // Link real pages only: /shop, /shop/<cat>, /fruit/<slug>, /wholesale, /shipping, /canada, /how-to-order, /faq, /guides/<slug>.
 // Never: invented statistics, health/cure claims, prices in guide text, promises beyond src/site.ts PROMISES.
 
+import { FRUIT_GUIDES } from "./guides-fruit";
+import { TRADE_GUIDES } from "./guides-trade";
+
 export type Guide = { slug: string; title: string; description: string; published: string; updated?: string; img: string; body: string };
 
 export const GUIDES: Guide[] = [
@@ -263,5 +266,7 @@ Sending fruit to many addresses, or stocking a store, café or hotel with exotic
 ## Send an exotic fruit gift box today
 Browse every [fruit box and gift basket](/shop/fruit-boxes), add your gift message at checkout and we'll take care of the packing. Prefer to build your own mix? Start from the full range of exotic fruit.`,
   },
+  ...FRUIT_GUIDES,
+  ...TRADE_GUIDES,
 ];
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));
