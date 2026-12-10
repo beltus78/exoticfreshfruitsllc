@@ -2,6 +2,10 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — Delivery-area pages, batch 2 (remaining US states)
+- 34 more state pages in src/locations/us2.ts, so every lower-48 state, DC and every Canadian province/territory now has a page (62 regions). Each body is hand-written for that state (local crops vs imported fruit, the communities, markets and bases that drive demand, weather, local wholesale buyers).
+- Sitemap: 112 URLs. Local crawl: all 200, titles ≤ 65, descriptions 110–160, unique, no broken links.
+
 ## 2026-12-10 — Delivery-area pages, batch 1 (state/province hubs)
 - New section /exotic-fruit-delivery: hub, /united-states and /canada country pages, and 28 state/province pages (all 13 Canadian provinces and territories; OH, CA, TX, FL, NY, IL, PA, GA, NC, MI, NJ, VA, WA, MA, DC). Content in src/locations.ts + src/locations/*.ts; pages in src/pages.ts (deliveryHub, countryHub, region, city).
 - Each region page has a unique, hand-written local section (what grows locally vs imported, the communities and markets that drive demand, local weather and receiving advice, local wholesale buyer types) plus shared useful blocks (cities list, seasonal fruit list from the catalog, ordering steps, FAQ). FAQPage + BreadcrumbList schema. City pages are supported but none added yet — only add one with real local substance (doorway-page risk).
