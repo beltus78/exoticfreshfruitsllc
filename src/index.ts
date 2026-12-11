@@ -89,7 +89,7 @@ function route(cur: Cur, path: string, url: URL) {
 }
 
 // ---------- sitemap ----------
-const CONTENT_UPDATED = "2026-12-10";
+const CONTENT_UPDATED = "2026-12-11";
 function sitemap() {
   const pages: [string, string][] = [
     ...["/", "/shop", "/wholesale", "/how-to-order", "/shipping", "/canada", "/faq", "/about", "/contact"].map((p) => [p, CONTENT_UPDATED] as [string, string]),

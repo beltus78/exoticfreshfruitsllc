@@ -259,7 +259,7 @@ export function wholesale(): P {
 <p class="err" data-err role="alert" hidden></p>
 <button class="btn btn-mango wide" type="submit">Request my wholesale quote</button>
 </form></div></section>
-<section class="sec sec-cream"><div class="wrap narrow"><h2 class="h2">Wholesale questions</h2>${faqHtml(faq)}<p class="note">Learn more: <a href="/guides/wholesale-produce-case-sizes-and-pallet-counts">wholesale case sizes &amp; pallet counts explained</a> · <a href="/guides/wholesale-fruit-for-juice-bars-and-smoothie-shops">fruit for juice bars &amp; smoothie shops</a> · <a href="/guides/wholesale-exotic-fruit-for-restaurants-and-caterers">exotic fruit for restaurants &amp; caterers</a> · <a href="/guides/how-to-sell-exotic-fruit-in-a-grocery-store">selling exotic fruit in a grocery store</a> · <a href="/guides/office-fruit-delivery-and-corporate-fruit-gifts">office fruit &amp; corporate gifts</a>.</p></div></section>`,
+<section class="sec sec-cream"><div class="wrap narrow"><h2 class="h2">Wholesale questions</h2>${faqHtml(faq)}<p class="note">Learn more: <a href="/guides/exotic-fruit-distributor-us-canada">how our exotic fruit distribution works</a> · <a href="/guides/wholesale-produce-case-sizes-and-pallet-counts">wholesale case sizes &amp; pallet counts explained</a> · <a href="/guides/wholesale-fruit-for-juice-bars-and-smoothie-shops">fruit for juice bars &amp; smoothie shops</a> · <a href="/guides/wholesale-exotic-fruit-for-restaurants-and-caterers">exotic fruit for restaurants &amp; caterers</a> · <a href="/guides/how-to-sell-exotic-fruit-in-a-grocery-store">selling exotic fruit in a grocery store</a> · <a href="/guides/office-fruit-delivery-and-corporate-fruit-gifts">office fruit &amp; corporate gifts</a>.</p></div></section>`,
   };
 }
 

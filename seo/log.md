@@ -2,6 +2,14 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-11 — New guide: exotic fruit distributor (US & Canada)
+- Added /guides/exotic-fruit-distributor-us-canada ("Exotic Fruit Distributor for US & Canada: How Wholesale Works", ~1,200 words). Main keyword: "exotic fruit distributor"; secondary: exotic fruits distributor USA, wholesale exotic fruit supplier, Ohio fruit distributor.
+- Source: Search Demand sheet row "exotic fruits distributor" (USA, 17 impressions, position 86, landing /about, opportunity "no page").
+- Content uses only repo facts: case packs and origins from src/catalog.ts CASES, Perrysburg OH warehouse, business types from the /wholesale form (grocery, restaurant/caterer, juice bar/café, hotel/institution, reseller/distributor), $1,000 mixed minimum, full/mixed pallets, written quote within one business day, payment methods, Canada import note. No prices, shipping fees, delivery times or health claims.
+- Internal links: /wholesale (CTA), case sizes, juice bar, restaurant and grocery guides, season calendar, 8 exotic /fruit pages, /exotic-fruit-delivery/ohio, /canada. /wholesale "Learn more" note now links the guide first (CONTENT_UPDATED → 2026-12-11).
+- Competitor findings: "exotic fruits distributor USA" results are trade press (FreshPlaza, Produce News, Produce Report), importer profiles and directories (ProduceMarketGuide, Tridge) — none explains to a small business how buying from a distributor works (minimums, mixed pallets, quotes, Canada). That is the gap this guide fills.
+- Ideas for next time: dedicated "exotic fruit wholesale Ohio / Midwest" angle on the Ohio region page; "how to receive and store produce deliveries" for small grocers; Canadian SFC licence vs customs broker explainer (general only).
+
 ## 2026-12-10 — PR #4 merged (delivery areas + guides live)
 - PR #4 squash-merged at 21:47 UTC; Cloudflare Workers Builds did not start a build for the merge commit (no entry in build history), so this log-only commit was pushed to main to trigger the deploy.
 

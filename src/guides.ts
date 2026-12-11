@@ -268,5 +268,80 @@ Browse every [fruit box and gift basket](/shop/fruit-boxes), add your gift messa
   },
   ...FRUIT_GUIDES,
   ...TRADE_GUIDES,
+  {
+    slug: "exotic-fruit-distributor-us-canada",
+    title: "Exotic Fruit Distributor for US & Canada: How Wholesale Works",
+    description: "How to buy from an exotic fruit distributor: who we supply, wholesale case sizes, mixed pallets, the $1,000 minimum and how quotes work from our Ohio warehouse.",
+    published: "2026-12-11",
+    img: "market",
+    body: `
+If you run a grocery store, a restaurant or a juice bar, you have probably found that exotic fruit is hard to buy in the right amounts. Big importers want full containers, cash-and-carry markets rarely carry mangosteen or soursop, and retail packs are too small and too expensive for a business. An exotic fruit distributor sits in the middle: it buys from importers and growers, holds fruit cold, and sells it by the case or pallet to businesses. This guide explains how that works with us at Exotic Fresh Fruits, from our warehouse in Perrysburg, Ohio, to customers across the US and Canada.
+
+## What an exotic fruit distributor does
+A distributor's job is to make tropical and specialty fruit practical for businesses that don't import it themselves. In practice that means:
+- **Buying across origins and seasons.** Exotic fruit comes from different countries at different times of the year, so a distributor follows the harvest and tells you what's good now.
+- **Breaking down volume.** Instead of a container, you buy a few cases of rambutan alongside the bananas and limes you order anyway.
+- **Keeping fruit cold.** Delicate fruit such as lychee, berries and mangosteen needs to stay chilled from receiving to your door.
+- **Quoting honestly.** Produce prices move with weather, origin and grade, so a good distributor confirms prices in writing before you pay.
+
+## Who we supply
+Our wholesale customers are businesses in the lower 48 US states, Washington DC and Canada:
+- **Grocery stores and supermarkets**, including independent, Latin, Caribbean and Asian grocers that need exotic fruit their customers already know. See [how to sell exotic fruit in a grocery store](/guides/how-to-sell-exotic-fruit-in-a-grocery-store).
+- **Restaurants and caterers** using passion fruit, dragon fruit, lychee or star fruit on menus and event platters. See [exotic fruit for restaurants and caterers](/guides/wholesale-exotic-fruit-for-restaurants-and-caterers).
+- **Juice bars, smoothie shops and cafés** buying bananas, berries and mangoes every week and exotic fruit for signature drinks. See [wholesale fruit for juice bars](/guides/wholesale-fruit-for-juice-bars-and-smoothie-shops).
+- **Hotels and institutions** that need fruit for breakfast service and events.
+- **Resellers and distributors** who add our fruit to their own range.
+
+## What we sell by the case
+Our [wholesale page](/wholesale) lists the everyday fruit that most buyers order every week, with the standard pack for each:
+- **Bananas:** 40 lb case, green (to ripen yourself) or yellow (ripened). Ecuador and Central America.
+- **Strawberries:** 8 × 1 lb clamshells. California and Mexico.
+- **Blueberries:** 12 × 6 oz, from Peru or Mexico.
+- **Blackberries:** 12 × 6 oz, medium or premium quality. Mexico.
+- **Valencia oranges:** a case from Peru, or a 15 kg (33 lb) carton from Morocco.
+- **Lemons:** 7/10 bushel carton. US and Mexico.
+- **Limes:** 16 kg (35 lb) carton. Mexico.
+- **Cantaloupes:** half box. Central America and the US.
+- **Red Delicious apples:** 12 × 3 lb bags. Washington State.
+- **Tommy Atkins mangoes:** flat box; the count depends on the size grade. Ecuador.
+- **Kiwifruit:** 9 kg (20 lb) volume-fill box or single-layer tray. Chile.
+
+For pallet counts (for example, about 48 banana cases or about 120 strawberry flats per pallet), read [wholesale case sizes and pallet counts explained](/guides/wholesale-produce-case-sizes-and-pallet-counts).
+
+### Exotic fruit by the case
+Exotic fruit is quoted on request, because availability changes with the season. Depending on the time of year, that includes [mangosteen](/fruit/mangosteen), [rambutan](/fruit/rambutan), [lychee](/fruit/lychee), [dragon fruit](/fruit/dragon-fruit), [passion fruit](/fruit/passion-fruit), [soursop](/fruit/soursop), [papaya](/fruit/papaya) and [guava](/fruit/guava). Write what you need in the "exotic fruit or other items" box on the quote form, for example "6 cases dragon fruit, 4 cases passion fruit", and we'll tell you what's available and suggest an alternative when something is between seasons. The [exotic fruit season calendar](/guides/exotic-fruit-season-calendar) shows when each fruit is usually at its best.
+
+## The $1,000 minimum, and how to reach it
+Our minimum wholesale order is **$1,000**, and you can mix any fruit to reach it. Most buyers get there by combining a few cases of exotic fruit with the staples they already buy every week. A smoothie shop might pair bananas and strawberries with passion fruit and dragon fruit; a grocer might pair citrus, apples and melons with mangosteen and rambutan for the produce display. The quote form adds up your estimate at "from" prices as you choose cases, so you can see where you stand before you send it.
+
+## Full and mixed pallets
+If you have the cooler space, a full pallet of one fruit is the most efficient way to buy, and the quote form has a "+ 1 pallet" button for each fruit with a standard pallet count. Smaller stores and kitchens usually do better with a mixed pallet, several fruits on one pallet, so they get variety without overbuying any single item.
+
+## How a wholesale order works
+1. **Choose your cases** on the [wholesale page](/wholesale) and add any exotic fruit in the notes.
+2. **Tell us about your business:** business name, business type, delivery city and state or province, and when you need the fruit. A resale certificate or business number is optional.
+3. **Get a written quote within one business day,** with prices, availability and a delivery date. Case prices on the site are "from" prices; your quote confirms the exact price, pack and count before you pay.
+4. **Pay** by bank transfer (ACH or wire), Zelle, Chime, Apple Pay or Cash App. Payment details come with your quote.
+5. **Receive your order** by refrigerated freight at your loading dock or door. Check the fruit on arrival and tell us right away if anything is wrong.
+
+If you order on a schedule (every Monday, for example), say so in the "When do you need it?" field and we'll plan around it.
+
+## Why an Ohio distributor works for the whole region
+Our warehouse is in Perrysburg, Ohio, just outside Toledo. From there we serve businesses across Ohio and the Midwest, the East Coast, the South and the West, plus Canada. If you are close by, see [exotic fruit delivery in Ohio](/exotic-fruit-delivery/ohio) for local details. Freight is quoted for your exact address, so you know the full cost before you commit.
+
+## Buying wholesale from Canada
+We supply Canadian grocers, restaurants and juice bars as well as US customers. Prices are in US dollars. In the quote form, tell us whether you hold your own Safe Food for Canadians licence or use a customs broker, and we'll include what's needed to import fresh produce in your quote. More on [ordering from Canada](/canada).
+
+## Tips for choosing an exotic fruit distributor
+Whoever you buy from, ask these questions before your first order:
+- **Do they confirm prices in writing?** Produce prices change; a written quote protects you.
+- **What are the pack sizes?** Compare quotes case for case: a 40 lb banana box is not the same as a smaller box.
+- **Can you mix fruit on one order and one pallet?** That matters for smaller businesses.
+- **How is the fruit kept cold in transit?** Ask how it ships, not just how fast.
+- **What happens when a fruit is out of season?** A good distributor tells you early and offers an alternative.
+
+## Get a wholesale quote
+Ready to compare? Choose your cases and send your list on our [wholesale quote form](/wholesale). We'll reply within one business day with prices, availability and a delivery date for your business anywhere in the lower 48 US states, Washington DC or Canada.`,
+  },
 ];
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));
