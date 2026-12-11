@@ -80,3 +80,5 @@ Every SEO change goes here (newest first): date, what changed, why.
 - Guides: what-is-mangosteen-and-how-to-eat-it, rambutan-vs-lychee-vs-longan, how-to-tell-if-dragon-fruit-is-ripe, wholesale-produce-case-sizes-and-pallet-counts.
 - /sitemap.xml, robots.txt (blocks /api/, /cart, /thanks), canonical on every indexable page; /terms, /privacy, /cart, /thanks are noindex on purpose.
 - IndexNow key 49adc5740592dd40e3f2b626bf9da8cd (public/49adc5740592dd40e3f2b626bf9da8cd.txt).
+
+- 2026-12-11: GA4 lead events added — successful quote/order/contact/wholesale forms send generate_lead, account sign-ups send sign_up. GA tag and consent setup unchanged.
