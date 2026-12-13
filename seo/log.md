@@ -2,6 +2,11 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-14 — Deep site check + SC-038 (merchant listings)
+- Checks: `npm run check` passes; local + live crawl of all 163 sitemap URLs — 200, one H1, unique titles ≤ 65, descriptions 110–160, canonicals correct, OG tags, JSON-LD valid, no broken links/images, no placeholders, GA4 + lead events intact. Live: www/http → apex single 301, HSTS/nosniff/X-Frame-Options, TLS valid to 2027-01-12.
+- SC-038: /fruit/ Offer JSON-LD now has `hasMerchantReturnPolicy` (MerchantReturnNotPermitted, US + CA, link /terms), matching /terms "Damaged or missing fruit" (fruit in good condition can't be returned; damaged fruit is replaced or refunded). `shippingDetails` deliberately left out — shipping is quoted per order and no fee or delivery time may be published, so that warning stays.
+- Guide, delivery-area and city pages: the main photo (`g-hero`) had empty alt text; it now gets a descriptive alt from the photo name (e.g. "Fresh kiwi"). Small card images next to their own text labels stay decorative (alt="").
+
 ## 2026-12-11 — New guide: exotic fruit distributor (US & Canada)
 - Added /guides/exotic-fruit-distributor-us-canada ("Exotic Fruit Distributor for US & Canada: How Wholesale Works", ~1,200 words). Main keyword: "exotic fruit distributor"; secondary: exotic fruits distributor USA, wholesale exotic fruit supplier, Ohio fruit distributor.
 - Source: Search Demand sheet row "exotic fruits distributor" (USA, 17 impressions, position 86, landing /about, opportunity "no page").

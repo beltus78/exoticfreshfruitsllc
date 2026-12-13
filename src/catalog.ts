@@ -192,6 +192,11 @@ export const PRODUCTS: Product[] = [
 ];
 export const BY_SLUG = new Map(PRODUCTS.map((p) => [p.slug, p]));
 export const img = (name: string) => `/img/${name}.webp`;
+/** Descriptive alt text for a photo in public/img, from its file name. */
+export const imgAlt = (name: string) => {
+  const special: Record<string, string> = { hero: "Fresh exotic fruit", market: "Fresh fruit at a market", basket: "Basket of fresh fruit" };
+  return special[name] ?? `Fresh ${name.replace(/-\d+$/, "").replace(/-/g, " ")}`;
+};
 
 // ---------- wholesale (prices from the client, per case, USD; they move with season and quality) ----------
 export type Case = {

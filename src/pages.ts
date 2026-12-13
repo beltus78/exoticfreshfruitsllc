@@ -1,4 +1,4 @@
-import { BY_SLUG, CASES, CATS, CAT_BY, PRODUCTS, img, type Product } from "./catalog";
+import { BY_SLUG, CASES, CATS, CAT_BY, PRODUCTS, img, imgAlt, type Product } from "./catalog";
 import { FAQ, PRIVACY, TERMS, md } from "./content";
 import { GUIDES, GUIDE_BY } from "./guides";
 import { CITIES, CITY_BY, COUNTRIES, REGIONS, REGION_BY, slugify, type Region } from "./locations";
@@ -163,7 +163,9 @@ export function product(cur: Cur, slug: string): P | null {
     jsonLd: [{
       "@context": "https://schema.org", "@type": "Product", name: p.name, image: pics.map((x) => SITE.url + img(x)), description: `${p.blurb} ${p.taste}`, sku: p.slug, category: c.name,
       brand: { "@type": "Brand", name: SITE.name },
-      offers: { "@type": "Offer", url: `${SITE.url}/fruit/${p.slug}`, priceCurrency: "USD", price: p.price.toFixed(2), availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@id": `${SITE.url}/#store` } },
+      offers: { "@type": "Offer", url: `${SITE.url}/fruit/${p.slug}`, priceCurrency: "USD", price: p.price.toFixed(2), availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@id": `${SITE.url}/#store` },
+        // Matches /terms "Damaged or missing fruit": perishable fruit in good condition cannot be returned (damaged fruit is replaced or refunded). No shippingDetails: shipping is quoted per order and must not be published.
+        hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: ["US", "CA"], returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted", merchantReturnLink: `${SITE.url}/terms` } },
     }, crumbLd([["/shop", "Shop"], [`/shop/${c.slug}`, c.name], [`/fruit/${p.slug}`, p.name]])],
     body: `
 <section class="page-h slim"><div class="wrap">${crumbs([["/shop", "Shop"], [`/shop/${c.slug}`, c.name], [`/fruit/${p.slug}`, p.name]])}</div></section>
@@ -403,7 +405,7 @@ export function guide(slug: string): P | null {
     path: `/guides/${g.slug}`, title: g.title, rawTitle: true, description: g.description, ogType: "article", image: SITE.url + img(g.img),
     jsonLd: [{ "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, image: SITE.url + img(g.img), datePublished: g.published, dateModified: g.updated ?? g.published, author: { "@type": "Organization", name: SITE.name, url: SITE.url }, publisher: { "@id": `${SITE.url}/#store` }, mainEntityOfPage: `${SITE.url}/guides/${g.slug}` }, crumbLd([["/guides", "Fruit guides"], [`/guides/${g.slug}`, g.title]])],
     body: `<section class="page-h"><div class="wrap narrow">${crumbs([["/guides", "Fruit guides"], [`/guides/${g.slug}`, g.title]])}<h1 class="h1">${esc(g.title)}</h1><p class="note">Published ${g.published}${g.updated ? ` · Updated ${g.updated}` : ""} · ${SITE.name}</p></div></section>
-<section class="sec tight"><div class="wrap narrow prose"><img class="g-hero" src="${img(g.img)}" alt="" width="800" height="600">${md(g.body)}</div></section>
+<section class="sec tight"><div class="wrap narrow prose"><img class="g-hero" src="${img(g.img)}" alt="${esc(imgAlt(g.img))}" width="800" height="600">${md(g.body)}</div></section>
 <section class="sec sec-cream"><div class="wrap"><h2 class="h2">More fruit guides</h2><div class="gcards">${more.map((x) => `<a class="gcard" href="/guides/${x.slug}"><img src="${img(x.img)}" alt="" width="400" height="300" loading="lazy"><b>${esc(x.title)}</b><small>${esc(x.description)}</small></a>`).join("")}</div></div></section>`,
   };
 }
@@ -482,7 +484,7 @@ export function region(slug: string): P | null {
     description: r.description,
     jsonLd: [crumbLd(cr), faqLd(faq)],
     body: `<section class="page-h"><div class="wrap narrow">${crumbs(cr)}<h1 class="h1">${esc(title)}</h1><p class="lead">${esc(r.lead)}</p></div></section>
-<section class="sec tight"><div class="wrap narrow prose"><img class="g-hero" src="${img(r.img ?? "market")}" alt="" width="800" height="600">${md(r.body)}
+<section class="sec tight"><div class="wrap narrow prose"><img class="g-hero" src="${img(r.img ?? "market")}" alt="${esc(imgAlt(r.img ?? "market"))}" width="800" height="600">${md(r.body)}
 ${md(`## Cities we deliver to in ${r.name}
 We deliver to street addresses in every part of ${r.name}${r.country === "US" ? " (no P.O. boxes)" : ""}, including:
 ${r.cities.map((c) => `- ${cityHref(r, c)}`).join("\n")}
@@ -520,7 +522,7 @@ export function city(regionSlug: string, slug: string): P | null {
     path, title, rawTitle: true, description: c.description, image: SITE.url + img(c.img ?? r.img ?? "market"),
     jsonLd: [crumbLd(cr), faqLd(faq)],
     body: `<section class="page-h"><div class="wrap narrow">${crumbs(cr)}<h1 class="h1">${esc(title)}</h1><p class="lead">${esc(c.lead)}</p></div></section>
-<section class="sec tight"><div class="wrap narrow prose"><img class="g-hero" src="${img(c.img ?? r.img ?? "market")}" alt="" width="800" height="600">${md(c.body)}
+<section class="sec tight"><div class="wrap narrow prose"><img class="g-hero" src="${img(c.img ?? r.img ?? "market")}" alt="${esc(imgAlt(c.img ?? r.img ?? "market"))}" width="800" height="600">${md(c.body)}
 ${md(`## Ordering from ${c.name}
 Place your order online, and within ${PROMISES.replyHours} we email your total, including shipping to your ${c.name} address. Pay by Zelle, Chime, Apple Pay, Cash App or bank transfer, and we pack your fruit cold in ${PROMISES.shipsFrom}. Start with [exotic fruit](/shop/exotic-fruit), [fruit boxes and gift baskets](/shop/fruit-boxes) or [wholesale by the case](/wholesale).
 
