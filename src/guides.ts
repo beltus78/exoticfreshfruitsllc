@@ -343,5 +343,79 @@ Whoever you buy from, ask these questions before your first order:
 ## Get a wholesale quote
 Ready to compare? Choose your cases and send your list on our [wholesale quote form](/wholesale). We'll reply within one business day with prices, availability and a delivery date for your business anywhere in the lower 48 US states, Washington DC or Canada.`,
   },
+  {
+    slug: "exotic-fruit-delivery-how-it-works",
+    title: "Exotic Fruit Delivery in the US: How It Works",
+    description: "How exotic fruit delivery works: cold packing in Ohio, where we deliver in the US and Canada, which fruits travel well and what to do when your box arrives.",
+    published: "2026-12-15",
+    img: "market",
+    body: `
+Ordering tropical fruit online can feel like a leap of faith. Will a mangosteen survive a trip across the country? Should a papaya arrive hard? Who decides what shipping costs? This guide walks through exotic fruit delivery with us from start to finish: how an order moves from our warehouse in Perrysburg, Ohio to your door, which fruits travel best, and what to do in the first hour after the box arrives.
+
+## How exotic fruit delivery works, step by step
+We keep the process simple and we don't charge anything until you have seen the full total.
+- **1. Choose your fruit.** Add single fruits, [tropical discovery boxes](/shop/fruit-boxes) or gift baskets to your cart from the [shop](/shop), then place the order. No payment is taken at this point.
+- **2. Get your total by email.** Within one business day we email your final total, fruit plus shipping to your address, with payment instructions. Shipping is worked out for your order rather than charged as a flat fee, because cold shipping depends on your distance from Ohio and the size of your box.
+- **3. Pay the way that suits you.** We accept Zelle, Chime, Apple Pay, Cash App and bank transfer. Payment details only ever come by email with your order number, and we hold your order for 48 hours while payment arrives.
+- **4. We pack it cold.** Your fruit is hand-packed at our Perrysburg warehouse in an insulated box with cold packs.
+- **5. We ship and send tracking.** After payment, we ship on the next available shipping day with the carrier service that suits the distance, and we email you the tracking number.
+
+The details are on [how to order and pay](/how-to-order) and our [delivery page](/shipping).
+
+## Where we deliver
+- **United States:** street addresses in all of the lower 48 states and Washington DC.
+- **Canada:** home and wholesale orders across Canada. Your emailed total includes shipping and the paperwork for bringing fresh fruit into Canada. See [ordering from Canada](/canada).
+- **Not available:** Alaska, Hawaii, P.O. boxes and freight forwarders. Fresh fruit needs a real street address where someone can bring the box inside.
+
+If you want local tips for your state or province, find it in our [delivery areas](/exotic-fruit-delivery).
+
+## Ripe on arrival vs. ripen at home
+This is the part that surprises most first-time buyers. Not every fruit should arrive ready to eat.
+- **Packed to arrive ready to eat:** delicate fruit that does not get sweeter after picking, such as [mangosteen](/fruit/mangosteen), [lychee](/fruit/lychee), [rambutan](/fruit/rambutan) and berries. Eat these first.
+- **Sent slightly firm:** fruit that keeps ripening after harvest, such as [papaya](/fruit/papaya), [soursop](/fruit/soursop), [Ataulfo mangoes](/fruit/ataulfo-mangoes) and bananas. Shipping them firm protects them on the road; a few days on your counter finishes the job.
+
+A firm papaya or soursop on day one is normal and expected. It is not underripe fruit that was sent by mistake.
+
+## Which exotic fruits travel well?
+Some fruits are naturally better travelers than others, which is worth knowing if you are ordering for the first time or sending a gift.
+- **Tough-skinned fruit:** [dragon fruit](/fruit/dragon-fruit), [passion fruit](/fruit/passion-fruit), [longan](/fruit/longan) and mangosteen have shells or thick skins that protect the flesh.
+- **Fruit that ripens after picking:** papaya, mangoes, [guava](/fruit/guava) and soursop travel firm and soften at home.
+- **Large whole fruit:** [jackfruit](/fruit/jackfruit) and [durian](/fruit/durian) are heavy and sturdy; durian is offered fresh in season or frozen, depending on the time of year.
+- **More delicate fruit:** lychee, rambutan, [star fruit](/fruit/star-fruit) and berries are perfectly fine in a cold-packed box, but they are best eaten within a few days of arrival.
+
+Not sure where to start? A [medium tropical discovery box](/fruit/tropical-discovery-box-medium) mixes fruit chosen for the season, so you can taste several at once.
+
+## What to do when your box arrives
+- **Bring it inside right away.** Fresh fruit should not sit on a porch in heat or frost.
+- **Unpack the same day.** Lift everything out of the insulated box and remove the cold packs.
+- **Sort into two groups.** Delicate, ready-to-eat fruit goes in the fridge; firm fruit goes on the counter to ripen.
+- **Check everything.** If any fruit is damaged, email sales@exoticfreshfruitsllc.com within 24 hours of delivery with your order number and photos of the box and the fruit. We replace or refund the affected items.
+
+## How to store each fruit after delivery
+A quick reference for the fruits in our shop:
+- **Mangosteen:** a day or two at room temperature, then the fridge. Eat within three or four days.
+- **Lychee, longan and rambutan:** fridge, in a bag or container so they don't dry out. Eat within a few days.
+- **Dragon fruit:** fridge, for up to about a week.
+- **Star fruit:** fridge once it turns golden.
+- **Passion fruit:** counter until the skin wrinkles, then the fridge.
+- **Papaya:** counter until mostly yellow, then the fridge.
+- **Soursop:** counter until it gives like a ripe avocado, then eat or freeze the pulp.
+- **Mangoes and guava:** counter until fragrant and slightly soft.
+- **Jackfruit:** counter until it smells sweet; freeze any extra chunks.
+- **Durian:** keep frozen durian in the freezer and thaw before eating.
+
+To speed up slow fruit, put it in a paper bag with a banana or apple. For more detail, read [how to store and ripen tropical fruit](/guides/how-to-store-and-ripen-tropical-fruit), and for help with individual fruits see our [guides](/guides) on [dragon fruit ripeness](/guides/how-to-tell-if-dragon-fruit-is-ripe) and [papaya](/guides/how-to-tell-if-papaya-is-ripe).
+
+## Sending exotic fruit as a gift
+Exotic fruit delivery works the same way for gifts. Choose a box or basket from [fruit boxes and gift baskets](/shop/fruit-boxes), enter the recipient's address at checkout, tick "This is a gift" and add your message. A few tips:
+- **Check the address.** It must be a street address in the lower 48, DC or Canada, not a P.O. box.
+- **Make sure someone is home.** The box should be brought inside and unpacked promptly.
+- **Give the recipient a heads-up** if fruit like papaya might need a few days to ripen, or include it in your gift message.
+
+Our [exotic fruit gift box guide](/guides/exotic-fruit-gift-box-holiday-guide) helps you choose between boxes and baskets. Ordering for a business or by the case? Use the [wholesale quote form](/wholesale) instead.
+
+## Order exotic fruit for delivery
+Browse the [shop](/shop), add the fruit or box you want and place your order. Within one business day we email your total, including shipping, so you know exactly what you're paying before anything is charged.`,
+  },
 ];
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));
