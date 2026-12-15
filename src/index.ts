@@ -1,4 +1,4 @@
-import { BY_SLUG, CASE_BY, CATS, PRODUCTS } from "./catalog";
+import { CASE_BY, CATS, PRODUCTS, orderable } from "./catalog";
 import { GUIDES } from "./guides";
 import { CITIES, COUNTRIES, LOCATIONS_UPDATED, REGIONS } from "./locations";
 import { esc, layout, setVerify, type Page } from "./html";
@@ -89,7 +89,7 @@ function route(cur: Cur, path: string, url: URL) {
 }
 
 // ---------- sitemap ----------
-const CONTENT_UPDATED = "2026-12-11";
+const CONTENT_UPDATED = "2026-12-15";
 function sitemap() {
   const pages: [string, string][] = [
     ...["/", "/shop", "/wholesale", "/how-to-order", "/shipping", "/canada", "/faq", "/about", "/contact"].map((p) => [p, CONTENT_UPDATED] as [string, string]),
@@ -156,7 +156,7 @@ async function order(req: Request, env: Env) {
     if (/\b(p\.?\s*o\.?\s*box|post office box)\b/i.test(o.address)) c.fail("We can't deliver to P.O. boxes. Please enter a street address.");
     const raw = (d["items"] && typeof d["items"] === "object" ? d["items"] : {}) as Record<string, unknown>;
     const items = Object.entries(raw).map(([slug, q]) => {
-      const p = BY_SLUG.get(slug); const qty = Math.floor(Number(q));
+      const p = orderable(slug); const qty = Math.floor(Number(q)); // price-on-request items are never orderable
       if (!p || !(qty >= 1 && qty <= 50)) return null;
       return { slug: p.slug, name: p.name, pack: p.pack, qty, price_usd: p.price, line_usd: Math.round(p.price * qty * 100) / 100 };
     }).filter((x): x is NonNullable<typeof x> => !!x);

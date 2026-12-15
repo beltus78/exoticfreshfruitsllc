@@ -1,4 +1,4 @@
-import { CATS, img, type Product } from "./catalog";
+import { CATS, hasPrice, img, type Product } from "./catalog";
 import { PAY, PAY_LABEL, SITE, addressLine, money, shown, type Cur } from "./site";
 
 export const esc = (v: unknown) =>
@@ -18,11 +18,15 @@ export const LOGO = `<span class="logo">${MARK}<span class="logo-t"><b>Exotic Fr
 
 /** Product card used in every listing. */
 export function card(p: Product, cur: Cur, eager = false) {
-  return `<article class="card" data-p data-cat="${p.cat}" data-price="${p.price}" data-q="${esc(`${p.name} ${p.origin}`.toLowerCase())}">
+  // Price on request: no price, no Add button — the card links to the product page's quote form instead.
+  const foot = hasPrice(p)
+    ? `<p class="card-p"><b>${money(p.price)}</b>${cur === "CAD" ? `<small>${money(p.price, "CAD")}</small>` : ""}</p><button class="add" type="button" data-add="${p.slug}" aria-label="Add ${esc(p.name)} to cart">Add</button>`
+    : `<p class="card-p card-por"><b>Price on request</b></p><a class="add" href="/fruit/${p.slug}#quote" aria-label="Ask for a price: ${esc(p.name)}">Ask</a>`;
+  return `<article class="card" data-p data-cat="${p.cat}" data-price="${hasPrice(p) ? p.price : ""}" data-q="${esc(`${p.name} ${p.origin}`.toLowerCase())}">
 <a class="card-img" href="/fruit/${p.slug}" tabindex="-1" aria-hidden="true"><img src="${img(p.img)}" alt="" width="400" height="300"${eager ? "" : ' loading="lazy"'} decoding="async">${p.badge ? `<span class="chip">${esc(p.badge)}</span>` : ""}</a>
 <div class="card-b"><h3 class="card-h"><a href="/fruit/${p.slug}">${esc(p.name)}</a></h3>
 <p class="card-m">${esc(p.pack)}</p><p class="card-d">${esc(p.blurb)}</p>
-<div class="card-f"><p class="card-p"><b>${money(p.price)}</b>${cur === "CAD" ? `<small>${money(p.price, "CAD")}</small>` : ""}</p><button class="add" type="button" data-add="${p.slug}" aria-label="Add ${esc(p.name)} to cart">Add</button></div></div></article>`;
+<div class="card-f">${foot}</div></div></article>`;
 }
 
 export const crumbs = (items: [string, string][]) =>
@@ -64,7 +68,7 @@ ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="can
 ${VERIFY.google ? `<meta name="google-site-verification" content="${esc(VERIFY.google)}">` : ""}${VERIFY.bing ? `<meta name="msvalidate.01" content="${esc(VERIFY.bing)}">` : ""}
 <meta name="theme-color" content="#12372A"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/fraunces-900.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=1">
+<link rel="stylesheet" href="/styles.css?v=2">
 ${[storeLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("")}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -89,6 +93,6 @@ ${[storeLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+jso
 <p class="small ft-copy">© ${new Date().getUTCFullYear()} ${esc(SITE.company)} · ${esc(addressLine())}. All rights reserved.</p></div></footer>
 ${wa ? `<a class="wa" href="https://wa.me/${wa.replace(/\D/g, "")}" aria-label="Chat on WhatsApp">WA</a>` : ""}
 <script>window.__CUR=${JSON.stringify(pg.cur)};${pg.scriptData ? `window.__D=${JSON.stringify(pg.scriptData).replace(/</g, "\\u003c")};` : ""}</script>
-<script src="/app.js?v=2" defer></script><script src="/motion.js?v=1" defer></script>
+<script src="/app.js?v=3" defer></script><script src="/motion.js?v=1" defer></script>
 </body></html>`;
 }

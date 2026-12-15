@@ -414,6 +414,7 @@ Unpack it the same day. Refrigerate the delicate fruit, set the firm fruit on th
   },
   {
     slug: "exotic-fruits-list-names-and-how-to-eat-them",
+    updated: "2026-12-15",
     title: "Exotic Fruits List: 14 Tropical Fruits & How to Eat Them",
     description: "A list of 14 exotic and tropical fruits: what mangosteen, rambutan, durian, soursop, dragon fruit and the rest look and taste like, and how to eat each one.",
     published: D, img: "market",
@@ -461,6 +462,17 @@ Small, golden and smooth-skinned. Very sweet with silky, fiber-free flesh. Slice
 
 ## Kiwifruit
 Fuzzy brown skin; bright green flesh. Sweet-tart and juicy. Halve and scoop, or eat the skin. [Buy kiwifruit](/fruit/kiwi)
+
+## Rarer fruits we source to order
+Beyond the fruits above, we source these on request (price on request — ask on each page):
+- **[Cherimoya](/fruit/cherimoya):** green, scaly custard apple; creamy, banana-vanilla flesh. Halve and spoon; skip the black seeds.
+- **[Sapodilla](/fruit/sapodilla) (chico, chikoo):** brown skin, brown-sugar flesh. Eat only when soft.
+- **[Mamey sapote](/fruit/mamey-sapote):** salmon-orange flesh tasting of sweet potato and almond; the classic batido fruit.
+- **[Kiwano](/fruit/kiwano) (horned melon):** spiky orange shell, lime-green jelly. Halve and squeeze.
+- **[Feijoa](/fruit/feijoa) (pineapple guava):** small, green and very fragrant. Halve and scoop.
+- **[Buddha's hand](/fruit/buddhas-hand):** a fingered citron used for zest and candied peel.
+- **[Finger limes](/fruit/finger-limes):** "citrus caviar" pearls for seafood and cocktails.
+- **[Yellow dragon fruit](/fruit/yellow-dragon-fruit):** the sweetest pitaya, with golden skin and white flesh.
 
 ## Where to start
 If you can only pick one, start with **mangosteen** or **rambutan** — easy to eat and loved by almost everyone. Or let us choose: a [tropical discovery box](/shop/fruit-boxes) brings 6 to 16 varieties at once. See what's best right now in our [exotic fruit season calendar](/guides/exotic-fruit-season-calendar), and check [where we deliver](/exotic-fruit-delivery).`,

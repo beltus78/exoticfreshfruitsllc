@@ -1,4 +1,4 @@
-import { BY_SLUG, CASES, CATS, CAT_BY, PRODUCTS, img, imgAlt, type Product } from "./catalog";
+import { BY_SLUG, CASES, CATS, CAT_BY, PRODUCTS, hasPrice, img, imgAlt, isArt, type Product } from "./catalog";
 import { FAQ, PRIVACY, TERMS, md } from "./content";
 import { GUIDES, GUIDE_BY } from "./guides";
 import { CITIES, CITY_BY, COUNTRIES, REGIONS, REGION_BY, slugify, type Region } from "./locations";
@@ -16,7 +16,8 @@ const listLd = (name: string, items: Product[]) => ({
   "@context": "https://schema.org", "@type": "ItemList", name,
   itemListElement: items.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE.url}/fruit/${p.slug}`, name: p.name })),
 });
-const catalogData = () => Object.fromEntries(PRODUCTS.map((p) => [p.slug, { n: p.name, k: p.pack, p: p.price, i: img(p.img) }]));
+/** Cart catalog sent to the browser: priced items only, so a "Price on request" item can never be added to the cart. */
+export const catalogData = () => Object.fromEntries(PRODUCTS.filter(hasPrice).map((p) => [p.slug, { n: p.name, k: p.pack, p: p.price, i: img(p.img) }]));
 const steps = `<ol class="steps" data-stagger>
 <li><b>1</b><h3>Pick your fruit</h3><p>Add fruit, boxes or gift baskets to your cart and place your order — no payment yet.</p></li>
 <li><b>2</b><h3>Get your total</h3><p>Within ${PROMISES.replyHours} we email your final total with shipping and the payment details.</p></li>
@@ -51,7 +52,7 @@ ${flies.map(([i, im, name, pos]) => `<div class="fly-pos" style="${pos}"><a clas
 
 <section class="sec"><div class="wrap">
 <div class="sec-h" data-reveal><p class="kicker">Shop by aisle</p><h2 class="h2" data-split>Three ways to fill your fruit bowl</h2></div>
-<div class="tiles" data-stagger>${CATS.map((c) => `<a class="tile" href="/shop/${c.slug}"><img src="${img(c.img)}" alt="" width="400" height="300" loading="lazy"><span class="tile-b"><b>${esc(c.name)}</b><small>${esc(c.intro.split(" — ")[0]!.split(".")[0])}</small><i>Shop →</i></span></a>`).join("")}</div>
+<div class="tiles" data-stagger>${CATS.slice(0, 3).map((c) => `<a class="tile" href="/shop/${c.slug}"><img src="${img(c.img)}" alt="" width="400" height="300" loading="lazy"><span class="tile-b"><b>${esc(c.name)}</b><small>${esc(c.intro.split(" — ")[0]!.split(".")[0])}</small><i>Shop →</i></span></a>`).join("")}</div>
 </div></section>
 
 <section class="sec sec-cream"><div class="wrap">
@@ -118,7 +119,10 @@ const PRODUCT_GUIDE: Record<string, string> = {
   mangosteen: "what-is-mangosteen-and-how-to-eat-it", rambutan: "rambutan-vs-lychee-vs-longan", lychee: "rambutan-vs-lychee-vs-longan", longan: "rambutan-vs-lychee-vs-longan",
   "dragon-fruit": "how-to-tell-if-dragon-fruit-is-ripe", soursop: "how-to-eat-soursop", "passion-fruit": "how-to-eat-passion-fruit",
   durian: "what-does-durian-taste-like", jackfruit: "how-to-cut-jackfruit", guava: "how-to-eat-guava", papaya: "how-to-tell-if-papaya-is-ripe",
-  "star-fruit": "how-to-eat-star-fruit", "ataulfo-mangoes": "how-to-store-and-ripen-tropical-fruit", bananas: "how-to-store-and-ripen-tropical-fruit", kiwi: "how-to-store-and-ripen-tropical-fruit",
+  "star-fruit": "how-to-eat-star-fruit", "yellow-dragon-fruit": "how-to-tell-if-dragon-fruit-is-ripe", "mangosteen-box": "what-is-mangosteen-and-how-to-eat-it", "dragon-fruit-box": "how-to-tell-if-dragon-fruit-is-ripe",
+  "frozen-durian-pulp": "what-does-durian-taste-like", "frozen-soursop-pulp": "how-to-eat-soursop", "frozen-jackfruit": "how-to-cut-jackfruit", "frozen-acai-pulp": "wholesale-fruit-for-juice-bars-and-smoothie-shops",
+  "buddhas-hand": "lunar-new-year-fruit-gifts", "corporate-fruit-gift-boxes": "office-fruit-delivery-and-corporate-fruit-gifts", "holiday-exotic-fruit-gift-box": "exotic-fruit-gift-box-holiday-guide",
+  cherimoya: "exotic-fruits-list-names-and-how-to-eat-them", sapodilla: "exotic-fruits-list-names-and-how-to-eat-them", "mamey-sapote": "exotic-fruits-list-names-and-how-to-eat-them", kiwano: "exotic-fruits-list-names-and-how-to-eat-them", feijoa: "exotic-fruits-list-names-and-how-to-eat-them", "finger-limes": "exotic-fruits-list-names-and-how-to-eat-them", "ataulfo-mangoes": "how-to-store-and-ripen-tropical-fruit", bananas: "how-to-store-and-ripen-tropical-fruit", kiwi: "how-to-store-and-ripen-tropical-fruit",
 };
 /** Wholesale case(s) that match a retail product. */
 const PRODUCT_CASES: Record<string, string[]> = {
@@ -129,7 +133,8 @@ const PRODUCT_CASES: Record<string, string[]> = {
 /** "Buy … online" text under the product: where we deliver, how ordering works, related guide and wholesale link. */
 function productMore(p: Product): string {
   const box = p.cat === "fruit-boxes";
-  const g = GUIDE_BY.get(box ? "exotic-fruit-gift-box-holiday-guide" : PRODUCT_GUIDE[p.slug] ?? "");
+  const g = GUIDE_BY.get(PRODUCT_GUIDE[p.slug] ?? (box ? "exotic-fruit-gift-box-holiday-guide" : ""));
+  if (!hasPrice(p)) return quoteMore(p, g);
   const cases = (PRODUCT_CASES[p.slug] ?? []).map((s) => CASES.find((c) => c.slug === s)).filter((c) => c !== undefined);
   const wholesale = cases.length
     ? `## ${p.name} wholesale
@@ -151,35 +156,65 @@ New to ${box ? "exotic fruit gifts" : p.name.toLowerCase()}? Read our guide: [${
 ` : ""}
 ${wholesale}`);
 }
+/** Text under a "Price on request" product: what it is, how to ask for a price, related guide, wholesale. Never a price, stock level or delivery time. */
+function quoteMore(p: Product, g: { slug: string; title: string } | undefined): string {
+  const frozen = p.cat === "frozen-fruit";
+  return md(`${p.about ?? ""}
+
+## How to order ${p.name.toLowerCase()}
+${p.name} is **sourced to order** — ask for availability. Send the form below (or email ${SITE.email}) and within ${PROMISES.replyHours} we reply with the price, what we can source and when, and a shipping quote to your address. Nothing is charged until you accept the quote; then you pay by ${PAY.map((m) => m === "bank" ? "bank transfer" : PAY_LABEL[m]).join(", ").replace(/, ([^,]+)$/, " or $1")}.
+
+${frozen ? "Frozen goods ship separately from our fresh cold-packed boxes, so we confirm whether and how we can ship them frozen to your address before you order." : `We deliver to homes in the lower 48 US states, Washington DC and across Canada (no Alaska, Hawaii or P.O. boxes), packed cold at our warehouse in ${PROMISES.shipsFrom}.`} Read [how ordering works](/how-to-order)${frozen ? "" : ", the [delivery details](/shipping)"} or [ordering from Canada](/canada).
+${g ? `
+Learn more: [${g.title}](/guides/${g.slug}).
+` : ""}
+## Buying for a business?
+Stores, restaurants, juice bars, caterers and offices can request ${p.name.toLowerCase()} by the case on our [wholesale quote form](/wholesale) — list it in the "exotic fruit or other items" box. The wholesale minimum is ${MIN}, mixed with any other fruit.`);
+}
+/** Price request form on a "Price on request" product page (posts to /api/contact, like the contact page). */
+const quoteForm = (p: Product) => `<section class="sec sec-cream" id="quote"><div class="wrap narrow quote-box"><h2 class="h2">Ask for a price: ${esc(p.name)}</h2>
+<p class="lead">Tell us how much you need and where to deliver. We reply within ${PROMISES.replyHours} with the price, availability and a shipping quote — no payment until you accept.</p>
+<form class="form" data-contact novalidate><input type="hidden" name="topic" value="${esc(`Quote: ${p.name}`.slice(0, 60))}">
+<div class="f2"><label>Name<input name="name" required maxlength="120" autocomplete="name"></label><label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label></div>
+<label>Phone (optional)<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+<label>What do you need?<textarea name="message" rows="5" required maxlength="3000" placeholder="Quantity, home or business, delivery ZIP or postal code, date needed, anything else we should know"></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="err" data-err role="alert" hidden></p><p class="ok" data-ok hidden>Thanks — your request is on its way. We reply within ${PROMISES.replyHours}.</p>
+<button class="btn btn-mango" type="submit">Send price request</button></form>
+<p class="note">Ordering by the case for a business? Use the <a href="/wholesale">wholesale quote form</a>.</p></div></section>`;
 export function product(cur: Cur, slug: string): P | null {
   const p = BY_SLUG.get(slug); if (!p) return null;
   const c = CAT_BY.get(p.cat)!;
   const related = PRODUCTS.filter((x) => x.cat === p.cat && x.slug !== p.slug).slice(0, 4);
   const pics = [p.img, ...(p.img2 ? [p.img2] : [])];
+  const priced = hasPrice(p);
+  const crumbItems: [string, string][] = [["/shop", "Shop"], [`/shop/${c.slug}`, c.name], [`/fruit/${p.slug}`, p.name]];
   return {
-    path: `/fruit/${p.slug}`, title: `${p.name} — Buy Online, Delivered Fresh`,
-    description: `${p.name} (${p.pack}) — ${p.blurb} Packed cold in Ohio and delivered across the US and Canada.`,
-    image: SITE.url + img(p.img), ogType: "product", scriptData: { catalog: catalogData() },
-    jsonLd: [{
+    path: `/fruit/${p.slug}`, title: p.seoTitle ?? `${p.name} — Buy Online, Delivered Fresh`, rawTitle: !!p.seoTitle,
+    description: p.seoDesc ?? `${p.name} (${p.pack}) — ${p.blurb} Packed cold in Ohio and delivered across the US and Canada.`,
+    image: isArt(p.img) ? undefined : SITE.url + img(p.img), ogType: "product", scriptData: { catalog: catalogData() },
+    // Product + Offer only with a real price; "Price on request" pages carry breadcrumbs only (no Product markup without offers).
+    jsonLd: !priced ? [crumbLd(crumbItems)] : [{
       "@context": "https://schema.org", "@type": "Product", name: p.name, image: pics.map((x) => SITE.url + img(x)), description: `${p.blurb} ${p.taste}`, sku: p.slug, category: c.name,
       brand: { "@type": "Brand", name: SITE.name },
       offers: { "@type": "Offer", url: `${SITE.url}/fruit/${p.slug}`, priceCurrency: "USD", price: p.price.toFixed(2), availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@id": `${SITE.url}/#store` },
         // Matches /terms "Damaged or missing fruit": perishable fruit in good condition cannot be returned (damaged fruit is replaced or refunded). No shippingDetails: shipping is quoted per order and must not be published.
         hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: ["US", "CA"], returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted", merchantReturnLink: `${SITE.url}/terms` } },
-    }, crumbLd([["/shop", "Shop"], [`/shop/${c.slug}`, c.name], [`/fruit/${p.slug}`, p.name]])],
+    }, crumbLd(crumbItems)],
     body: `
 <section class="page-h slim"><div class="wrap">${crumbs([["/shop", "Shop"], [`/shop/${c.slug}`, c.name], [`/fruit/${p.slug}`, p.name]])}</div></section>
 <section class="sec tight"><div class="wrap pdp">
-<div class="pdp-gal" data-reveal="zoom">${pics.map((x, i) => `<img src="${img(x)}" alt="${esc(p.name)}${i ? " — close-up" : ""}" width="800" height="600"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join("")}${p.badge ? `<span class="chip">${esc(p.badge)}</span>` : ""}</div>
-<div class="pdp-info"><p class="kicker">${esc(c.name)}</p><h1 class="h1">${esc(p.name)}</h1><p class="lead">${esc(p.blurb)}</p>
-<p class="pdp-price"><b>${money(p.price)}</b> <span>${esc(p.pack)}</span>${cur === "CAD" ? `<small>${money(p.price, "CAD")}</small>` : ""}</p>
+<div class="pdp-gal" data-reveal="zoom">${pics.map((x, i) => `<img src="${img(x)}" alt="${esc(p.name)}${isArt(x) ? " — illustration" : i ? " — close-up" : ""}" width="800" height="600"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join("")}${p.badge ? `<span class="chip">${esc(p.badge)}</span>` : ""}</div>
+<div class="pdp-info"><p class="kicker">${esc(c.name)}</p><h1 class="h1">${esc(p.name)}</h1><p class="lead">${esc(p.blurb)}</p>${p.aka ? `<p class="aka">Also spelled or called: ${esc(p.aka)}</p>` : ""}
+${priced ? `<p class="pdp-price"><b>${money(p.price)}</b> <span>${esc(p.pack)}</span>${cur === "CAD" ? `<small>${money(p.price, "CAD")}</small>` : ""}</p>
 <div class="pdp-buy"><label class="qty"><span class="sr">Quantity</span><button type="button" data-q="-1" aria-label="Less">−</button><input type="number" min="1" max="20" value="1" data-qty inputmode="numeric"><button type="button" data-q="1" aria-label="More">+</button></label>
-<button class="btn btn-mango" type="button" data-add="${p.slug}" data-withqty>Add to cart</button></div>
-<ul class="facts"><li><b>Origin</b>${esc(p.origin)}</li><li><b>Season</b>${esc(p.season)}</li><li><b>Ships from</b>${esc(PROMISES.shipsFrom)}, packed cold</li><li><b>Delivery</b>Lower 48 US states &amp; Canada · shipping quoted after you order</li></ul>
+<button class="btn btn-mango" type="button" data-add="${p.slug}" data-withqty>Add to cart</button></div>` : `<p class="pdp-price pdp-por"><b>Price on request</b> <span>${esc(p.pack)}</span></p>
+<div class="pdp-buy"><a class="btn btn-mango" href="#quote">Request a price</a><a class="btn btn-line" href="/wholesale">Wholesale quote</a></div>`}
+<ul class="facts"><li><b>Origin</b>${esc(p.origin)}</li><li><b>Season</b>${esc(p.season)}</li>${priced ? "" : "<li><b>Availability</b>Sourced to order — ask for availability</li>"}<li><b>Ships from</b>${esc(PROMISES.shipsFrom)}, packed cold</li><li><b>Delivery</b>Lower 48 US states &amp; Canada · shipping quoted after you order</li></ul>
 <div class="pdp-acc"><details open><summary>What it tastes like</summary><p>${esc(p.taste)}</p></details><details><summary>How to eat it</summary><p>${esc(p.eat)}</p></details><details><summary>Ripeness &amp; storage</summary><p>${esc(p.keep)}</p></details></div>
 <p class="note">Buying for a store or restaurant? <a href="/wholesale">Get wholesale case prices</a>.</p></div>
 </div></section>
 <section class="sec tight"><div class="wrap narrow prose">${productMore(p)}</div></section>
+${priced ? "" : quoteForm(p)}
 ${related.length ? `<section class="sec sec-cream"><div class="wrap"><div class="sec-h row"><h2 class="h2">You may also like</h2><a class="link" href="/shop/${c.slug}">All ${esc(c.short.toLowerCase())} →</a></div><div class="grid">${related.map((x) => card(x, cur)).join("")}</div></div></section>` : ""}`,
   };
 }

@@ -5,6 +5,7 @@ const D = "2026-12-10";
 export const TRADE_GUIDES: Guide[] = [
   {
     slug: "wholesale-fruit-for-juice-bars-and-smoothie-shops",
+    updated: "2026-12-15",
     title: "Wholesale Fruit for Juice Bars & Smoothie Shops: A Buying Guide",
     description: "How juice bars, smoothie and bubble tea shops buy fruit wholesale: which fruit to buy by the case, ordering for ripeness, storage, seasonality and exotic menu ideas.",
     published: D, img: "strawberry",
@@ -32,6 +33,8 @@ Every shop has a strawberry-banana. Exotic fruit is how you stand out:
 - **[Papaya](/fruit/papaya):** mellow and creamy, great with lime and pineapple.
 
 Exotic fruit is quoted on request — ask for it in the "exotic fruit" box of the [wholesale quote form](/wholesale).
+
+Need it all year? Frozen pulp keeps your menu steady when fresh fruit is out of season: [frozen açaí](/fruit/frozen-acai-pulp) for bowls, [frozen soursop (guanábana) pulp](/fruit/frozen-soursop-pulp) for batidos, and [frozen durian](/fruit/frozen-durian-pulp) for dessert drinks — see all [frozen tropical fruit](/shop/frozen-fruit).
 
 ## Order for ripeness, not just quantity
 - **Ripen-at-the-shop fruit** (bananas, mangoes, papaya, soursop) should arrive a few days before you need it. Stagger orders so you always have fruit at every stage.
@@ -173,6 +176,7 @@ Lunar New Year falls in late January or February, a busy time for fresh fruit. O
   },
   {
     slug: "office-fruit-delivery-and-corporate-fruit-gifts",
+    updated: "2026-12-15",
     title: "Office Fruit Delivery & Corporate Fruit Gifts: A Guide",
     description: "How to send fruit to an office or clients: fruit gift baskets vs bulk fruit by the case, how much fruit a team needs, gift message tips and ordering for many addresses.",
     published: D, img: "basket",
@@ -197,7 +201,7 @@ A gift basket of 10 to 14 pieces of fruit suits a small team. For a larger team 
 - Suggest a fruit to try first; it gets people talking.
 
 ## Sending to many addresses
-Sending baskets to clients in several cities, or to remote employees at home? Send us the list of addresses on the [wholesale quote form](/wholesale) or [contact us](/contact). We'll quote the whole order, including shipping to each address, in one email.
+Sending baskets to clients in several cities, or to remote employees at home? Ask for a quote on [corporate exotic fruit gift boxes](/fruit/corporate-fruit-gift-boxes), or send us the list of addresses on the [wholesale quote form](/wholesale) or [contact us](/contact). We'll quote the whole order, including shipping to each address, in one email.
 
 ## Delivery tips for offices
 - Make sure someone will be in the office to receive the box — not on a holiday week or a remote day.

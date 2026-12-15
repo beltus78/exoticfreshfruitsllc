@@ -16,10 +16,12 @@ export const GUIDES: Guide[] = [
     title: "What Is Mangosteen? Taste, How to Eat It & How to Pick One",
     description: "Mangosteen explained: what the queen of fruits tastes like, when it is in season, how to open it without staining, how to pick a ripe one and how long it keeps.",
     published: "2026-12-04",
-    updated: "2026-12-09",
+    updated: "2026-12-15",
     img: "mangosteen",
     body: `
 Mangosteen is a small, round tropical fruit with a thick purple shell and a green cap. Inside are soft, snow-white segments arranged like the cloves of a garlic bulb. It is often called the "queen of fruits", and once you taste one it's easy to see why.
+
+Also spelled mangostien, mongosteen, mangostine or mangostein; it is **măng cụt** in Vietnamese and **manggis** in Malay and Indonesian.
 
 ## What does mangosteen taste like?
 The flavor is sweet and gently tangy. Most people describe it as a mix of peach, lychee, pineapple and a hint of vanilla. The texture is soft and juicy — it melts rather than crunches.
@@ -58,7 +60,7 @@ Eat mangosteens within three or four days. Keep them at room temperature for a d
 Mangosteen grows in hot, humid places: Thailand, Indonesia, Malaysia, the Philippines, and closer to home in Puerto Rico, Mexico and Central America. The trees take years to fruit, which is one reason the fruit is special.
 
 ## Buy mangosteen online
-We ship [fresh mangosteen](/fruit/mangosteen) packed cold from Ohio to the US and Canada, and it's part of most of our [tropical discovery boxes](/shop/fruit-boxes). New to exotic fruit? Read [rambutan vs lychee vs longan](/guides/rambutan-vs-lychee-vs-longan) next.`,
+We ship [fresh mangosteen](/fruit/mangosteen) packed cold from Ohio to the US and Canada — by the pound or as a full [mangosteen box](/fruit/mangosteen-box) — and it's part of most of our [tropical discovery boxes](/shop/fruit-boxes). New to exotic fruit? Read [rambutan vs lychee vs longan](/guides/rambutan-vs-lychee-vs-longan) next.`,
   },
   {
     slug: "rambutan-vs-lychee-vs-longan",
@@ -189,6 +191,7 @@ Our minimum wholesale order is $1,000. Choose your cases on the [wholesale page]
     title: "Exotic Fruit Gift Box Guide: Holiday Fruit Gifts That Wow",
     description: "How to choose an exotic fruit gift box for the holidays: which box suits whom, fruits that travel well, gift message tips and how to order for the US or Canada.",
     published: "2026-12-04",
+    updated: "2026-12-15",
     img: "basket",
     body: `
 A box of exotic fruit is one of the few holiday gifts that nobody already owns. It's colorful, it gets opened the day it arrives, and it usually starts a conversation: "What is this purple one, and how do I eat it?" This guide walks you through choosing the right exotic fruit gift box, picking fruit that travels well in winter, writing the gift message and placing the order so the box reaches the right door.
@@ -261,7 +264,7 @@ Fruit should come out of the box and into the fridge or fruit bowl soon after de
 The same boxes work all winter: New Year's parties, Lunar New Year (when fruit gifts are a long tradition in many families), Valentine's Day, birthdays and thank-you gifts. Because contents change with the season, a box sent in January won't look exactly like one sent in December — which keeps repeat gifts interesting.
 
 ## Gifts for a whole team or customer list?
-Sending fruit to many addresses, or stocking a store, café or hotel with exotic fruit for the season? Businesses can request a wholesale quote by the case — use the Wholesale link at the top of any page.
+Sending fruit to many addresses? Ask for a quote on [corporate exotic fruit gift boxes](/fruit/corporate-fruit-gift-boxes) — one list, one budget per box, your message on every card. Want one special gift built around the recipient's favorite fruit? Ask for a [custom holiday exotic fruit gift box](/fruit/holiday-exotic-fruit-gift-box). Stocking a store, café or hotel with exotic fruit for the season? Businesses can request a wholesale quote by the case — use the Wholesale link at the top of any page.
 
 ## Send an exotic fruit gift box today
 Browse every [fruit box and gift basket](/shop/fruit-boxes), add your gift message at checkout and we'll take care of the packing. Prefer to build your own mix? Start from the full range of exotic fruit.`,

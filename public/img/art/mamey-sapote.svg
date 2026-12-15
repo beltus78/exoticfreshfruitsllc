@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Mamey sapote illustration">
+<rect width="800" height="600" fill="#FCE3D3"/>
+<circle cx="640" cy="110" r="150" fill="#fff" opacity=".35"/><circle cx="120" cy="520" r="120" fill="#fff" opacity=".25"/>
+<g transform="translate(400 255)"><ellipse cx="-110" cy="0" rx="85" ry="160" fill="#8B5A3C" transform="rotate(-15 -110 0)"/><g transform="translate(90 10) rotate(12)"><ellipse rx="88" ry="165" fill="#8B5A3C"/><ellipse rx="72" ry="148" fill="#F07A48"/><ellipse rx="34" ry="78" fill="#3A2214"/><ellipse cx="-10" cy="-30" rx="10" ry="30" fill="#6E4630"/></g></g>
+<text x="400" y="520" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="46" font-weight="700" fill="#12372A">Mamey sapote</text>
+<text x="400" y="560" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" letter-spacing="3" fill="#12372A" opacity=".7">SALMON FLESH · SOURCED TO ORDER</text>
+</svg>

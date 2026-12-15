@@ -29,20 +29,52 @@ Ordering a fruit box online works the same way as ordering fruit for yourself: p
 - **[Exotic fruit gift basket](/fruit/exotic-fruit-gift-basket)** and the **[large basket](/fruit/exotic-fruit-gift-basket-large):** hand-packed in a reusable basket to look good the moment it's opened.
 - **[Deluxe exotic collection](/fruit/deluxe-exotic-collection):** the widest selection, for a gift that really stands out.
 
-Box contents change with the season, so each one is packed with the best exotic fruit we have that week. For ideas on who gets which box, read our [exotic fruit gift box guide](/guides/exotic-fruit-gift-box-holiday-guide). Ordering boxes for a team, clients or an event? Ask about [wholesale](/wholesale).`,
+Box contents change with the season, so each one is packed with the best exotic fruit we have that week. For ideas on who gets which box, read our [exotic fruit gift box guide](/guides/exotic-fruit-gift-box-holiday-guide). Ordering boxes for a team, clients or an event? Ask about [wholesale](/wholesale).
+
+## Holiday, corporate and single-fruit boxes
+Need something the shop doesn't list? We build gifts and bulk boxes to order, priced by quote:
+- **[Holiday exotic fruit gift box](/fruit/holiday-exotic-fruit-gift-box):** a custom box for Christmas, Lunar New Year or Diwali, packed with the best fruit of the season.
+- **[Corporate fruit gift boxes](/fruit/corporate-fruit-gift-boxes):** one gift sent to many clients or staff, with your message on every card.
+- **[Mangosteen box](/fruit/mangosteen-box)** and **[dragon fruit box](/fruit/dragon-fruit-box):** a full box of one favorite fruit for families, parties and fans.`,
+  },
+  {
+    slug: "frozen-fruit", name: "Frozen tropical fruit & pulp", short: "Frozen fruit", img: "soursop",
+    title: "Frozen Tropical Fruit & Pulp — Durian, Soursop, Açaí",
+    intro: "Frozen durian, soursop (guanábana) pulp, açaí and jackfruit for juice bars, restaurants, stores and home freezers — sourced to order and priced by quote.",
+    more: `
+## Buying frozen tropical fruit
+Frozen pulp and fruit let you serve soursop, açaí or durian all year, whatever the fresh season. Every frozen item here is **sourced to order**: ask for a price and we confirm the pack size, brand options, availability and a delivery quote before you pay anything.
+
+- **Businesses:** juice bars, smoothie shops, restaurants, bakeries and grocers usually buy frozen pulp by the case. Use the [wholesale quote form](/wholesale) (minimum order $1,000, mixed with fresh fruit if you like) and list the frozen items in the "exotic fruit or other items" box.
+- **Home buyers:** ask on the product page. Frozen goods ship separately from our fresh cold-packed boxes, so we tell you whether and how we can ship them frozen to your address before you order.
+
+Prefer fresh? See [fresh soursop](/fruit/soursop), [durian](/fruit/durian) and [jackfruit](/fruit/jackfruit), and our guide to [storing and ripening tropical fruit](/guides/how-to-store-and-ripen-tropical-fruit).`,
   },
 ];
 export const CAT_BY = new Map(CATS.map((c) => [c.slug, c]));
 
 export type Product = {
   slug: string; name: string; cat: string; img: string; img2?: string;
-  pack: string; price: number; origin: string; season: string;
+  /** USD. Leave it out for "Price on request": the item is never added to the cart or checkout — buyers ask for a quote instead. */
+  price?: number;
+  pack: string; origin: string; season: string;
   blurb: string; taste: string; eat: string; keep: string; badge?: string;
+  /** optional: other spellings / names shown on the product page ("Also spelled …") */
+  aka?: string;
+  /** optional: custom <title> and meta description (default: built from name, pack and blurb) */
+  seoTitle?: string; seoDesc?: string;
+  /** optional mini-markdown shown on the product page above "How ordering works" */
+  about?: string;
 };
+/** True when the product has a real price and can go in the cart. */
+export const hasPrice = (p: Product): p is Product & { price: number } => typeof p.price === "number" && Number.isFinite(p.price) && p.price > 0;
+/** Product that may be ordered through the cart (known slug with a real price). Price-on-request items return undefined. */
+export const orderable = (slug: string) => { const p = BY_SLUG.get(slug); return p && hasPrice(p) ? p : undefined; };
 
 export const PRODUCTS: Product[] = [
   // ---------- exotic ----------
   { slug: "mangosteen", name: "Mangosteen", cat: "exotic-fruit", img: "mangosteen", img2: "mangosteen-2", pack: "1 lb (about 6–8 fruits)", price: 14.99, origin: "Thailand, Mexico or Puerto Rico (by season)", season: "Best supply spring to fall", badge: "Best seller",
+    aka: "mangostien, mongosteen, mangostine or mangostein; măng cụt in Vietnamese, manggis in Malay and Indonesian",
     blurb: "The \"queen of fruits\": a deep purple shell around snow-white segments.",
     taste: "Sweet and lightly tangy, with notes of peach, lychee and vanilla. Soft, juicy segments that melt in the mouth.",
     eat: "Press the shell gently with both thumbs or score around the middle with a knife, twist the top off and lift out the white segments. The larger segments can hold a seed.",
@@ -102,6 +134,119 @@ export const PRODUCTS: Product[] = [
     taste: "Crisp and juicy, sweet-tart like a mix of apple, grape and citrus.",
     eat: "Wash, trim the brown edges of the ribs and slice crosswise. The skin is edible. Note: people with kidney problems should avoid star fruit.",
     keep: "Ripe when golden yellow. Refrigerate up to a week." },
+  // ---------- exotic, price on request (sourced to order — no price field, so they can only be quoted) ----------
+  { slug: "cherimoya", name: "Cherimoya (custard apple)", cat: "exotic-fruit", img: "art/cherimoya.svg", pack: "By the piece or by the case — quoted on request", origin: "California, Chile, Peru or Spain (by season)", season: "Mainly winter and spring",
+    aka: "chirimoya, chirimoyo; often called custard apple",
+    seoTitle: "Cherimoya (Custard Apple) — Buy Online, US & Canada",
+    seoDesc: "Order cherimoya, the creamy custard apple from the Andes, sourced to order and packed cold in Ohio for homes and businesses in the US and Canada. Ask a price.",
+    blurb: "A heart-shaped green fruit with creamy, spoonable white flesh.",
+    taste: "Sweet and creamy, often compared to banana, pineapple and vanilla custard, with a soft, sherbet-like texture.",
+    eat: "When it gives like a ripe avocado, cut it in half and eat the flesh with a spoon. Spit out the large black seeds — they are not edible.",
+    keep: "Ripen at room temperature until it yields to gentle pressure (the skin may darken a little), then refrigerate and eat within a day or two.",
+    about: `## About cherimoya
+Cherimoya (Annona cherimola) is a subtropical fruit native to the Andes, now grown in California, Chile, Peru and southern Spain. Each fruit is roughly the size of a large apple to a grapefruit, with green, scaly skin and smooth white flesh dotted with big black seeds.
+
+Home buyers love it chilled and eaten with a spoon; pastry chefs and juice bars use it in mousses, ice cream and licuados. Because cherimoya bruises easily and ripens fast, we source it to order rather than keeping it on the shelf.
+
+**When you ask for a price, tell us:** how many fruits (or cases) you need, whether you want them ready to eat or firm to ripen at home, and your delivery ZIP or postal code.` },
+  { slug: "sapodilla", name: "Sapodilla (chico, chikoo)", cat: "exotic-fruit", img: "art/sapodilla.svg", pack: "By the pound or by the case — quoted on request", origin: "Mexico, Central America or Florida (by season)", season: "Varies by origin; best supply late winter to summer",
+    aka: "chico, chikoo, chiku, níspero, zapote chico or sapota",
+    seoTitle: "Sapodilla (Chikoo) Fruit — Buy Online, US & Canada",
+    seoDesc: "Order sapodilla (chico, chikoo, níspero), the brown-sugar tropical fruit, sourced to order and packed cold in Ohio for the US and Canada. Ask us for a price.",
+    blurb: "A small brown fruit with malty, brown-sugar flesh.",
+    taste: "Very sweet, like brown sugar, pear and caramel, with a soft, slightly grainy texture when fully ripe.",
+    eat: "Wait until it is soft all over, then halve it and scoop out the flesh, or peel and slice. Remove the shiny black seeds — don't eat them.",
+    keep: "Ripen at room temperature until soft (unripe sapodilla tastes astringent and chalky). Refrigerate ripe fruit and eat within 2–3 days.",
+    about: `## About sapodilla
+Sapodilla (Manilkara zapota) grows across Mexico, Central America, the Caribbean, South Florida and South and Southeast Asia. It is known as **chico** or **níspero** in Latin American markets and **chikoo** or **chiku** in Indian and Pakistani homes, where it goes into milkshakes and ice cream.
+
+The fruit is about the size of a small apple, with thin, sandy-brown skin. It must be fully soft before eating, so we usually send it firm with ripening instructions.
+
+**When you ask for a price, tell us:** how many pounds or cases you need, the name you know it by (chico, chikoo, níspero), whether it's for home or a business, and your delivery ZIP or postal code.` },
+  { slug: "mamey-sapote", name: "Mamey sapote", cat: "exotic-fruit", img: "art/mamey-sapote.svg", pack: "By the piece or by the case — quoted on request", origin: "Florida, Mexico, Guatemala or the Dominican Republic (by season)", season: "Florida mainly summer; imports most of the year",
+    aka: "mamey, mamey colorado, zapote or sapote",
+    seoTitle: "Mamey Sapote — Buy Mamey Fruit Online, US & Canada",
+    seoDesc: "Order mamey sapote with salmon-orange flesh for batidos, ice cream and desserts, sourced to order and packed cold in Ohio for the US and Canada. Ask a price.",
+    blurb: "A football-shaped brown fruit with silky salmon-orange flesh.",
+    taste: "Rich and sweet — like sweet potato, pumpkin pie, apricot and almond — with a smooth, creamy texture.",
+    eat: "When it gives slightly, cut it lengthwise, remove the large glossy seed and scoop out the flesh. Blend into a batido (milkshake) or eat it chilled.",
+    keep: "Ripen at room temperature. Scratch the skin near the stem with a fingernail: salmon-orange underneath means it's ripening; green means wait. Refrigerate ripe fruit and eat within 2–3 days, or freeze the flesh.",
+    about: `## About mamey sapote
+Mamey sapote (Pouteria sapota) is a large tropical fruit from Mexico and Central America, also grown in South Florida and the Caribbean. One fruit usually weighs between one and several pounds, with rough brown skin and dense, salmon-colored flesh around one or two big seeds.
+
+It's a favorite in Cuban, Mexican and Central American homes — **batido de mamey** is the classic — and a staple for ice cream shops, bakeries and juice bars that serve those communities.
+
+**When you ask for a price, tell us:** how many fruits or cases you need, roughly what size, whether you want them ready to eat or firm, and your delivery ZIP or postal code.` },
+  { slug: "kiwano", name: "Kiwano (horned melon)", cat: "exotic-fruit", img: "art/kiwano.svg", pack: "By the piece or by the case — quoted on request", origin: "New Zealand and other warm-climate growers (by season)", season: "Most of the year",
+    aka: "horned melon, African horned cucumber or jelly melon",
+    seoTitle: "Kiwano (Horned Melon) — Buy Online, US & Canada",
+    seoDesc: "Order kiwano, the spiky orange horned melon with lime-green jelly inside, sourced to order and packed cold in Ohio for the US and Canada. Ask us for a price.",
+    blurb: "A spiky orange fruit full of lime-green, jelly-like pulp.",
+    taste: "Mild and refreshing — cucumber, banana and a little lime — with soft seeds in a juicy jelly.",
+    eat: "Cut it in half lengthwise and squeeze or spoon out the green jelly. Add a pinch of sugar or salt, or spoon it into drinks, salsas and fruit salads.",
+    keep: "Ripe when the skin is bright yellow-orange. It keeps well at room temperature for a week or more — no need to refrigerate.",
+    about: `## About kiwano
+Kiwano (Cucumis metuliferus) is a melon relative from Africa, grown commercially in New Zealand and other warm regions. It's about the size of a large egg to a small mango, with a tough orange rind covered in short horns.
+
+Because the rind is so sturdy and it keeps for weeks, kiwano is popular with grocers and caterers as a display fruit and with bartenders for garnishes. At home, kids love scooping out the green jelly.
+
+**When you ask for a price, tell us:** how many pieces or cases you need, what they're for (eating, display, garnish) and your delivery ZIP or postal code.` },
+  { slug: "feijoa", name: "Feijoa (pineapple guava)", cat: "exotic-fruit", img: "art/feijoa.svg", pack: "By the pound or by the case — quoted on request", origin: "New Zealand, Colombia or California (by season)", season: "Short seasons: New Zealand spring imports, California fall",
+    aka: "pineapple guava, guavasteen",
+    seoTitle: "Feijoa (Pineapple Guava) — Buy Online, US & Canada",
+    seoDesc: "Order feijoa, the fragrant pineapple guava, sourced to order in its short seasons and packed cold in Ohio for homes and businesses in the US and Canada.",
+    blurb: "A small green, egg-shaped fruit with a heady pineapple-guava perfume.",
+    taste: "Sweet-tart and very aromatic, like pineapple, guava and a hint of mint, with a slightly gritty, jelly-centered flesh.",
+    eat: "Cut in half and scoop out the flesh with a teaspoon. Great in smoothies, chutney, crumbles and cocktails.",
+    keep: "Ripe when it gives slightly and smells fragrant. Eat within a few days; refrigerate ripe fruit and use quickly — feijoa doesn't keep long.",
+    about: `## About feijoa
+Feijoa (Acca sellowiana), also called **pineapple guava**, comes from southern Brazil, Uruguay and Argentina. It is a big favorite in New Zealand and is also grown in Colombia and California. The fruit is green even when ripe, about the size of a large egg.
+
+Feijoa has short seasons and a short shelf life, which is why it's hard to find in North American stores. Fans from New Zealand, chefs and cocktail bars are the usual buyers.
+
+**When you ask for a price, tell us:** how many pounds or cases you need, any preferred origin, and your delivery ZIP or postal code. We'll tell you when the next season's fruit is available.` },
+  { slug: "buddhas-hand", name: "Buddha's hand citron", cat: "exotic-fruit", img: "art/buddhas-hand.svg", pack: "By the piece or by the case — quoted on request", origin: "California (main US supply) or imported", season: "Late fall and winter",
+    aka: "fingered citron, Buddha's hand fruit",
+    seoTitle: "Buddha's Hand Citron — Buy Online, US & Canada",
+    seoDesc: "Order Buddha's hand, the fragrant fingered citron for zest, candied peel and holiday displays, sourced to order and packed cold in Ohio for the US and Canada.",
+    blurb: "A fingered, bright yellow citron with an intense lemon-violet perfume.",
+    taste: "Almost all rind and pith with no juice or pulp. The zest is floral and lemony; the white pith is mild, not bitter.",
+    eat: "Snap off a finger, zest it over desserts and fish, slice it thinly into salads, candy the peel or infuse it in vodka, sugar or honey.",
+    keep: "Keep at room temperature for about a week as a fragrant centerpiece, or refrigerate for up to two weeks.",
+    about: `## About Buddha's hand
+Buddha's hand (Citrus medica var. sarcodactylis) is a citron whose fruit splits into finger-like sections. It comes mostly from California in the US and is in season from late fall through winter, just in time for the holidays.
+
+It is used for zest, candied peel and infusions by pastry chefs and bartenders, and as a symbolic and fragrant fruit for Lunar New Year and Tết offerings — see our [Lunar New Year fruit gifts guide](/guides/lunar-new-year-fruit-gifts).
+
+**When you ask for a price, tell us:** how many pieces you need, any size preference (open "hand" or closed "fist"), the date you need them by and your delivery ZIP or postal code.` },
+  { slug: "finger-limes", name: "Finger limes (citrus caviar)", cat: "exotic-fruit", img: "art/finger-limes.svg", pack: "By the clamshell or by the pound — quoted on request", origin: "California or Australia (by season)", season: "Mainly late summer to winter",
+    aka: "citrus caviar, caviar lime, Australian finger lime",
+    seoTitle: "Finger Limes (Citrus Caviar) — Buy Online, US & Canada",
+    seoDesc: "Order finger limes, the Australian citrus caviar loved by chefs and bartenders, sourced to order and packed cold in Ohio for the US and Canada. Ask for a price.",
+    blurb: "Finger-shaped limes filled with tiny, popping citrus pearls.",
+    taste: "Bright and tart like lime, with a hint of grapefruit or herbs depending on the variety. The pearls burst on the tongue.",
+    eat: "Cut a finger lime in half across the middle and squeeze gently — the pearls slide out. Spoon them over oysters, sushi, ceviche, salads and cocktails.",
+    keep: "Refrigerate in a closed container and use within two to three weeks. The pearls also freeze well.",
+    about: `## About finger limes
+Finger limes (Citrus australasica) are a native Australian citrus, now also grown in California. Each fruit is about the length of a finger, with green, purple, red or brown skin, and the vesicles inside — "citrus caviar" — can be green, pink, red or pale yellow.
+
+Restaurants, sushi bars, oyster bars and cocktail bars are the main buyers; home cooks buy them for special dinners and the holidays. They are usually sold in small clamshells or by the pound.
+
+**When you ask for a price, tell us:** how much you need (clamshells or pounds), any color preference, how often you'd like them and your delivery ZIP or postal code.` },
+  { slug: "yellow-dragon-fruit", name: "Yellow dragon fruit (yellow pitahaya)", cat: "exotic-fruit", img: "art/yellow-dragon-fruit.svg", pack: "By the piece or by the case — quoted on request", origin: "Ecuador or Colombia", season: "Most of the year",
+    aka: "yellow pitaya, pitahaya amarilla, Selenicereus megalanthus",
+    seoTitle: "Yellow Dragon Fruit (Pitahaya) — Buy Online, US & Canada",
+    seoDesc: "Order yellow dragon fruit (pitahaya amarilla) from Ecuador and Colombia, the sweetest pitaya, sourced to order and packed cold in Ohio for the US and Canada.",
+    blurb: "Golden-skinned dragon fruit with extra-sweet white flesh.",
+    taste: "Noticeably sweeter than red dragon fruit, with juicy, translucent white flesh and crunchy black seeds — like a honeyed pear and kiwi.",
+    eat: "Cut in half lengthwise and scoop out the flesh with a spoon, or cut into wedges. Chill it first for the best flavor.",
+    keep: "Ripe when the skin is an even deep yellow with no green and gives slightly to a gentle press. Refrigerate ripe fruit and eat within 4–5 days.",
+    about: `## About yellow dragon fruit
+Yellow dragon fruit, or **pitahaya amarilla** (Selenicereus megalanthus), is a different species from the pink-skinned dragon fruit. It's smaller, with bumpy golden skin (the spines are removed before export) and white flesh with larger black seeds. Most fruit in North America comes from Ecuador and Colombia.
+
+Its sweetness makes it a favorite for eating fresh, for fruit platters and for premium gift boxes. Read [how to tell if a yellow dragon fruit is ripe](/guides/how-to-tell-if-dragon-fruit-is-ripe), or try our regular [red dragon fruit](/fruit/dragon-fruit).
+
+**When you ask for a price, tell us:** how many fruits or cases you need, whether it's for home or a business, and your delivery ZIP or postal code.` },
   // ---------- everyday ----------
   { slug: "ataulfo-mangoes", name: "Ataulfo (honey) mangoes", cat: "everyday-fruit", img: "mango", pack: "4 mangoes", price: 8.99, origin: "Mexico or Ecuador", season: "Spring and summer; Ecuador in winter",
     blurb: "Golden honey mangoes with silky, fiber-free flesh.",
@@ -189,12 +334,128 @@ export const PRODUCTS: Product[] = [
     taste: "A wide seasonal selection, including higher-priced fruits such as durian or jackfruit when available.",
     eat: "Add your gift message at checkout. Our fruit guides (on this site) explain how to open every fruit.",
     keep: "Eat the softest fruit first; firmer fruit keeps a few days longer." },
+  // ---------- boxes, price on request ----------
+  { slug: "mangosteen-box", name: "Mangosteen box (bulk)", cat: "fruit-boxes", img: "mangosteen-2", img2: "mangosteen", pack: "Full box of mangosteen — weight confirmed with your quote", origin: "Thailand, Mexico or Puerto Rico (by season)", season: "Best supply spring to fall",
+    aka: "mangostien box, mongosteen box",
+    seoTitle: "Mangosteen Box — Buy Mangosteen in Bulk, US & Canada",
+    seoDesc: "Order a full box of fresh mangosteen for your family, a party or a gift — sourced to order and packed cold in Ohio for the US and Canada. Ask for a box price.",
+    blurb: "A whole box of the \"queen of fruits\" for families, parties and true fans.",
+    taste: "Sweet and lightly tangy, with notes of peach, lychee and vanilla — the same fruit as our 1 lb pack, by the box.",
+    eat: "Press the shell gently with both thumbs or score around the middle, twist off the top and lift out the white segments. See our mangosteen guide for tips.",
+    keep: "Eat within 3–4 days of arrival. Keep at room temperature for a day or two, or refrigerate to slow ripening.",
+    about: `## A full box of mangosteen
+Our [1 lb mangosteen pack](/fruit/mangosteen) is perfect for a first taste. When you want more — for a big family, a party, a gift or to share with neighbors — ask for a full box instead. Box weights vary by origin and season, so we confirm the exact weight, fruit count and price with your quote.
+
+Supply moves through the year: Thai fruit dominates the spring and summer, with Mexican and Puerto Rican fruit at other times. New to mangosteen? Read [what mangosteen tastes like and how to eat it](/guides/what-is-mangosteen-and-how-to-eat-it).
+
+**When you ask for a price, tell us:** how many boxes, whether it's a gift (we'll add your message) and your delivery ZIP or postal code. Stores and restaurants buying by the case can use the [wholesale form](/wholesale).` },
+  { slug: "dragon-fruit-box", name: "Dragon fruit box — red, white or yellow (bulk)", cat: "fruit-boxes", img: "dragon-fruit-2", img2: "dragon-fruit", pack: "Full box of dragon fruit — count confirmed with your quote", origin: "Ecuador, Colombia, Vietnam or Mexico (by variety)", season: "All year",
+    aka: "pitaya box, pitahaya box",
+    seoTitle: "Dragon Fruit Box — Bulk Pitaya Delivered, US & Canada",
+    seoDesc: "Order a box of dragon fruit: white-flesh, red-flesh or yellow pitaya, or a mix, sourced to order and packed cold in Ohio for the US and Canada. Ask for a price.",
+    blurb: "A box of dragon fruit in the variety you choose — or a colorful mix.",
+    taste: "White-flesh pitaya is mild and refreshing; red-flesh is a little sweeter and berry-like; yellow pitahaya is the sweetest of all.",
+    eat: "Halve lengthwise and scoop, or peel and cube for smoothie bowls, fruit platters and drinks.",
+    keep: "Ripe fruit gives slightly to a gentle press. Refrigerate ripe fruit and eat within 3–5 days.",
+    about: `## A box of dragon fruit, your way
+Dragon fruit comes in three main types: pink skin with white flesh, pink skin with red or magenta flesh, and [yellow dragon fruit](/fruit/yellow-dragon-fruit) with white flesh. A full box is the best way to buy for smoothie bowls, parties and big households — or as a striking gift.
+
+Tell us whether you'd like one type or a mix; availability of red-flesh and yellow fruit depends on the season, so we confirm what we can pack with your quote. Our [dragon fruit ripeness guide](/guides/how-to-tell-if-dragon-fruit-is-ripe) explains what to look for. For a smaller order, buy [dragon fruit by the pair](/fruit/dragon-fruit).
+
+**When you ask for a price, tell us:** which type(s), how many boxes and your delivery ZIP or postal code. Juice bars and cafés can also order by the case on the [wholesale page](/wholesale).` },
+  { slug: "holiday-exotic-fruit-gift-box", name: "Holiday exotic fruit gift box (custom)", cat: "fruit-boxes", img: "basket", img2: "market", pack: "Built to order — size and contents agreed with you", origin: "Mixed origins", season: "Christmas, New Year, Lunar New Year, Diwali and other holidays",
+    seoTitle: "Holiday Exotic Fruit Gift Box — Custom Christmas Fruit Gift",
+    seoDesc: "A custom holiday exotic fruit gift box for Christmas, Lunar New Year or Diwali: you choose the budget and fruit, we pack it cold in Ohio for the US and Canada.",
+    blurb: "A custom holiday fruit gift — you set the budget, we fill it with the best of the season.",
+    taste: "Seasonal exotic fruit such as mangosteen, dragon fruit, passion fruit, seasonal citrus, Buddha's hand or pomelo when available, plus your favorites.",
+    eat: "Every box comes with your gift message. Our fruit guides (on this site) explain how to open and enjoy each fruit.",
+    keep: "Eat the softest fruit first; firmer fruit keeps a few days longer.",
+    about: `## A holiday fruit gift built for one person
+Our [gift baskets](/fruit/exotic-fruit-gift-basket) and [deluxe collection](/fruit/deluxe-exotic-collection) are ready to order. If you want something more personal for the holidays — a particular fruit the recipient loves, a set budget, a red-and-gold box for Lunar New Year, or several gifts to different addresses — ask us for a custom holiday box.
+
+Winter is a good season for exotic fruit gifts: dragon fruit, passion fruit and Buddha's hand travel well in the cold. Read our [exotic fruit gift box guide](/guides/exotic-fruit-gift-box-holiday-guide) and [Lunar New Year fruit gifts](/guides/lunar-new-year-fruit-gifts) for ideas.
+
+**When you ask for a price, tell us:** your budget per box, any fruit to include or avoid, the occasion and date, the number of recipients and their ZIP or postal codes, and your gift message.` },
+  { slug: "corporate-fruit-gift-boxes", name: "Corporate exotic fruit gift boxes", cat: "fruit-boxes", img: "market", img2: "basket", pack: "From a few boxes to hundreds — priced by quote", origin: "Mixed origins", season: "All year; book early for the holidays",
+    seoTitle: "Corporate Fruit Gift Boxes — Exotic Fruit for Clients & Staff",
+    seoDesc: "Corporate exotic fruit gift boxes for clients and staff: one order, many addresses across the US and Canada, your message on every card. Ask for a quote today.",
+    blurb: "Exotic fruit gifts for clients, staff and events — one order, many addresses.",
+    taste: "A seasonal mix of exotic and everyday fruit at the budget per box you choose, the same quality as our retail boxes.",
+    eat: "Each box carries your company's message. Recipients get a card pointing to our free fruit guides.",
+    keep: "Eat the softest fruit first; firmer fruit keeps a few days longer.",
+    about: `## Fruit gifts for your clients and team
+A box of exotic fruit is a memorable, shareable thank-you for clients, employees, partners and event guests. Send us one list of recipients and one budget per box, and we quote the fruit, packing and shipping for every address in the lower 48 US states, Washington DC and Canada.
+
+We pack every box cold in our warehouse in Perrysburg, Ohio. Ask about a mixed tropical box, a single-fruit box such as [mangosteen](/fruit/mangosteen-box), or office fruit for a meeting or event. Read [office fruit delivery and corporate fruit gifts](/guides/office-fruit-delivery-and-corporate-fruit-gifts) for planning tips.
+
+**When you ask for a price, tell us:** the number of boxes, budget per box, the date they should arrive around, whether recipients are in the US, Canada or both, and your card message. You can also send the request through the [wholesale form](/wholesale).` },
+  // ---------- frozen, price on request ----------
+  { slug: "frozen-durian-pulp", name: "Frozen durian pulp (seedless)", cat: "frozen-fruit", img: "art/frozen-durian-pulp.svg", pack: "Frozen packs or food-service cases — size confirmed with your quote", origin: "Thailand, Malaysia or Vietnam (by brand)", season: "All year (frozen)",
+    aka: "frozen durian flesh, durian paste",
+    seoTitle: "Frozen Durian Pulp (Seedless) — Buy Online, US & Canada",
+    seoDesc: "Order frozen seedless durian pulp for desserts, smoothies and bakeries, sourced to order from Thailand, Malaysia or Vietnam for the US and Canada.",
+    blurb: "Ripe durian flesh, seeds removed and frozen — ready for desserts and drinks.",
+    taste: "Rich, creamy and sweet with caramel and almond notes, and the famous durian aroma (milder when frozen).",
+    eat: "Thaw in the fridge, still sealed. Eat half-frozen like ice cream, or blend into smoothies, cakes, crepes, ice cream and sticky rice.",
+    keep: "Keep frozen until needed. Once thawed, keep sealed in the fridge and use within a day or two — don't refreeze.",
+    about: `## About frozen durian pulp
+Frozen durian pulp is ripe durian flesh with the seeds removed, packed and frozen soon after opening. Monthong (Thai) is the most common variety; Malaysian varieties such as Musang King are also sold frozen. It saves opening a whole spiky fruit and is easy to portion.
+
+Bakeries, dessert shops, bubble-tea and smoothie bars use it all year; home buyers use it when fresh durian is out of season. For the whole fruit, see [durian](/fruit/durian) and our guide [what does durian taste like](/guides/what-does-durian-taste-like).
+
+**When you ask for a price, tell us:** the quantity, any variety or brand preference, whether it's for a business or home, and your delivery ZIP or postal code — we'll confirm how we can ship it frozen.` },
+  { slug: "frozen-soursop-pulp", name: "Frozen soursop (guanábana) pulp", cat: "frozen-fruit", img: "art/frozen-soursop-pulp.svg", pack: "Frozen retail packs (often 14 oz) or food-service cases — confirmed with your quote", origin: "Colombia, Ecuador, Mexico or the Caribbean (by brand)", season: "All year (frozen)",
+    aka: "guanábana pulp, graviola pulp, pulpa de guanábana",
+    seoTitle: "Frozen Soursop (Guanábana) Pulp — Buy Online, US & Canada",
+    seoDesc: "Order frozen soursop (guanábana) pulp for juices, batidos, smoothies and ice cream, sourced to order for homes and businesses in the US and Canada. Ask a price.",
+    blurb: "Seedless guanábana pulp, frozen for juices, batidos and ice cream all year.",
+    taste: "Creamy and tangy — pineapple, strawberry and citrus with a custard-like body, just like the fresh fruit.",
+    eat: "Thaw slightly and blend with water or milk, sugar and ice for jugo or batido de guanábana, or churn into ice cream and popsicles.",
+    keep: "Keep frozen. Thaw only what you need; use thawed pulp within 24 hours and don't refreeze.",
+    about: `## About frozen soursop pulp
+Soursop — **guanábana** in Spanish, **graviola** in Portuguese — has a short shelf life when fresh, so most of the soursop sold in North America is frozen pulp. It's made from ripe fruit with the seeds and skin removed, and is widely sold in retail packs (14 oz is a common size) and larger food-service packs.
+
+Juice bars, Latin and Caribbean restaurants, ice cream makers and home cooks are the usual buyers. For the whole fruit, see [fresh soursop](/fruit/soursop) and [how to eat soursop](/guides/how-to-eat-soursop).
+
+**When you ask for a price, tell us:** the quantity (packs or cases), whether you want unsweetened pulp, any brand preference and your delivery ZIP or postal code.` },
+  { slug: "frozen-acai-pulp", name: "Frozen açaí pulp (unsweetened)", cat: "frozen-fruit", img: "art/frozen-acai-pulp.svg", pack: "Frozen smoothie packs or food-service tubs — confirmed with your quote", origin: "Brazil (Amazon region)", season: "All year (frozen)",
+    aka: "acai, assaí, açaí berry pulp",
+    seoTitle: "Frozen Açaí Pulp (Unsweetened) — Buy Online, US & Canada",
+    seoDesc: "Order frozen unsweetened açaí pulp for açaí bowls and smoothies — packs or food-service tubs, sourced to order for the US and Canada. Ask us for a price today.",
+    blurb: "Frozen açaí berry pulp for thick, purple açaí bowls and smoothies.",
+    taste: "Earthy and rich, like blackberry and dark chocolate, with very little sweetness when unsweetened — add banana, berries or honey to taste.",
+    eat: "Run the sealed pack under warm water for a few seconds, break it up and blend with a little liquid and frozen banana until thick. Top with granola and fruit.",
+    keep: "Keep frozen until use. Don't thaw and refreeze — blend straight from frozen.",
+    about: `## About frozen açaí pulp
+Açaí is the small purple fruit of the açaí palm, harvested in the Brazilian Amazon. The berries spoil quickly after picking, so outside Brazil açaí is sold as frozen pulp: unsweetened, sweetened or blended with guaraná, in single-serve smoothie packs or larger tubs and blocks for food service.
+
+Açaí bowl shops, juice bars, cafés and gyms are the main buyers; home cooks buy smoothie packs. We source it alongside our fresh [dragon fruit](/fruit/dragon-fruit) and [passion fruit](/fruit/passion-fruit) — see our guide to [wholesale fruit for juice bars and smoothie shops](/guides/wholesale-fruit-for-juice-bars-and-smoothie-shops).
+
+**When you ask for a price, tell us:** pack type (smoothie packs, tubs or blocks), unsweetened or sweetened, quantity per order, how often, and your delivery ZIP or postal code.` },
+  { slug: "frozen-jackfruit", name: "Frozen jackfruit — ripe bulbs or young green", cat: "frozen-fruit", img: "art/frozen-jackfruit.svg", pack: "Frozen packs or food-service cases — confirmed with your quote", origin: "Thailand, Vietnam, India or Mexico (by brand)", season: "All year (frozen)",
+    aka: "frozen jack fruit, frozen young jackfruit, frozen jackfruit pods",
+    seoTitle: "Frozen Jackfruit — Ripe Bulbs or Young Green, US & Canada",
+    seoDesc: "Order frozen jackfruit: sweet ripe bulbs for desserts, or young green jackfruit for plant-based cooking. Sourced to order for the US and Canada. Ask a price.",
+    blurb: "Jackfruit without the sticky work — sweet ripe bulbs or young green for cooking.",
+    taste: "Ripe bulbs taste like banana, pineapple and mango; young green jackfruit is neutral and shreds like pulled meat when cooked.",
+    eat: "Thaw ripe bulbs in the fridge and eat chilled or blend into desserts. Cook young green jackfruit from frozen or thawed in curries, tacos and barbecue.",
+    keep: "Keep frozen until needed. Once thawed, refrigerate and use within 2 days — don't refreeze.",
+    about: `## About frozen jackfruit
+A whole [jackfruit](/fruit/jackfruit) can weigh 12–18 lb and takes time (and oiled hands) to cut. Frozen jackfruit skips all that. There are two very different products: **ripe jackfruit bulbs**, deseeded and sweet, for desserts, smoothies and snacking; and **young green jackfruit**, picked unripe and cut into chunks, used as a plant-based meat substitute.
+
+Restaurants, vegan kitchens, caterers and grocers buy it by the case; home cooks buy packs. Our guide [how to cut jackfruit](/guides/how-to-cut-jackfruit) explains ripe vs young jackfruit in more detail.
+
+**When you ask for a price, tell us:** ripe or young green, the quantity, any pack size or brand preference, and your delivery ZIP or postal code.` },
 ];
 export const BY_SLUG = new Map(PRODUCTS.map((p) => [p.slug, p]));
-export const img = (name: string) => `/img/${name}.webp`;
+/** Image URL: a bare name is a photo (public/img/<name>.webp); a name with an extension (e.g. "art/cherimoya.svg") is used as is. */
+export const img = (name: string) => (name.includes(".") ? `/img/${name}` : `/img/${name}.webp`);
+/** True for our own drawn illustration cards (public/img/art/*.svg), used where we have no free-licence photo. */
+export const isArt = (name: string) => name.endsWith(".svg");
 /** Descriptive alt text for a photo in public/img, from its file name. */
 export const imgAlt = (name: string) => {
   const special: Record<string, string> = { hero: "Fresh exotic fruit", market: "Fresh fruit at a market", basket: "Basket of fresh fruit" };
+  if (isArt(name)) return `Illustration: ${name.replace(/^.*\//, "").replace(/\.svg$/, "").replace(/-/g, " ")}`;
   return special[name] ?? `Fresh ${name.replace(/-\d+$/, "").replace(/-/g, " ")}`;
 };
 

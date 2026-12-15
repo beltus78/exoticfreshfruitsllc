@@ -82,7 +82,8 @@
       var so = f.elements.sort.value, q = (f.elements.q.value || "").toLowerCase().trim();
       var shown = cards.filter(function (c) { var ok = !q || c.dataset.q.indexOf(q) >= 0; c.hidden = !ok; return ok; });
       var sorted = orig.slice();
-      if (so) sorted.sort(function (a, b) { return so === "price-asc" ? a.dataset.price - b.dataset.price : b.dataset.price - a.dataset.price; });
+      // Items without a price ("Price on request") always sort last.
+      if (so) sorted.sort(function (a, b) { var pa = a.dataset.price, pb = b.dataset.price; if (!pa || !pb) return (pa ? 0 : 1) - (pb ? 0 : 1); return so === "price-asc" ? pa - pb : pb - pa; });
       sorted.forEach(function (c) { list.appendChild(c); });
       out.textContent = shown.length + (shown.length === 1 ? " item" : " items");
       if (empty) empty.hidden = shown.length > 0;
