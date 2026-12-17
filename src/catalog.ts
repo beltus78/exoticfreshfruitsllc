@@ -333,7 +333,8 @@ Its sweetness makes it a favorite for eating fresh, for fruit platters and for p
     blurb: "Our most generous box: 25 or more varieties, including premium fruit.",
     taste: "A wide seasonal selection, including higher-priced fruits such as durian or jackfruit when available.",
     eat: "Add your gift message at checkout. Our fruit guides (on this site) explain how to open every fruit.",
-    keep: "Eat the softest fruit first; firmer fruit keeps a few days longer." },
+    keep: "Eat the softest fruit first; firmer fruit keeps a few days longer.",
+    seoTitle: "Deluxe Exotic Fruit Box (25+ Varieties) — US & Canada" },
   // ---------- boxes, price on request ----------
   { slug: "mangosteen-box", name: "Mangosteen box (bulk)", cat: "fruit-boxes", img: "mangosteen-2", img2: "mangosteen", pack: "Full box of mangosteen — weight confirmed with your quote", origin: "Thailand, Mexico or Puerto Rico (by season)", season: "Best supply spring to fall",
     aka: "mangostien box, mongosteen box",

@@ -107,3 +107,6 @@ Every SEO change goes here (newest first): date, what changed, why.
 - 2026-12-11: GA4 lead events added — successful quote/order/contact/wholesale forms send generate_lead, account sign-ups send sign_up. GA tag and consent setup unchanged.
 
 - 2026-12-17: GA4 WhatsApp tracking — every click on a WhatsApp link (wa.me / api.whatsapp.com) or WhatsApp button now sends the event whatsapp_click (link_url, link_text, page_path). GA tag and consent setup unchanged.
+
+## 2026-12-18 — Site check (Project of the day)
+- /fruit/deluxe-exotic-collection: SEO title "Deluxe Exotic Fruit Box (25+ Varieties) — US & Canada" (searches "exotic fruit deluxe", "exotic fruit boxes" from Canada/US; old title was the generic product template). H1, price and URL unchanged.
