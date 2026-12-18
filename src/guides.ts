@@ -8,23 +8,31 @@
 import { FRUIT_GUIDES } from "./guides-fruit";
 import { TRADE_GUIDES } from "./guides-trade";
 
-export type Guide = { slug: string; title: string; description: string; published: string; updated?: string; img: string; body: string };
+// Optional `faq`: [question, answer] pairs shown as a "Questions" block under the body, with FAQPage schema.
+export type Guide = { slug: string; title: string; description: string; published: string; updated?: string; img: string; body: string; faq?: [string, string][] };
 
 export const GUIDES: Guide[] = [
   {
     slug: "what-is-mangosteen-and-how-to-eat-it",
-    title: "What Is Mangosteen? Taste, How to Eat It & How to Pick One",
-    description: "Mangosteen explained: what the queen of fruits tastes like, when it is in season, how to open it without staining, how to pick a ripe one and how long it keeps.",
+    title: "What Is Mangosteen Fruit? Taste, How to Eat It & How to Pick One",
+    description: "Mangosteen fruit explained: what it tastes like, how to open and eat mangosteens step by step, how to choose a ripe one, when it's in season and where to buy.",
     published: "2026-12-04",
-    updated: "2026-12-15",
+    updated: "2026-12-18",
     img: "mangosteen",
     body: `
-Mangosteen is a small, round tropical fruit with a thick purple shell and a green cap. Inside are soft, snow-white segments arranged like the cloves of a garlic bulb. It is often called the "queen of fruits", and once you taste one it's easy to see why.
+Mangosteen is a small, round tropical fruit with a thick purple shell and a green cap. Inside are soft, snow-white segments arranged like the cloves of a garlic bulb. It is often called the "queen of fruits", and once you open a few mangosteens and taste them it's easy to see why. This guide covers the taste, how to open and eat one, how to choose good fruit, when it's in season and how to get fresh mangosteens delivered.
 
 Also spelled mangostien, mongosteen, mangostine or mangostein; it is **măng cụt** in Vietnamese and **manggis** in Malay and Indonesian.
 
+## Buy fresh mangosteens
+- **[Fresh mangosteen, 1 lb pack](/fruit/mangosteen)** (about 6–8 fruits) — the easiest way to try it.
+- **[Mangosteen box (bulk)](/fruit/mangosteen-box)** — a full box for a family, a party or a gift; we confirm the weight with your quote.
+- **[Tropical discovery boxes](/shop/fruit-boxes)** — mangosteen together with rambutan, dragon fruit, passion fruit and other seasonal fruit.
+
+Every order is packed cold in Perrysburg, Ohio. We deliver to street addresses in the lower 48 US states, Washington DC and across Canada (no Alaska, Hawaii or P.O. boxes). Shipping is quoted by email after you order — see [how ordering works](/how-to-order).
+
 ## What does mangosteen taste like?
-The flavor is sweet and gently tangy. Most people describe it as a mix of peach, lychee, pineapple and a hint of vanilla. The texture is soft and juicy — it melts rather than crunches.
+Mangosteen tastes sweet and gently tangy, with notes of peach, lychee, pineapple and a hint of vanilla. The white segments are soft and very juicy, so they melt in your mouth rather than crunch. A ripe mangosteen is clearly sweet but never heavy or sugary, because a light, fresh acidity balances it.
 
 ### Is mangosteen sweet?
 Yes. A ripe mangosteen is clearly sweet, balanced by a light, fresh acidity, so it never tastes sugary or heavy. Fruit that tastes sharp or sour was usually picked too early; fruit with dry, yellowish or translucent segments is past its best.
@@ -32,18 +40,38 @@ Yes. A ripe mangosteen is clearly sweet, balanced by a light, fresh acidity, so 
 ### Mangosteen vs lychee and longan
 If you like lychee or longan you will probably love mangosteen. All three have white, juicy flesh, but mangosteen is softer and more delicate, with more tang and a peachy note. Lychee is more floral and longan milder and muskier — see [rambutan vs lychee vs longan](/guides/rambutan-vs-lychee-vs-longan) for a side-by-side.
 
-## How to open a mangosteen
-- Hold the fruit with the green cap facing up.
-- Press the sides gently with both thumbs until the shell cracks, or run a knife around the middle — cut only through the shell, not into the fruit.
-- Twist off the top half and lift the white segments out with your fingers or a fork.
-- The larger segments may hold a seed; eat around it.
+## How to open and eat a mangosteen
+1. **Rinse and dry the fruit,** then set it on a plate with the green cap facing up.
+2. **Score the shell:** run a small knife around the middle of the fruit, cutting only through the purple rind — about as deep as the rind is thick — not into the white flesh.
+3. **Twist:** hold the top and bottom halves and twist them in opposite directions. The top lifts off like a lid.
+4. **Eat the white segments:** lift them out with your fingers or a small fork, or eat them straight from the bottom half of the shell like a cup.
+5. **Watch for seeds:** the larger segments usually hold a firm seed. Eat the soft flesh around it and leave the seed on the plate.
 
-Tip: the purple juice in the shell stains fabric and cutting boards, so open mangosteens over a plate.
+No knife? Hold the fruit in both hands and press the shell with your thumbs until it cracks, then pull it apart.
 
-## How to pick a good mangosteen
-Look for a deep, even purple shell and a fresh-looking green cap. The shell should give slightly when you press it. A rock-hard shell usually means an old, dried-out fruit. A small yellow drip of resin on the outside is normal.
+Don't eat the purple rind — it is tough and very bitter. Its juice also stains fabric, wooden boards and countertops, so open mangosteens over a plate. If one segment is stained with sticky yellow resin, skip it: the resin tastes bitter, while the rest of the fruit is fine.
+
+### Ways to enjoy mangosteen
+Mangosteen is at its best fresh and lightly chilled, eaten on its own. It is also lovely:
+- in a fruit salad with mango, pineapple and [rambutan](/fruit/rambutan),
+- spooned over yogurt, ice cream or panna cotta,
+- blended into a smoothie or sorbet (take the seeds out first),
+- dropped into sparkling water or a cocktail instead of lychee.
+
+Its flavor is delicate, so keep other ingredients light — strong flavors hide it.
+
+## How to choose mangosteens
+Use this quick checklist at the store or when your box arrives:
+- **Color:** a deep, even dark purple shell. Green or reddish-pink patches mean the fruit was picked very young.
+- **Cap:** green and fresh-looking, not dry and brown.
+- **Feel:** the shell gives slightly when you press it gently. Rock-hard fruit is usually old and dried out inside.
+- **Surface:** a few scuffs or a small drip of yellow resin on the outside are normal; deep cracks, soft wet spots or mold are not.
+- **Weight:** heavier fruit for its size tends to be juicier.
 
 Fun fact: count the petal-like bumps on the bottom of the fruit — the number usually matches the number of white segments inside.
+
+### How to tell if a mangosteen is bad
+A mangosteen has gone bad if the shell is rock-hard and won't give at all, if it is cracked and leaking, or if it smells sour or fermented. Inside, good segments are bright white and juicy; brown, glassy-looking or dry segments mean the fruit is past its best.
 
 ## When is mangosteen in season?
 Mangosteen is a seasonal fruit, and the supply moves around the world during the year:
@@ -51,16 +79,23 @@ Mangosteen is a seasonal fruit, and the supply moves around the world during the
 - **Mexico, Central America and Puerto Rico:** fruit comes mostly in summer and fall.
 - **Winter and early spring:** supply is smaller, so availability can change from week to week.
 
-That is why our [mangosteen](/fruit/mangosteen) is sourced from Thailand, Mexico or Puerto Rico depending on the time of year, with the best supply from spring to fall. If it is out of stock, a [tropical discovery box](/shop/fruit-boxes) is a good way to try other exotic fruit in the meantime.
+That is why our [mangosteen](/fruit/mangosteen) is sourced from Thailand, Mexico or Puerto Rico depending on the time of year, with the best supply from spring to fall. If it is out of stock, a [tropical discovery box](/shop/fruit-boxes) is a good way to try other exotic fruit in the meantime. Our [exotic fruit season calendar](/guides/exotic-fruit-season-calendar) shows when other tropical fruit is at its best.
 
 ## How long does mangosteen keep?
-Eat mangosteens within three or four days. Keep them at room temperature for a day or two, or refrigerate to slow them down. Don't freeze whole fruit — the shell hardens and the flesh turns mushy.
+Eat mangosteens within three or four days. Keep them at room temperature for a day or two, or refrigerate them to slow them down. Don't freeze whole fruit — the shell hardens and the flesh turns mushy. More tips are in [how to store and ripen tropical fruit](/guides/how-to-store-and-ripen-tropical-fruit).
 
 ## Where does mangosteen come from?
 Mangosteen grows in hot, humid places: Thailand, Indonesia, Malaysia, the Philippines, and closer to home in Puerto Rico, Mexico and Central America. The trees take years to fruit, which is one reason the fruit is special.
 
-## Buy mangosteen online
-We ship [fresh mangosteen](/fruit/mangosteen) packed cold from Ohio to the US and Canada — by the pound or as a full [mangosteen box](/fruit/mangosteen-box) — and it's part of most of our [tropical discovery boxes](/shop/fruit-boxes). New to exotic fruit? Read [rambutan vs lychee vs longan](/guides/rambutan-vs-lychee-vs-longan) next.`,
+## Order mangosteen online
+Ready to taste the queen of fruits? Order [fresh mangosteen](/fruit/mangosteen) by the pound or a full [mangosteen box](/fruit/mangosteen-box), or browse all [exotic and tropical fruit](/shop/exotic-fruit). Buying for a shop, restaurant or juice bar? Ask for a [wholesale quote](/wholesale). New to exotic fruit? Read [rambutan vs lychee vs longan](/guides/rambutan-vs-lychee-vs-longan) next.`,
+    faq: [
+      ["Is mangosteen sweet?", "Yes. A ripe mangosteen is sweet with a light, fresh tang, and tastes of peach, lychee and a little vanilla. Sour fruit was usually picked too early."],
+      ["Can you eat the mangosteen rind or seeds?", "No. The purple rind is tough and very bitter, and its juice stains. Eat only the white segments and leave the firm seeds that sit in the larger segments."],
+      ["When is mangosteen season?", "Thai mangosteen is mainly harvested from late spring through summer; Mexican, Central American and Puerto Rican fruit comes mostly in summer and fall. Winter supply is smaller and changes week to week."],
+      ["How do you know if a mangosteen is ripe?", "Look for a deep, even purple shell and a fresh green cap, and press gently: a ripe mangosteen gives slightly. A rock-hard shell usually means the fruit is old and dry inside."],
+      ["Do you deliver mangosteen to my state or to Canada?", "We deliver to street addresses in the lower 48 US states, Washington DC and across Canada, packed cold in Ohio. We can't ship to Alaska, Hawaii or P.O. boxes. Shipping is quoted by email after you order."],
+    ],
   },
   {
     slug: "rambutan-vs-lychee-vs-longan",

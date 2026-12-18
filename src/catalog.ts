@@ -75,6 +75,8 @@ export const PRODUCTS: Product[] = [
   // ---------- exotic ----------
   { slug: "mangosteen", name: "Mangosteen", cat: "exotic-fruit", img: "mangosteen", img2: "mangosteen-2", pack: "1 lb (about 6–8 fruits)", price: 14.99, origin: "Thailand, Mexico or Puerto Rico (by season)", season: "Best supply spring to fall", badge: "Best seller",
     aka: "mangostien, mongosteen, mangostine or mangostein; măng cụt in Vietnamese, manggis in Malay and Indonesian",
+    seoTitle: "Mangosteen Fruit — Buy Fresh Mangosteens Online, US & Canada",
+    seoDesc: "Buy fresh mangosteen fruit online: sweet, tangy purple mangosteens from Thailand, Mexico or Puerto Rico, packed cold in Ohio for the US and Canada.",
     blurb: "The \"queen of fruits\": a deep purple shell around snow-white segments.",
     taste: "Sweet and lightly tangy, with notes of peach, lychee and vanilla. Soft, juicy segments that melt in the mouth.",
     eat: "Press the shell gently with both thumbs or score around the middle with a knife, twist the top off and lift out the white segments. The larger segments can hold a seed.",

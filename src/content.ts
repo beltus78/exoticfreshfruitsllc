@@ -1,19 +1,22 @@
 import { esc } from "./html";
 import { PROMISES, SITE, addressLine } from "./site";
 
-/** Tiny markdown: ## / ### headings, "- " lists, blank-line paragraphs, **bold**, [text](/link). */
+/** Tiny markdown: ## / ### headings, "- " lists, "1. " numbered lists, blank-line paragraphs, **bold**, [text](/link). */
 export function md(src: string) {
   const inline = (s: string) =>
     esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, t, h) => `<a href="${h}">${t}</a>`);
   const out: string[] = [];
   let list: string[] = [];
-  const flush = () => { if (list.length) { out.push(`<ul>${list.map((l) => `<li>${inline(l)}</li>`).join("")}</ul>`); list = []; } };
+  let ordered = false;
+  const flush = () => { if (list.length) { const tag = ordered ? "ol" : "ul"; out.push(`<${tag}>${list.map((l) => `<li>${inline(l)}</li>`).join("")}</${tag}>`); list = []; } };
   let para: string[] = [];
   const flushP = () => { if (para.length) { out.push(`<p>${inline(para.join(" "))}</p>`); para = []; } };
   for (const block of src.trim().split(/\n\s*\n/)) {
     for (const line of block.split("\n")) {
       const t = line.trim();
-      if (t.startsWith("- ")) { flushP(); list.push(t.slice(2)); continue; }
+      if (t.startsWith("- ")) { flushP(); if (ordered) flush(); ordered = false; list.push(t.slice(2)); continue; }
+      const num = /^\d+\. (.+)$/.exec(t);
+      if (num) { flushP(); if (!ordered) flush(); ordered = true; list.push(num[1] ?? ""); continue; }
       flush();
       if (t.startsWith("### ")) { flushP(); out.push(`<h3>${inline(t.slice(4))}</h3>`); }
       else if (t.startsWith("## ")) { flushP(); out.push(`<h2>${inline(t.slice(3))}</h2>`); }

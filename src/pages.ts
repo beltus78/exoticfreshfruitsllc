@@ -438,9 +438,10 @@ export function guide(slug: string): P | null {
   const more = GUIDES.filter((x) => x.slug !== slug).slice(0, 3);
   return {
     path: `/guides/${g.slug}`, title: g.title, rawTitle: true, description: g.description, ogType: "article", image: SITE.url + img(g.img),
-    jsonLd: [{ "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, image: SITE.url + img(g.img), datePublished: g.published, dateModified: g.updated ?? g.published, author: { "@type": "Organization", name: SITE.name, url: SITE.url }, publisher: { "@id": `${SITE.url}/#store` }, mainEntityOfPage: `${SITE.url}/guides/${g.slug}` }, crumbLd([["/guides", "Fruit guides"], [`/guides/${g.slug}`, g.title]])],
+    jsonLd: [{ "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, image: SITE.url + img(g.img), datePublished: g.published, dateModified: g.updated ?? g.published, author: { "@type": "Organization", name: SITE.name, url: SITE.url }, publisher: { "@id": `${SITE.url}/#store` }, mainEntityOfPage: `${SITE.url}/guides/${g.slug}` }, crumbLd([["/guides", "Fruit guides"], [`/guides/${g.slug}`, g.title]]), ...(g.faq?.length ? [faqLd(g.faq)] : [])],
     body: `<section class="page-h"><div class="wrap narrow">${crumbs([["/guides", "Fruit guides"], [`/guides/${g.slug}`, g.title]])}<h1 class="h1">${esc(g.title)}</h1><p class="note">Published ${g.published}${g.updated ? ` · Updated ${g.updated}` : ""} · ${SITE.name}</p></div></section>
-<section class="sec tight"><div class="wrap narrow prose"><img class="g-hero" src="${img(g.img)}" alt="${esc(imgAlt(g.img))}" width="800" height="600">${md(g.body)}</div></section>
+<section class="sec tight"><div class="wrap narrow prose"><img class="g-hero" src="${img(g.img)}" alt="${esc(imgAlt(g.img))}" width="800" height="600">${md(g.body)}</div></section>${g.faq?.length ? `
+<section class="sec tight"><div class="wrap narrow"><h2 class="h2">Questions</h2>${faqHtml(g.faq)}</div></section>` : ""}
 <section class="sec sec-cream"><div class="wrap"><h2 class="h2">More fruit guides</h2><div class="gcards">${more.map((x) => `<a class="gcard" href="/guides/${x.slug}"><img src="${img(x.img)}" alt="" width="400" height="300" loading="lazy"><b>${esc(x.title)}</b><small>${esc(x.description)}</small></a>`).join("")}</div></div></section>`,
   };
 }
