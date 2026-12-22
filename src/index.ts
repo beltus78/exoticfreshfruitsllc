@@ -90,9 +90,11 @@ function route(cur: Cur, path: string, url: URL) {
 
 // ---------- sitemap ----------
 const CONTENT_UPDATED = "2026-12-15";
+/** Pages changed after CONTENT_UPDATED (own lastmod). */
+const PAGE_UPDATED: Record<string, string> = { "/wholesale": "2026-12-22" };
 function sitemap() {
   const pages: [string, string][] = [
-    ...["/", "/shop", "/wholesale", "/how-to-order", "/shipping", "/canada", "/faq", "/about", "/contact"].map((p) => [p, CONTENT_UPDATED] as [string, string]),
+    ...["/", "/shop", "/wholesale", "/how-to-order", "/shipping", "/canada", "/faq", "/about", "/contact"].map((p) => [p, PAGE_UPDATED[p] ?? CONTENT_UPDATED] as [string, string]),
     ...CATS.map((c) => [`/shop/${c.slug}`, CONTENT_UPDATED] as [string, string]),
     ...PRODUCTS.map((p) => [`/fruit/${p.slug}`, CONTENT_UPDATED] as [string, string]),
     ["/guides", GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)!],

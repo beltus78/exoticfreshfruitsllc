@@ -258,6 +258,68 @@ ${n ? `<p class="lead">Your ${ws ? "request" : "order"} number is <b>${esc(n)}</
 }
 
 // ---------------- wholesale ----------------
+/** Buyer guide under the wholesale form: imported exotic fruit supply, case table from CASES, sections per business type. Case prices only from CASES (client's "from" prices). */
+const caseTable = () => `<div class="tbl-wrap"><table class="tbl">
+<caption>Wholesale case sizes, origins and "from" prices. Your quote confirms the exact price, pack and count.</caption>
+<thead><tr><th scope="col">Fruit</th><th scope="col">Case</th><th scope="col">Origin</th><th scope="col">Cases per pallet</th><th scope="col">From</th></tr></thead>
+<tbody>${CASES.map((c) => `<tr><th scope="row">${esc(c.name)}</th><td>${esc(c.pack)}</td><td>${esc(c.origin)}</td><td>${c.perPallet ? `about ${c.perPallet}` : "mixed pallet"}</td><td>${money(c.from, "USD", false)}/case</td></tr>`).join("")}
+<tr><th scope="row">Exotic fruit (mangosteen, rambutan, lychee, dragon fruit, passion fruit, soursop and more)</th><td>Case size by fruit and origin</td><td>By season</td><td>mixed pallet</td><td>Quote on request</td></tr>
+</tbody></table></div>`;
+function wholesaleGuide() {
+  const exotic = PRODUCTS.filter((p) => p.cat === "exotic-fruit").slice(0, 12).map((p) => `[${p.name.replace(/ \(.*\)$/, "").toLowerCase()}](/fruit/${p.slug})`);
+  return `${md(`
+## Imported exotic fruit, without importing it yourself
+Most exotic fruit sold in the US and Canada is grown in the tropics: mangosteen and longan from Southeast Asia, rambutan and soursop from Central America and Mexico, passion fruit from Colombia, Ecuador and Peru. Buying it straight from an importer usually means full container loads, import paperwork and a long wait. That works for chain supermarkets, not for a juice bar that needs a few cases of passion fruit a week or a grocer who wants rambutan on the display for the weekend.
+
+We sit in the middle. Imported and US-grown fruit comes into our warehouse in ${PROMISES.shipsFrom}, is kept cold, and goes out to your business by the case or by the pallet with refrigerated freight. You get imported exotic fruit and your everyday staples on one order and one invoice, with a minimum of ${MIN} — mixed across any fruit you like.
+
+## Case sizes, origins and pallet counts
+Every fruit has its own standard pack, so compare quotes case for case. The table lists our regular wholesale cases. Exotic fruit is quoted on request because its origin and season change through the year.`)}
+${caseTable()}
+${md(`
+Prices move with season, origin and grade — the price shown is where each case starts, and your written quote confirms the exact price before you pay. For how packs and pallets compare between suppliers, read [wholesale case sizes and pallet counts explained](/guides/wholesale-produce-case-sizes-and-pallet-counts).
+
+## Exotic fruit by the case
+Depending on the season we supply ${exotic.join(", ")} by the case, plus [frozen tropical fruit and pulp](/shop/frozen-fruit) sourced to order. Write what you need in the "exotic fruit or other items" box above — for example "6 cases dragon fruit, 4 cases passion fruit" — and we'll confirm what is available and suggest an alternative when a fruit is between seasons. The [exotic fruit season calendar](/guides/exotic-fruit-season-calendar) shows when each one is usually at its best.
+
+## For restaurants and caterers
+Kitchens use exotic fruit where it is seen: dessert plates, ceviche and salsa, cocktail garnishes, breakfast buffets and event fruit displays. Dragon fruit, star fruit and passion fruit give the most color for the money; lychee and rambutan work as a peeled garnish; soursop and guava go into sauces, sorbets and drinks.
+- Order exotic fruit alongside the lemons, limes and berries you already buy each week to reach the minimum without overbuying.
+- Ask for fruit that is ready to use on delivery day for events, and slightly firm fruit (papaya, mango) for menus that run all week.
+- Caterers with a fixed event date should send the date in the quote form so we can plan supply around it.
+
+More detail: [exotic fruit for restaurants and caterers](/guides/wholesale-exotic-fruit-for-restaurants-and-caterers).
+
+## For juice bars and smoothie shops
+Bananas, strawberries, blueberries, mangoes and kiwifruit are the base of most smoothie menus, and the 40 lb banana case is usually the biggest line on the order. Choose green bananas if you have room to ripen them, or yellow (ripened) bananas when you need them ready now. Exotic fruit is how a menu stands out: dragon fruit for color, passion fruit and guava for tropical blends, soursop for creamy batidos, lychee and longan for bubble tea. Frozen pulp keeps signature drinks on the menu when fresh fruit is out of season.
+- Stagger deliveries so you always have fruit at every stage of ripeness.
+- If you order every week, put your schedule in the "When do you need it?" field.
+
+More detail: [wholesale fruit for juice bars and smoothie shops](/guides/wholesale-fruit-for-juice-bars-and-smoothie-shops).
+
+## For grocery stores and markets
+Independent, Latin, Caribbean and Asian grocers often have customers asking for fruit the big chains don't carry — mangosteen, rambutan, longan, soursop, mamey sapote, guava. A mixed pallet lets you put several exotic fruits on the display next to your bananas, citrus, apples and melons without committing to a full pallet of any one item.
+- Start with fruits your shoppers already know, then add one or two new ones each season.
+- Sign each fruit with its name, origin and how to eat it; a signed display is easier to shop than a bare bin.
+- Rotate first in, first out and keep delicate fruit (lychee, berries, mangosteen) refrigerated.
+
+More detail: [how to sell exotic fruit in a grocery store](/guides/how-to-sell-exotic-fruit-in-a-grocery-store).
+
+## Hotels, offices and resellers
+Hotels and institutions order for breakfast service and events; offices order fruit for staff or [corporate fruit gift boxes](/fruit/corporate-fruit-gift-boxes); resellers and distributors add our fruit to their own range. All use the same form and the same ${MIN} minimum.
+
+## How a wholesale order works
+1. **Choose your cases** in the form above and list any exotic or frozen fruit in the notes.
+2. **Tell us about your business:** name, business type, delivery city and state or province, and when you need it. A resale certificate or business number is optional.
+3. **Get a written quote within ${PROMISES.replyHours}** with prices, availability and a delivery date for your address.
+4. **Pay** by bank transfer (ACH or wire), Zelle, Chime, Apple Pay or Cash App. Payment details come only with your quote, by email from ${SITE.email}.
+5. **Receive your fruit** by refrigerated freight at your loading dock or door, and check it on arrival.
+
+We deliver wholesale across the lower 48 US states, Washington DC and Canada. Canadian buyers: tell us whether you hold a Safe Food for Canadians licence or use a customs broker, and see [ordering from Canada](/canada). New to buying from a distributor? Read [how our exotic fruit distribution works](/guides/exotic-fruit-distributor-us-canada).
+
+## Ready for prices?
+Choose your cases in the form above and press **Request my wholesale quote**. We reply within ${PROMISES.replyHours} with confirmed prices, availability and a delivery date.`)}`;
+}
 export function wholesale(): P {
   const faq: [string, string][] = [
     ["What is the minimum wholesale order?", `${MIN} per order. You can mix fruits to reach the minimum.`],
@@ -265,16 +327,18 @@ export function wholesale(): P {
     ["Do you deliver wholesale to Canada?", "Yes. We quote freight to your door anywhere in the US or Canada. For Canadian deliveries we include what's needed to import fresh produce in the quote — tell us if you hold your own import licence or use a customs broker."],
     ["Can I buy exotic fruit wholesale?", "Yes. Mangosteen, rambutan, lychee, dragon fruit, passion fruit, soursop, papaya, guava and more are available by the case, subject to season. List what you need in the quote form."],
     ["How do I pay?", "Bank transfer (ACH or wire), Zelle, Chime, Apple Pay or Cash App. Payment details come with your quote."],
+    ["Do I need to import exotic fruit myself?", "No. Our fruit is grown abroad and in warm US states, and it reaches you already in the US through our warehouse in Perrysburg, Ohio. You order by the case, with no container minimums and no import paperwork for US deliveries. Canadian buyers: see the Canada answer above."],
+    ["Can I order on a regular schedule?", "Yes. Write your schedule (for example \"every Monday\") in the \"When do you need it?\" field. Each order is still confirmed by quote, because produce prices and availability change with the season."],
   ];
   return {
-    path: "/wholesale", title: "Wholesale Fruit by the Case & Pallet — US & Canada", rawTitle: true,
-    description: `Wholesale bananas, berries, citrus, melons, apples, mangoes, kiwi and exotic fruit by the case or pallet. US & Canada delivery. Minimum order ${MIN}.`,
+    path: "/wholesale", title: "Wholesale Exotic Fruit Supplier — Cases & Pallets, US & Canada", rawTitle: true,
+    description: `Wholesale exotic fruit supplier for restaurants, juice bars and grocers: imported tropical fruit and staples by the case or pallet, US & Canada. ${MIN} minimum.`,
     jsonLd: [faqLd(faq), crumbLd([["/wholesale", "Wholesale"]])],
     scriptData: { cases: Object.fromEntries(CASES.map((c) => [c.slug, { n: c.name, f: c.from }])), min: PROMISES.wholesaleMinUsd },
     body: `
 <section class="page-h ws-h"><div class="wrap split"><div>${crumbs([["/wholesale", "Wholesale"]])}
-<h1 class="h1">Wholesale fruit by the case &amp; pallet</h1>
-<p class="lead">For grocery stores, restaurants, juice bars, caterers, hotels and resellers in the US and Canada. Choose your cases below, send the request and get a written quote — prices, availability and delivery date — within ${PROMISES.replyHours}.</p>
+<h1 class="h1">Wholesale exotic fruit supplier for restaurants, juice bars &amp; grocers</h1>
+<p class="lead">Imported tropical fruit and everyday staples by the case or pallet for grocery stores, restaurants, juice bars, caterers, hotels and resellers in the US and Canada. Choose your cases below, send the request and get a written quote — prices, availability and delivery date — within ${PROMISES.replyHours}.</p>
 <ul class="ticks"><li>Minimum order ${MIN} — mix any fruit</li><li>Full and mixed pallets</li><li>Refrigerated freight from ${esc(PROMISES.shipsFrom)}</li><li>Exotic fruit by the case on request</li></ul></div>
 <img class="ws-img" src="/img/market.webp" alt="Crates of fresh tropical fruit" width="800" height="600" data-reveal="zoom"></div></section>
 
@@ -296,6 +360,7 @@ export function wholesale(): P {
 <p class="err" data-err role="alert" hidden></p>
 <button class="btn btn-mango wide" type="submit">Request my wholesale quote</button>
 </form></div></section>
+<section class="sec tight"><div class="wrap narrow prose">${wholesaleGuide()}</div></section>
 <section class="sec sec-cream"><div class="wrap narrow"><h2 class="h2">Wholesale questions</h2>${faqHtml(faq)}<p class="note">Learn more: <a href="/guides/exotic-fruit-distributor-us-canada">how our exotic fruit distribution works</a> · <a href="/guides/wholesale-produce-case-sizes-and-pallet-counts">wholesale case sizes &amp; pallet counts explained</a> · <a href="/guides/wholesale-fruit-for-juice-bars-and-smoothie-shops">fruit for juice bars &amp; smoothie shops</a> · <a href="/guides/wholesale-exotic-fruit-for-restaurants-and-caterers">exotic fruit for restaurants &amp; caterers</a> · <a href="/guides/how-to-sell-exotic-fruit-in-a-grocery-store">selling exotic fruit in a grocery store</a> · <a href="/guides/office-fruit-delivery-and-corporate-fruit-gifts">office fruit &amp; corporate gifts</a>.</p></div></section>`,
   };
 }
