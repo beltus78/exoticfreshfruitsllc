@@ -79,6 +79,8 @@ ${flies.map(([i, im, name, pos]) => `<div class="fly-pos" style="${pos}"><a clas
 <div class="gcards" data-stagger>${GUIDES.slice(0, 3).map((g) => `<a class="gcard" href="/guides/${g.slug}"><img src="${img(g.img)}" alt="" width="400" height="300" loading="lazy"><b>${esc(g.title)}</b><small>${esc(g.description)}</small></a>`).join("")}</div>
 </div></section>
 
+<section class="sec tight"><div class="wrap narrow">${areasBlock("Exotic fruit delivery near you", "We deliver to the lower 48 US states, Washington DC and all of Canada. Local pages cover the fruit, weather and ordering tips for each area.")}</div></section>
+
 <section class="sec sec-cream"><div class="wrap narrow"><div class="sec-h" data-reveal><p class="kicker">Questions</p><h2 class="h2">Good to know</h2></div>${faqHtml(FAQ.slice(0, 5))}<p><a class="link" href="/faq">All questions →</a></p></div></section>`,
   };
 }
@@ -100,7 +102,7 @@ export function shop(cur: Cur): P {
     path: "/shop", title: "Shop Exotic & Fresh Fruit Online",
     description: "Shop exotic fruit, fresh everyday fruit and fruit gift boxes online. Packed cold in Ohio and delivered across the lower 48 states and Canada.",
     jsonLd: [listLd("All fruit", PRODUCTS), crumbLd([["/shop", "Shop"]])], scriptData: { catalog: catalogData() },
-    body: shopBody(cur, PRODUCTS, "", "Shop all fruit", "Exotic and tropical fruit, everyday favorites and gift boxes — packed cold in Ohio, delivered across the US and Canada."),
+    body: shopBody(cur, PRODUCTS, "", "Shop all fruit", "Exotic and tropical fruit, everyday favorites and gift boxes — packed cold in Ohio, delivered across the US and Canada.") + `<section class="sec tight"><div class="wrap narrow">${areasBlock("Where we deliver", "Home delivery to the lower 48 US states, Washington DC and every Canadian province and territory — no Alaska, Hawaii or P.O. boxes. Find your area:")}</div></section>`,
   };
 }
 export function category(cur: Cur, slug: string): P | null {
@@ -213,7 +215,7 @@ ${priced ? `<p class="pdp-price"><b>${money(p.price)}</b> <span>${esc(p.pack)}</
 <div class="pdp-acc"><details open><summary>What it tastes like</summary><p>${esc(p.taste)}</p></details><details><summary>How to eat it</summary><p>${esc(p.eat)}</p></details><details><summary>Ripeness &amp; storage</summary><p>${esc(p.keep)}</p></details></div>
 <p class="note">Buying for a store or restaurant? <a href="/wholesale">Get wholesale case prices</a>.</p></div>
 </div></section>
-<section class="sec tight"><div class="wrap narrow prose">${productMore(p)}</div></section>
+<section class="sec tight"><div class="wrap narrow prose">${productMore(p)}${(() => { const gs = productGuides(p.slug); return gs.length ? md(`## More guides about ${p.name.toLowerCase()}\n${gs.map((g) => `- [${g.title}](/guides/${g.slug})`).join("\n")}`) : ""; })()}</div></section>
 ${priced ? "" : quoteForm(p)}
 ${related.length ? `<section class="sec sec-cream"><div class="wrap"><div class="sec-h row"><h2 class="h2">You may also like</h2><a class="link" href="/shop/${c.slug}">All ${esc(c.short.toLowerCase())} →</a></div><div class="grid">${related.map((x) => card(x, cur)).join("")}</div></div></section>` : ""}`,
   };
@@ -361,6 +363,7 @@ export function wholesale(): P {
 <button class="btn btn-mango wide" type="submit">Request my wholesale quote</button>
 </form></div></section>
 <section class="sec tight"><div class="wrap narrow prose">${wholesaleGuide()}</div></section>
+<section class="sec tight"><div class="wrap narrow">${areasBlock("Wholesale delivery areas", "Refrigerated freight to businesses across the lower 48 US states, Washington DC and Canada. Local pages cover each market:")}</div></section>
 <section class="sec sec-cream"><div class="wrap narrow"><h2 class="h2">Wholesale questions</h2>${faqHtml(faq)}<p class="note">Learn more: <a href="/guides/exotic-fruit-distributor-us-canada">how our exotic fruit distribution works</a> · <a href="/guides/wholesale-produce-case-sizes-and-pallet-counts">wholesale case sizes &amp; pallet counts explained</a> · <a href="/guides/wholesale-fruit-for-juice-bars-and-smoothie-shops">fruit for juice bars &amp; smoothie shops</a> · <a href="/guides/wholesale-exotic-fruit-for-restaurants-and-caterers">exotic fruit for restaurants &amp; caterers</a> · <a href="/guides/how-to-sell-exotic-fruit-in-a-grocery-store">selling exotic fruit in a grocery store</a> · <a href="/guides/office-fruit-delivery-and-corporate-fruit-gifts">office fruit &amp; corporate gifts</a>.</p></div></section>`,
   };
 }
@@ -498,9 +501,17 @@ export function guides(): P {
 <section class="sec tight"><div class="wrap"><div class="gcards">${[...GUIDES].sort((a, b) => (b.updated ?? b.published).localeCompare(a.updated ?? a.published)).map((g) => `<a class="gcard" href="/guides/${g.slug}"><img src="${img(g.img)}" alt="" width="400" height="300" loading="lazy"><b>${esc(g.title)}</b><small>${esc(g.description)}</small></a>`).join("")}</div></div></section>`,
   };
 }
+/** Guides that share the most /fruit/ links with this one (ties: list order); fills up from the list. */
+export function relatedGuides(g: { slug: string; body: string }, max = 3) {
+  const mine = new Set(linkedFruit(g.body).map((p) => p.slug));
+  const scored = GUIDES.filter((x) => x.slug !== g.slug).map((x, i) => ({ x, i, n: linkedFruit(x.body).filter((p) => mine.has(p.slug)).length }));
+  return scored.sort((a, b) => b.n - a.n || a.i - b.i).slice(0, max).map((o) => o.x);
+}
+/** Guides that link to a product page (other than its main guide). */
+export const productGuides = (slug: string, max = 3) => GUIDES.filter((g) => g.slug !== PRODUCT_GUIDE[slug] && g.body.includes(`](/fruit/${slug})`)).slice(0, max);
 export function guide(slug: string): P | null {
   const g = GUIDE_BY.get(slug); if (!g) return null;
-  const more = GUIDES.filter((x) => x.slug !== slug).slice(0, 3);
+  const more = relatedGuides(g);
   return {
     path: `/guides/${g.slug}`, title: g.title, rawTitle: true, description: g.description, ogType: "article", image: SITE.url + img(g.img),
     jsonLd: [{ "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, image: SITE.url + img(g.img), datePublished: g.published, dateModified: g.updated ?? g.published, author: { "@type": "Organization", name: SITE.name, url: SITE.url }, publisher: { "@id": `${SITE.url}/#store` }, mainEntityOfPage: `${SITE.url}/guides/${g.slug}` }, crumbLd([["/guides", "Fruit guides"], [`/guides/${g.slug}`, g.title]]), ...(g.faq?.length ? [faqLd(g.faq)] : [])],
@@ -519,9 +530,46 @@ export const notFound = (): P => ({
 
 // ---------------- delivery areas (country hubs, states/provinces, cities) ----------------
 const DA = "/exotic-fruit-delivery";
-const EXOTIC = () => PRODUCTS.filter((p) => p.cat === "exotic-fruit");
+/** Products linked in a mini-markdown text, in order of first mention. */
+const linkedFruit = (text: string) => [...new Set([...text.matchAll(/\]\(\/fruit\/([a-z0-9-]+)\)/g)].map((m) => m[1]!))].map((s) => BY_SLUG.get(s)).filter((p): p is Product => !!p);
+/** Topic guides picked by what a page talks about (keyword → guide), most-mentioned first. */
+const TOPIC_GUIDES: [RegExp, string][] = [
+  [/juice|smoothie|bubble tea/gi, "wholesale-fruit-for-juice-bars-and-smoothie-shops"],
+  [/restaurant|caterer|chef|hotel/gi, "wholesale-exotic-fruit-for-restaurants-and-caterers"],
+  [/grocer|supermarket/gi, "how-to-sell-exotic-fruit-in-a-grocery-store"],
+  [/lunar new year|tết|tet\b/gi, "lunar-new-year-fruit-gifts"],
+  [/office|corporate|clients/gi, "office-fruit-delivery-and-corporate-fruit-gifts"],
+  [/gift/gi, "exotic-fruit-gift-box-holiday-guide"],
+];
+/** 2–3 guides that match a location page: guides for the fruit it names, then topic guides; guides already linked in the text are skipped. */
+function areaGuides(text: string, fruit: Product[], max = 3) {
+  const linked = new Set([...text.matchAll(/\]\(\/guides\/([a-z0-9-]+)\)/g)].map((m) => m[1]!));
+  const fromFruit = fruit.map((p) => PRODUCT_GUIDE[p.slug]).filter((x): x is string => !!x);
+  const topics = TOPIC_GUIDES.map(([re, g]) => [g, (text.match(re) ?? []).length] as const).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([g]) => g);
+  const picks = [...new Set([...fromFruit.slice(0, 2), ...topics, ...fromFruit.slice(2), "exotic-fruit-season-calendar"])].filter((g) => !linked.has(g));
+  return picks.map((g) => GUIDE_BY.get(g)).filter((g) => !!g).slice(0, max);
+}
+const guideList = (gs: ReturnType<typeof areaGuides>) => gs.map((g) => `- [${g!.title}](/guides/${g!.slug}) — ${g!.description}`).join("\n");
+/** Season and origin (from the catalog) of the fruit a location page names; falls back to the best-known exotic fruit. */
+const fruitFacts = (fruit: Product[], max = 6) => {
+  const list = (fruit.filter((p) => p.cat !== "fruit-boxes").length ? fruit.filter((p) => p.cat !== "fruit-boxes") : ["mangosteen", "rambutan", "dragon-fruit", "lychee", "passion-fruit", "soursop"].map((s) => BY_SLUG.get(s)!)).slice(0, max);
+  return list.map((p) => `- **[${p.name}](/fruit/${p.slug}):** ${p.season.charAt(0).toLowerCase() + p.season.slice(1)} · from ${p.origin}`).join("\n");
+};
+const WHOLESALE_LINES = () => [...new Set(CASES.map((c) => c.name.split(" — ")[0]!.toLowerCase()))].join(", ").replace(/, ([^,]+)$/, " and $1");
+/** Boxes named on the page, or the standard starting boxes. */
+const areaBoxes = (fruit: Product[]) => {
+  const named = fruit.filter((p) => p.cat === "fruit-boxes");
+  return (named.length ? named : ["tropical-discovery-box-medium", "exotic-fruit-gift-basket"].map((s) => BY_SLUG.get(s)!)).slice(0, 3);
+};
+/** Delivery-area links for home, /shop and /wholesale (largest markets first, as ordered in src/locations). */
+const TOP_AREAS = ["ohio", "california", "texas", "florida", "new-york", "illinois", "pennsylvania", "georgia", "michigan", "new-jersey", "ontario", "quebec", "british-columbia", "alberta"];
+const TOP_CITIES = ["new-york/new-york-city", "california/los-angeles", "texas/houston", "illinois/chicago", "florida/miami", "georgia/atlanta", "ohio/columbus", "ohio/toledo", "ontario/toronto", "british-columbia/vancouver", "quebec/montreal"];
+export const areasBlock = (h: string, intro: string) => {
+  const regs = TOP_AREAS.map((s) => REGION_BY.get(s)).filter((r): r is Region => !!r);
+  const cities = TOP_CITIES.map((k) => CITY_BY.get(k)).filter((c) => !!c);
+  return `<h2 class="h2">${esc(h)}</h2><p>${esc(intro)}</p><p><b>States &amp; provinces:</b> ${regs.map((r) => `<a href="${DA}/${r.slug}">${esc(r.name)}</a>`).join(" · ")} · <a href="${DA}">all areas</a></p><p><b>Cities:</b> ${cities.map((c) => `<a href="${DA}/${c!.region}/${c!.slug}">${esc(c!.name)}</a>`).join(" · ")}</p>`;
+};
 const regionCrumbs = (r: Region): [string, string][] => [[DA, "Delivery areas"], [`${DA}/${r.country === "US" ? "united-states" : "canada"}`, r.country === "US" ? "United States" : "Canada"], [`${DA}/${r.slug}`, r.name]];
-const seasonList = () => EXOTIC().map((p) => `- **[${p.name}](/fruit/${p.slug}):** ${p.season.charAt(0).toLowerCase() + p.season.slice(1)} · from ${p.origin}`).join("\n");
 const regionFaq = (r: Region): [string, string][] => {
   const top = r.cities.slice(0, 3).join(", ").replace(/, ([^,]+)$/, " and $1");
   const ca = r.country === "CA";
@@ -578,7 +626,7 @@ export function countryHub(slug: string): P | null {
 
 export function region(slug: string): P | null {
   const r = REGION_BY.get(slug); if (!r) return null;
-  const path = `${DA}/${r.slug}`, faq = regionFaq(r), cr = regionCrumbs(r);
+  const path = `${DA}/${r.slug}`, faq = regionFaq(r), cr = regionCrumbs(r), fruit = linkedFruit(r.body);
   const title = `Exotic Fruit Delivery in ${r.name}`;
   return {
     path, title: title.length <= 65 ? title : `Exotic Fruit Delivery ${r.short ?? r.name}`, rawTitle: true, image: SITE.url + img(r.img ?? "market"),
@@ -590,11 +638,22 @@ ${md(`## Cities we deliver to in ${r.name}
 We deliver to street addresses in every part of ${r.name}${r.country === "US" ? " (no P.O. boxes)" : ""}, including:
 ${r.cities.map((c) => `- ${cityHref(r, c)}`).join("\n")}
 
-## Exotic fruit you can order in ${r.name}
+## Season and origin of the fruit above
 Our supply follows the harvest in each growing region, so availability changes through the year:
-${seasonList()}
+${fruitFacts(fruit)}
 
-Can't decide? A [tropical discovery box](/shop/fruit-boxes) brings a seasonal mix of 6 to 16 varieties in one delivery.
+Every other fruit and its best months: [exotic fruit season calendar](/guides/exotic-fruit-season-calendar) · [all exotic fruit](/shop/exotic-fruit).
+
+## Fruit boxes and wholesale for ${r.name}
+${areaBoxes(fruit).map((p) => `- **[${p.name}](/fruit/${p.slug}):** ${p.pack}.`).join("\n")}
+- **Wholesale:** ${WHOLESALE_LINES()} by the case or pallet, plus exotic fruit and [frozen pulp](/shop/frozen-fruit) on request — minimum ${MIN}, refrigerated freight from ${PROMISES.shipsFrom}. See [wholesale](/wholesale).
+
+${r.country === "US"
+  ? `**Service in ${r.name}:** ${r.code === "DC" ? "Washington DC is" : `${r.name} is`} part of our lower-48 + DC service area. We deliver to street addresses only — no P.O. boxes, freight forwarders or parcel lockers — and we can't ship to Alaska or Hawaii.`
+  : `**Service in ${r.name}:** full service for homes and businesses, like everywhere in Canada. Your quote covers shipping and the paperwork for bringing fresh fruit into Canada; if a fruit can't cross the border at that time, we tell you before you pay. Trade buyers: tell us if you hold a Safe Food for Canadians licence or use a customs broker.`}
+
+## Guides for ${r.name} fruit buyers
+${guideList(areaGuides(r.body, fruit))}
 
 ## How ordering works from ${r.name}
 - Add fruit, boxes or gift baskets to your cart and place the order — no payment yet.
@@ -618,6 +677,7 @@ export function city(regionSlug: string, slug: string): P | null {
   const r = REGION_BY.get(c.region)!;
   const path = `${DA}/${r.slug}/${c.slug}`, cr: [string, string][] = [...regionCrumbs(r), [path, c.name]];
   const faq = regionFaq({ ...r, name: c.name, cities: [c.name, ...(c.areas ?? [])] }).slice(0, 3);
+  const cityFruit = linkedFruit(c.body), siblings = CITIES.filter((x) => x.region === r.slug && x.slug !== c.slug);
   const title = `Exotic Fruit Delivery in ${c.name}${c.name.length < 18 ? `, ${r.code}` : ""}`;
   return {
     path, title, rawTitle: true, description: c.description, image: SITE.url + img(c.img ?? r.img ?? "market"),
@@ -627,7 +687,14 @@ export function city(regionSlug: string, slug: string): P | null {
 ${md(`## Ordering from ${c.name}
 Place your order online, and within ${PROMISES.replyHours} we email your total, including shipping to your ${c.name} address. Pay by Zelle, Chime, Apple Pay, Cash App or bank transfer, and we pack your fruit cold in ${PROMISES.shipsFrom}. Start with [exotic fruit](/shop/exotic-fruit), [fruit boxes and gift baskets](/shop/fruit-boxes) or [wholesale by the case](/wholesale).
 
-More about delivery across [${r.name}](${DA}/${r.slug}).`)}
-<h2>${esc(c.name)} delivery questions</h2>${faqHtml(faq)}</div></section>`,
+${cityFruit.length ? `## Season and origin of the fruit above
+${fruitFacts(cityFruit, 5)}
+
+` : ""}## Guides for ${c.name} fruit buyers
+${guideList(areaGuides(c.body, cityFruit))}
+
+More about delivery across [${r.name}](${DA}/${r.slug})${siblings.length ? `, and other ${r.name} cities: ${siblings.map((x) => `[${x.name}](${DA}/${r.slug}/${x.slug})`).join(" · ")}` : ""}.`)}
+<h2>${esc(c.name)} delivery questions</h2>${faqHtml(faq)}</div></section>
+${nearby(r)}`,
   };
 }
