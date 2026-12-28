@@ -2,6 +2,12 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-28 — Lead conversion: mobile CTA bar, shorter wholesale form
+- Why: GA4 28 days — 26 real Google sessions (engaged ~164 s) but 5 form_start and 1 lead. On a phone (iPhone 13) the home page, product pages, category/area pages and /wholesale showed no Shop / Order / Quote button on the first screen (home hero picture + headline fill it).
+- Sticky mobile CTA bar (≤760 px only, `.mcta` in src/html.ts + styles.css; body gets bottom padding so it never covers content; slides away while a lead form or the footer is on screen — app.js): default "Shop fruit" + "Wholesale quote"; priced product pages "Add to cart · <price>" + "Checkout"; price-on-request pages "Request a price" (#quote) + "Wholesale quote"; /wholesale "Start my wholesale quote" (#quote-form, also a hero button). Not shown on /cart, /thanks, /contact, /terms, /privacy. styles.css ?v=5, app.js ?v=5.
+- /wholesale form: required fields 5 → 2 (contact name, email; plus cases or a list of fruit, as before). Business name and delivery city now optional; phone, business type, country, resale cert, timing and message grouped under "Optional details". Same fields and DB columns stored; emails handle blanks.
+- Tested locally (Playwright, mobile): cart → order (row in orders, /thanks, generate_lead order), /wholesale with list and with cases ≥ $1,000 (rows, /thanks, generate_lead wholesale), /contact and the price-request form (rows, success message, generate_lead contact); invalid email/missing fields show a clear message and keep typed data; no console errors. Checkout, prices, payment methods, shipping wording and GA4/lead-event code unchanged.
+
 ## 2026-12-15 — Gap products added
 - 16 new listings, all **Price on request** (no prices invented): exotic — cherimoya, sapodilla (chico/chikoo), mamey sapote, kiwano, feijoa, Buddha's hand, finger limes, yellow dragon fruit (pitahaya); boxes — mangosteen box (bulk), dragon fruit box, custom holiday exotic fruit gift box, corporate exotic fruit gift boxes; new category /shop/frozen-fruit — frozen durian pulp, frozen soursop (guanábana) pulp, frozen açaí pulp, frozen jackfruit.
 - Why: owner's gap list (single-fruit boxes buyers search, frozen tropical fruit, holiday/corporate gifts); Search Console (28 days) shows box/gift queries ("order fruit box", "send fruit box", "tropical fruit basket", "unique fruit baskets") and many mangosteen misspellings (mongosteen, mangostien, mangostine, mangostein, măng cụt) landing on the mangosteen guide.

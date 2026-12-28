@@ -185,3 +185,18 @@ a.add{text-decoration:none;display:inline-block}.card-por b{font-size:1rem}.pdp-
 .no-motion [data-reveal],.no-motion [data-stagger]>*{opacity:1!important;transform:none!important}
 .no-motion .story{height:auto}.no-motion .story-stage{position:relative;height:auto;min-height:100vh}.no-motion .chap:not(:first-child){display:none}.no-motion .chap{position:relative;top:auto;translate:none}
 @media (prefers-reduced-motion:reduce){.marquee-in{animation:none}}
+
+/* Sticky mobile call-to-action bar (phones only; body gets bottom padding so it never covers content) */
+.mcta{display:none}
+@media (max-width:760px){
+.mcta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,247,234,.97);border-top:1px solid var(--line);box-shadow:0 -8px 24px -14px rgba(18,55,42,.35)}
+.mcta .btn{flex:1;padding:12px 10px;font-size:.95rem;white-space:nowrap}.mcta .btn-mango{box-shadow:none}
+.mcta{transition:translate .25s}.mcta.off{translate:0 110%}.mcta .btn:hover{transform:none}
+.mcta .btn-line{background:var(--cream)}
+body.has-mcta{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+body.has-mcta .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+body.has-mcta .wa{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+.form details.opt{border:1px solid var(--line);border-radius:14px;padding:4px 16px;background:#fff}
+.form details.opt>summary{cursor:pointer;font-weight:600;color:var(--green);padding:10px 0}
+.form details.opt[open]{display:grid;gap:14px;padding-bottom:16px}

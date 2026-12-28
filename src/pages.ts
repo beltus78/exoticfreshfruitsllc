@@ -194,6 +194,7 @@ export function product(cur: Cur, slug: string): P | null {
     path: `/fruit/${p.slug}`, title: p.seoTitle ?? `${p.name} — Buy Online, Delivered Fresh`, rawTitle: !!p.seoTitle,
     description: p.seoDesc ?? `${p.name} (${p.pack}) — ${p.blurb} Packed cold in Ohio and delivered across the US and Canada.`,
     image: isArt(p.img) ? undefined : SITE.url + img(p.img), ogType: "product", scriptData: { catalog: catalogData() },
+    mobileCta: priced ? `<button class="btn btn-mango" type="button" data-add="${p.slug}">Add to cart · ${money(p.price)}</button><a class="btn btn-line" href="/cart">Checkout</a>` : `<a class="btn btn-mango" href="#quote">Request a price</a><a class="btn btn-line" href="/wholesale">Wholesale quote</a>`,
     // Product + Offer only with a real price; "Price on request" pages carry breadcrumbs only (no Product markup without offers).
     jsonLd: !priced ? [crumbLd(crumbItems)] : [{
       "@context": "https://schema.org", "@type": "Product", name: p.name, image: pics.map((x) => SITE.url + img(x)), description: `${p.blurb} ${p.taste}`, sku: p.slug, category: c.name,
@@ -337,14 +338,15 @@ export function wholesale(): P {
     description: `Wholesale exotic fruit supplier for restaurants, juice bars and grocers: imported tropical fruit and staples by the case or pallet, US & Canada. ${MIN} minimum.`,
     jsonLd: [faqLd(faq), crumbLd([["/wholesale", "Wholesale"]])],
     scriptData: { cases: Object.fromEntries(CASES.map((c) => [c.slug, { n: c.name, f: c.from }])), min: PROMISES.wholesaleMinUsd },
+    mobileCta: `<a class="btn btn-mango" href="#quote-form">Start my wholesale quote</a>`,
     body: `
 <section class="page-h ws-h"><div class="wrap split"><div>${crumbs([["/wholesale", "Wholesale"]])}
 <h1 class="h1">Wholesale exotic fruit supplier for restaurants, juice bars &amp; grocers</h1>
 <p class="lead">Imported tropical fruit and everyday staples by the case or pallet for grocery stores, restaurants, juice bars, caterers, hotels and resellers in the US and Canada. Choose your cases below, send the request and get a written quote — prices, availability and delivery date — within ${PROMISES.replyHours}.</p>
-<ul class="ticks"><li>Minimum order ${MIN} — mix any fruit</li><li>Full and mixed pallets</li><li>Refrigerated freight from ${esc(PROMISES.shipsFrom)}</li><li>Exotic fruit by the case on request</li></ul></div>
+<ul class="ticks"><li>Minimum order ${MIN} — mix any fruit</li><li>Full and mixed pallets</li><li>Refrigerated freight from ${esc(PROMISES.shipsFrom)}</li><li>Exotic fruit by the case on request</li></ul><p><a class="btn btn-mango" href="#quote-form">Start my wholesale quote</a></p></div>
 <img class="ws-img" src="/img/market.webp" alt="Crates of fresh tropical fruit" width="800" height="600" data-reveal="zoom"></div></section>
 
-<section class="sec tight"><div class="wrap"><form class="form ws-form" data-wholesale novalidate>
+<section class="sec tight"><div class="wrap"><form class="form ws-form" id="quote-form" data-wholesale novalidate>
 <h2 class="h2">1. Choose your cases</h2>
 <p class="note">Case prices start from the price shown and move with the season and grade — your quote confirms the exact price. Pallet amounts are estimates.</p>
 <div class="cases">${CASES.map((c) => `<div class="case" data-case="${c.slug}"><img src="${img(c.img)}" alt="" width="160" height="120" loading="lazy"><div class="case-b"><h3>${esc(c.name)}</h3><p class="case-pack">${esc(c.pack)} · ${esc(c.origin)}</p><p class="case-range">${esc(c.range)}</p>${c.perPallet ? `<p class="case-pal">About ${c.perPallet} cases per pallet · ${esc(c.palletEst ?? "")}</p>` : ""}${c.note ? `<p class="case-pal">${esc(c.note)}</p>` : ""}</div>
@@ -353,11 +355,14 @@ export function wholesale(): P {
 <div class="ws-total" aria-live="polite"><span>Estimated order at "from" prices</span><b data-est>$0</b><small data-minmsg>Minimum order ${MIN}</small></div>
 
 <h2 class="h2">2. Your business</h2>
-<div class="f2"><label>Business name<input name="company" required maxlength="160"></label><label>Contact name<input name="name" required maxlength="120"></label></div>
-<div class="f2"><label>Email<input name="email" type="email" required maxlength="200"></label><label>Phone<input name="phone" type="tel" required maxlength="40"></label></div>
-<div class="f3"><label>Business type<select name="bizType"><option value="grocery">Grocery / supermarket</option><option value="restaurant">Restaurant / caterer</option><option value="juice">Juice bar / café</option><option value="hotel">Hotel / institution</option><option value="reseller">Reseller / distributor</option><option value="other">Other</option></select></label><label>Country<select name="country"><option value="US">United States</option><option value="CA">Canada</option></select></label><label>Delivery city &amp; state / province<input name="city" required maxlength="120" placeholder="e.g. Toledo, OH"></label></div>
-<div class="f2"><label>Resale certificate / business number (optional)<input name="taxId" maxlength="60"></label><label>When do you need it?<input name="when" maxlength="80" placeholder="e.g. next week, every Monday"></label></div>
+<div class="f2"><label>Contact name<input name="name" required maxlength="120" autocomplete="name"></label><label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label></div>
+<div class="f2"><label>Business name (optional)<input name="company" maxlength="160" autocomplete="organization"></label><label>Delivery city &amp; state / province (optional)<input name="city" maxlength="120" placeholder="e.g. Toledo, OH"></label></div>
+<details class="opt"><summary>Optional details — phone, business type, timing, message</summary>
+<div class="f2"><label>Phone (optional)<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label><label>Business type<select name="bizType"><option value="grocery">Grocery / supermarket</option><option value="restaurant">Restaurant / caterer</option><option value="juice">Juice bar / café</option><option value="hotel">Hotel / institution</option><option value="reseller">Reseller / distributor</option><option value="other">Other</option></select></label></div>
+<div class="f2"><label>Country<select name="country"><option value="US">United States</option><option value="CA">Canada</option></select></label><label>Resale certificate / business number (optional)<input name="taxId" maxlength="60"></label></div>
+<label>When do you need it? (optional)<input name="when" maxlength="80" placeholder="e.g. next week, every Monday"></label>
 <label>Message (optional)<textarea name="message" rows="3" maxlength="2000"></textarea></label>
+</details>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="err" data-err role="alert" hidden></p>
 <button class="btn btn-mango wide" type="submit">Request my wholesale quote</button>

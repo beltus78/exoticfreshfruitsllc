@@ -93,6 +93,14 @@
     f.addEventListener("input", apply); f.addEventListener("change", apply); apply();
   }
 
+  // ---------- sticky mobile CTA bar: slide away while a lead form or the footer is on screen ----------
+  var bar = $(".mcta");
+  if (bar && "IntersectionObserver" in window) {
+    var seen = new Set();
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) seen.add(x.target); else seen.delete(x.target); }); bar.classList.toggle("off", seen.size > 0); });
+    $$("#quote-form, #quote, .ft").forEach(function (el) { io.observe(el); });
+  }
+
   // ---------- form helper ----------
   function post(form, url, data, onOk) {
     var err = $("[data-err]", form), btn = $("button[type=submit]", form), label = btn.textContent;

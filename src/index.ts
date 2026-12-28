@@ -200,8 +200,8 @@ async function wholesaleReq(req: Request, env: Env) {
     if (d["website"]) return json({ ok: true, requestNumber: "WS-OK" });
     const c = v();
     const r = {
-      company: c.str(d["company"], 160), name: c.str(d["name"], 120), email: c.email(d["email"]), phone: c.str(d["phone"], 40),
-      country: d["country"] === "CA" ? "CA" : "US", city: c.str(d["city"], 120),
+      company: c.str(d["company"], 160, false), name: c.str(d["name"], 120), email: c.email(d["email"]), phone: c.str(d["phone"], 40, false),
+      country: d["country"] === "CA" ? "CA" : "US", city: c.str(d["city"], 120, false),
       biz_type: one(d["bizType"], ["grocery", "restaurant", "juice", "hotel", "reseller", "other"] as const, "other"),
       tax_id: c.str(d["taxId"], 60, false) || null, timing: c.str(d["when"], 80, false) || null,
       exotic: c.str(d["exotic"], 1500, false) || null, message: c.str(d["message"], 2000, false) || null,
@@ -221,10 +221,10 @@ async function wholesaleReq(req: Request, env: Env) {
       .bind(crypto.randomUUID(), n, r.company, r.name, r.email, r.phone, r.country, r.city, r.biz_type, r.tax_id, r.timing, JSON.stringify(items), r.exotic, estimate, r.message).run();
     const table = items.length ? `<table cellpadding="8" style="border-collapse:collapse;font-size:14px;width:100%">${items.map((i) => `<tr style="border-bottom:1px solid #EADFC8"><td>${i.cases} × ${esc(i.name)} <span style="color:#6B6B5E">(${esc(i.pack)})</span></td><td align="right">from ${money(i.from_usd, "USD", false)}/case</td></tr>`).join("")}<tr><td><b>Estimate at "from" prices</b></td><td align="right"><b>${money(estimate, "USD", false)}</b></td></tr></table>` : "";
     await Promise.all([
-      sendEmail(env, env.SALES_EMAIL, `Wholesale quote request ${n} — ${r.company} (${r.city}, ${r.country}) — est. ${money(estimate, "USD", false)}`,
+      sendEmail(env, env.SALES_EMAIL, `Wholesale quote request ${n} — ${r.company || r.name} (${r.city || "city not given"}, ${r.country}) — est. ${money(estimate, "USD", false)}`,
         mail("New wholesale quote request", fields([["Request", n], ["Business", r.company], ["Contact", r.name], ["Email", r.email], ["Phone", r.phone], ["Country", r.country], ["Delivery to", r.city], ["Business type", r.biz_type], ["Resale cert / BN", r.tax_id], ["When", r.timing], ["Exotic / other items", r.exotic], ["Message", r.message]]) + table), r.email),
       sendEmail(env, r.email, `Your wholesale quote request ${n} — ${SITE.name}`,
-        mail("We've received your quote request", `<p>Hello ${esc(r.name.split(" ")[0])},</p><p>Thank you for your wholesale request <b>${n}</b> for ${esc(r.company)}.</p>${table}${r.exotic ? `<p><b>Also requested:</b> ${esc(r.exotic)}</p>` : ""}<p>We'll reply within ${PROMISES.replyHours} with confirmed prices, availability and a delivery date to ${esc(r.city)}.</p><p>Questions? Just reply to this email.</p>`), env.SALES_EMAIL),
+        mail("We've received your quote request", `<p>Hello ${esc(r.name.split(" ")[0])},</p><p>Thank you for your wholesale request <b>${n}</b>${r.company ? ` for ${esc(r.company)}` : ""}.</p>${table}${r.exotic ? `<p><b>Also requested:</b> ${esc(r.exotic)}</p>` : ""}<p>We'll reply within ${PROMISES.replyHours} with confirmed prices, availability and a delivery date${r.city ? ` to ${esc(r.city)}` : ""}.</p><p>Questions? Just reply to this email.</p>`), env.SALES_EMAIL),
     ]);
     return json({ ok: true, requestNumber: n });
   });

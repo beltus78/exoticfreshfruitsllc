@@ -7,6 +7,8 @@ export const esc = (v: unknown) =>
 export type Page = {
   path: string; title: string; description: string; body: string; cur: Cur;
   image?: string; jsonLd?: object[]; noindex?: boolean; scriptData?: Record<string, unknown>; ogType?: string; rawTitle?: boolean;
+  /** Sticky mobile call-to-action bar: inner HTML, or false to hide it (default: Shop fruit + Wholesale quote). */
+  mobileCta?: string | false;
 };
 export type Verify = { google?: string; bing?: string };
 let VERIFY: Verify = {};
@@ -60,6 +62,8 @@ export function layout(pg: Page) {
   const nav: [string, string][] = [["/shop", "Shop all"], ["/shop/exotic-fruit", "Exotic fruit"], ["/shop/fruit-boxes", "Boxes & gifts"], ["/wholesale", "Wholesale"], ["/shipping", "Delivery"], ["/guides", "Fruit guides"]];
   const other = pg.cur === "USD" ? "CAD" : "USD";
   const phone = shown(SITE.phone), wa = shown(SITE.whatsapp);
+  const noCta = ["/cart", "/thanks", "/contact", "/terms", "/privacy"].includes(pg.path);
+  const mcta = noCta || pg.mobileCta === false ? "" : pg.mobileCta ?? `<a class="btn btn-mango" href="/shop">Shop fruit</a><a class="btn btn-line" href="/wholesale">Wholesale quote</a>`;
   return `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script async src="https://www.googletagmanager.com/gtag/js?id=G-QW82KKTSB7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QW82KKTSB7');</script>
 <title>${esc(title)}</title><meta name="description" content="${esc(d)}">
 ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="canonical" href="${url}">`}
@@ -68,9 +72,9 @@ ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="can
 ${VERIFY.google ? `<meta name="google-site-verification" content="${esc(VERIFY.google)}">` : ""}${VERIFY.bing ? `<meta name="msvalidate.01" content="${esc(VERIFY.bing)}">` : ""}
 <meta name="theme-color" content="#12372A"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/fraunces-900.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=5">
 ${[storeLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("")}
-</head><body>
+</head><body${mcta ? ' class="has-mcta"' : ""}>
 <a class="skip" href="#main">Skip to content</a>
 <div class="util"><div class="wrap util-in"><span>Packed cold in Ohio · Delivered across the US &amp; Canada · Wholesale from $1,000</span>
 <a class="cur" href="?cur=${other}" rel="nofollow" title="Show prices in ${other}"><b>${pg.cur}</b><span> / ${other}</span></a></div></div>
@@ -81,6 +85,7 @@ ${[storeLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+jso
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><i></i><i></i></button>
 </div></header>
 <main id="main">${pg.body}</main>
+${mcta ? `<nav class="mcta" aria-label="Quick actions">${mcta}</nav>` : ""}
 <footer class="ft"><div class="wrap">
 <div class="ft-top"><p class="ft-big">From the tropics to your table.<br><em>Packed cold. Shipped fast.</em></p><a class="btn btn-mango" href="/shop">Shop fresh fruit</a></div>
 <div class="ft-grid">
@@ -93,6 +98,6 @@ ${[storeLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+jso
 <p class="small ft-copy">© ${new Date().getUTCFullYear()} ${esc(SITE.company)} · ${esc(addressLine())}. All rights reserved.</p></div></footer>
 ${wa ? `<a class="wa" href="https://wa.me/${wa.replace(/\D/g, "")}" aria-label="Chat on WhatsApp">WA</a>` : ""}
 <script>window.__CUR=${JSON.stringify(pg.cur)};${pg.scriptData ? `window.__D=${JSON.stringify(pg.scriptData).replace(/</g, "\\u003c")};` : ""}</script>
-<script src="/app.js?v=4" defer></script><script src="/motion.js?v=1" defer></script>
+<script src="/app.js?v=5" defer></script><script src="/motion.js?v=1" defer></script>
 </body></html>`;
 }
