@@ -1,7 +1,7 @@
 import { BY_SLUG, CASES, CATS, CAT_BY, PRODUCTS, hasPrice, img, imgAlt, isArt, type Product } from "./catalog";
 import { FAQ, PRIVACY, RETURNS, TERMS, md } from "./content";
 import { GUIDES, GUIDE_BY } from "./guides";
-import { CITIES, CITY_BY, COUNTRIES, REGIONS, REGION_BY, slugify, type Region } from "./locations";
+import { CITIES, CITY_BY, CITY_GIFTS, COUNTRIES, REGIONS, REGION_BY, slugify, type Region } from "./locations";
 import { RETURN_LD, card, crumbLd, crumbs, esc, type Page } from "./html";
 import { CAD_RATE, CA_PROV, PAY, PAY_LABEL, PROMISES, SITE, US_STATES, addressLine, money, shown, type Cur } from "./site";
 
@@ -27,7 +27,7 @@ const steps = `<ol class="steps" data-stagger>
 export function home(cur: Cur): P {
   const best = ["mangosteen", "dragon-fruit", "rambutan", "passion-fruit", "lychee", "tropical-discovery-box-medium", "soursop", "ataulfo-mangoes"].map((s) => BY_SLUG.get(s)!);
   const chaps: [string, string, string][] = [
-    ["Sweet from <em>the tropics.</em>", "Mangosteen, rambutan, lychee, dragon fruit, soursop and more — exotic fruit you rarely find in the store, and the everyday favorites done right.", `<a class="btn btn-mango" href="/shop/exotic-fruit">Shop exotic fruit</a><a class="link" href="/shop">See everything →</a>`],
+    ["Sweet from <em>the tropics.</em>", "Mangosteen, rambutan, lychee, dragon fruit, soursop and more — exotic fruit you rarely find in the store, and the everyday favorites done right.", `<a class="btn btn-mango" href="/shop/fruit-boxes">Shop fruit boxes</a><a class="btn btn-line" href="/wholesale">Wholesale quote</a><a class="link" href="/shop/exotic-fruit">All exotic fruit →</a>`],
     ["Packed cold <em>in Ohio.</em>", `Every order is hand-packed at our warehouse in ${PROMISES.shipsFrom} in insulated boxes with cold packs — so fruit arrives the way it left.`, `<a class="btn btn-mango" href="/shop/fruit-boxes">Discovery boxes</a><a class="link" href="/shipping">How delivery works →</a>`],
     ["To your door, <em>US &amp; Canada.</em>", `Home delivery across the lower 48 states and Canada, plus wholesale by the case or pallet for stores and restaurants from ${MIN}.`, `<a class="btn btn-mango" href="/shop">Start shopping</a><a class="link" href="/wholesale">Wholesale prices →</a>`],
   ];
@@ -50,21 +50,21 @@ ${flies.map(([i, im, name, pos]) => `<div class="fly-pos" style="${pos}"><a clas
 
 <div class="marquee" aria-hidden="true"><div class="marquee-in">${Array(2).fill(["Mangosteen", "Rambutan", "Lychee", "Dragon fruit", "Passion fruit", "Soursop", "Durian", "Jackfruit", "Longan", "Guava", "Papaya", "Star fruit"].map((n) => `<span>${n}</span>`).join("")).join("")}</div></div>
 
+<section class="sec sec-cream"><div class="wrap split">
+<div data-reveal="left"><p class="kicker">How ordering works</p><h2 class="h2" data-split>Order now, pay when you see the total</h2>
+<p class="lead">Fresh fruit shipping depends on where you live and how much you order, so we never guess. You place your order, we email the exact total, and you pay only when you're happy with it.</p>
+<p><a class="btn btn-green" href="/how-to-order">How to order &amp; pay</a></p></div>
+<div data-reveal="right">${steps}</div>
+</div></section>
+
 <section class="sec"><div class="wrap">
 <div class="sec-h" data-reveal><p class="kicker">Shop by aisle</p><h2 class="h2" data-split>Three ways to fill your fruit bowl</h2></div>
-<div class="tiles" data-stagger>${CATS.slice(0, 3).map((c) => `<a class="tile" href="/shop/${c.slug}"><img src="${img(c.img)}" alt="" width="400" height="300" loading="lazy"><span class="tile-b"><b>${esc(c.name)}</b><small>${esc(c.intro.split(" — ")[0]!.split(".")[0])}</small><i>Shop →</i></span></a>`).join("")}</div>
+<div class="tiles" data-stagger>${CATS.slice(0, 3).map((c) => `<a class="tile" href="/shop/${c.slug}"><img src="${img(c.img)}" alt="" width="400" height="300" loading="lazy"><span class="tile-b"><b>${esc(c.name)}</b><small>${esc(c.intro.split(" — ")[0]!.split(".")[0]!)}</small><i>Shop →</i></span></a>`).join("")}</div>
 </div></section>
 
 <section class="sec sec-cream"><div class="wrap">
 <div class="sec-h row" data-reveal><div><p class="kicker">Favorites</p><h2 class="h2" data-split>Exotic fruit to try first</h2></div><a class="link" href="/shop">All fruit →</a></div>
 <div class="grid" data-stagger>${best.map((p, i) => card(p, cur, i < 2)).join("")}</div>
-</div></section>
-
-<section class="sec"><div class="wrap split">
-<div data-reveal="left"><p class="kicker">How ordering works</p><h2 class="h2" data-split>Order now, pay when you see the total</h2>
-<p class="lead">Fresh fruit shipping depends on where you live and how much you order, so we never guess. You place your order, we email the exact total, and you pay only when you're happy with it.</p>
-<p><a class="btn btn-green" href="/how-to-order">How to order &amp; pay</a></p></div>
-<div data-reveal="right">${steps}</div>
 </div></section>
 
 <section class="sec sec-green"><div class="wrap split">
@@ -86,7 +86,7 @@ ${flies.map(([i, im, name, pos]) => `<div class="fly-pos" style="${pos}"><a clas
 }
 
 // ---------------- shop ----------------
-const shopBody = (cur: Cur, items: Product[], active: string, h1: string, intro: string, more = "") => `
+const shopBody = (cur: Cur, items: Product[], active: string, h1: string, intro: string, more = "", faq: [string, string][] = []) => `
 <section class="page-h"><div class="wrap">${crumbs(active ? [["/shop", "Shop"], [`/shop/${active}`, CAT_BY.get(active)!.name]] : [["/shop", "Shop"]])}
 <h1 class="h1">${esc(h1)}</h1><p class="lead">${esc(intro)}</p>
 <nav class="pills" aria-label="Categories"><a href="/shop"${active ? "" : ' aria-current="page"'}>All</a>${CATS.map((c) => `<a href="/shop/${c.slug}"${active === c.slug ? ' aria-current="page"' : ""}>${esc(c.short)}</a>`).join("")}<a href="/wholesale">Wholesale</a></nav></div></section>
@@ -95,14 +95,14 @@ const shopBody = (cur: Cur, items: Product[], active: string, h1: string, intro:
 <label><span class="sr">Sort</span><select name="sort"><option value="">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label><output data-count-out></output></form>
 <div class="grid" data-list>${items.map((p, i) => card(p, cur, i < 4)).join("")}</div><p data-empty hidden class="lead">No fruit matches that search.</p>
 <p class="note">Prices in US dollars${cur === "CAD" ? ` (CAD shown at about ${CAD_RATE} for reference)` : ""}. Shipping is quoted by email after you order — <a href="/how-to-order">how it works</a>.</p>
-</div></section>${more ? `<section class="sec tight"><div class="wrap narrow prose">${md(more)}</div></section>` : ""}`;
+</div></section>${more ? `<section class="sec tight"><div class="wrap narrow prose">${md(more)}</div></section>` : ""}${faq.length ? `<section class="sec sec-cream"><div class="wrap narrow"><h2 class="h2">Questions</h2>${faqHtml(faq)}</div></section>` : ""}`;
 
 export function shop(cur: Cur): P {
   return {
     path: "/shop", title: "Shop Exotic & Fresh Fruit Online",
     description: "Shop exotic fruit, fresh everyday fruit and fruit gift boxes online. Packed cold in Ohio and delivered across the lower 48 states and Canada.",
     jsonLd: [listLd("All fruit", PRODUCTS), crumbLd([["/shop", "Shop"]])], scriptData: { catalog: catalogData() },
-    body: shopBody(cur, PRODUCTS, "", "Shop all fruit", "Exotic and tropical fruit, everyday favorites and gift boxes — packed cold in Ohio, delivered across the US and Canada.") + `<section class="sec tight"><div class="wrap narrow">${areasBlock("Where we deliver", "Home delivery to the lower 48 US states, Washington DC and every Canadian province and territory — no Alaska, Hawaii or P.O. boxes. Find your area:")}</div></section>`,
+    body: shopBody(cur, PRODUCTS, "", "Shop all fruit", "Exotic and tropical fruit, everyday favorites and gift boxes — packed cold in Ohio, delivered across the US and Canada.", "Buying for a juice bar, restaurant or store? See [bulk tropical fruit by the case](/wholesale). Looking for a present? Start with [exotic fruit boxes and tropical fruit baskets](/shop/fruit-boxes).") + `<section class="sec tight"><div class="wrap narrow">${areasBlock("Where we deliver", "Home delivery to the lower 48 US states, Washington DC and every Canadian province and territory — no Alaska, Hawaii or P.O. boxes. Find your area:")}</div></section>`,
   };
 }
 export function category(cur: Cur, slug: string): P | null {
@@ -110,8 +110,8 @@ export function category(cur: Cur, slug: string): P | null {
   const items = PRODUCTS.filter((p) => p.cat === slug);
   return {
     path: `/shop/${slug}`, title: c.title, rawTitle: true, description: c.intro,
-    jsonLd: [listLd(c.name, items), crumbLd([["/shop", "Shop"], [`/shop/${slug}`, c.name]])], scriptData: { catalog: catalogData() },
-    body: shopBody(cur, items, slug, c.name, c.intro, c.more),
+    jsonLd: [listLd(c.name, items), crumbLd([["/shop", "Shop"], [`/shop/${slug}`, c.name]]), ...(c.faq?.length ? [faqLd(c.faq)] : [])], scriptData: { catalog: catalogData() },
+    body: shopBody(cur, items, slug, c.h1 ?? c.name, c.intro, c.more, c.faq),
   };
 }
 
@@ -132,6 +132,10 @@ const PRODUCT_CASES: Record<string, string[]> = {
   "valencia-oranges": ["oranges-valencia"], lemons: ["lemons"], limes: ["limes"], cantaloupe: ["cantaloupes"], "red-delicious-apples": ["apples-red-delicious"],
   "ataulfo-mangoes": ["mangoes-tommy-atkins"], kiwi: ["kiwifruit"],
 };
+/** Boxes bought mainly as gifts: their pages explain the gifting steps. */
+const GIFT_BOXES = new Set(["exotic-fruit-gift-basket", "exotic-fruit-gift-basket-large", "deluxe-exotic-collection"]);
+/** City pages linked from the box pages. */
+const GIFT_CITIES = ["texas/austin", "new-york/new-york-city", "california/los-angeles", "texas/houston", "illinois/chicago", "florida/miami", "georgia/atlanta", "massachusetts/boston", "washington/seattle", "ontario/toronto"];
 /** "Buy … online" text under the product: where we deliver, how ordering works, related guide and wholesale link. */
 function productMore(p: Product): string {
   const box = p.cat === "fruit-boxes";
@@ -149,7 +153,17 @@ Restaurants, juice bars and stores can ask about ${p.name.toLowerCase()} and oth
 ## ${box ? `Order the ${p.name.toLowerCase()} online` : `Buy ${p.name.toLowerCase()} online`}
 Order ${box ? "this box" : p.name.toLowerCase()} (${p.pack}) here for delivery to homes in the lower 48 US states, Washington DC and across Canada (no Alaska, Hawaii or P.O. boxes). ${box ? "Contents change with the season" : `Origin: ${p.origin}. Season: ${p.season.charAt(0).toLowerCase() + p.season.slice(1)}`}. Every order is packed in an insulated box with cold packs at our warehouse in ${PROMISES.shipsFrom}.${box ? " Sending it as a gift? Tick \"This is a gift\" at checkout and add your message." : ""}
 
-## How ordering works
+${GIFT_BOXES.has(p.slug) ? `## Sending it as a gift
+1. Add it to your cart and enter the **recipient's name and street address** under delivery details. Use **your own email**, so the total and payment details come to you and not to them.
+2. Tick **"This is a gift"** and write your message (up to 400 characters).
+3. Aiming for a date? Write it in the order notes. Our reply tells you when we can ship, so you can decide before you pay.
+4. Pay from the emailed instructions. We then pack the gift cold and email you the tracking number.
+
+Let the recipient know a perishable box is coming so someone can bring it inside. More ideas: [how to choose and send a fruit gift](/guides/exotic-fruit-gift-box-holiday-guide).
+
+` : ""}${box ? `**Local tips and gift ideas:** ${GIFT_CITIES.map((k) => CITY_BY.get(k)!).map((c) => `[${c.name}](${DA}/${c.region}/${c.slug})`).join(" · ")} · [all delivery areas](${DA})
+
+` : ""}## How ordering works
 - Add it to your cart and place your order — nothing is charged yet.
 - Within ${PROMISES.replyHours} we email your final total, including shipping, with payment instructions (${PAY.map((m) => m === "bank" ? "bank transfer" : PAY_LABEL[m]).join(", ").replace(/, ([^,]+)$/, " or $1")}).
 - Once your payment arrives, we pack and ship. Read [how to order and pay](/how-to-order) or the [delivery details](/shipping)${box ? "" : `, and Canadian customers can read [ordering from Canada](/canada)`}.
@@ -265,10 +279,17 @@ ${n ? `<p class="lead">Your ${ws ? "request" : "order"} number is <b>${esc(n)}</
 /** Buyer guide under the wholesale form: imported exotic fruit supply, case table from CASES, sections per business type. Case prices only from CASES (client's "from" prices). */
 const caseTable = () => `<div class="tbl-wrap"><table class="tbl">
 <caption>Wholesale case sizes, origins and "from" prices. Your quote confirms the exact price, pack and count.</caption>
-<thead><tr><th scope="col">Fruit</th><th scope="col">Case</th><th scope="col">Origin</th><th scope="col">Cases per pallet</th><th scope="col">From</th></tr></thead>
-<tbody>${CASES.map((c) => `<tr><th scope="row">${esc(c.name)}</th><td>${esc(c.pack)}</td><td>${esc(c.origin)}</td><td>${c.perPallet ? `about ${c.perPallet}` : "mixed pallet"}</td><td>${money(c.from, "USD", false)}/case</td></tr>`).join("")}
-<tr><th scope="row">Exotic fruit (mangosteen, rambutan, lychee, dragon fruit, passion fruit, soursop and more)</th><td>Case size by fruit and origin</td><td>By season</td><td>mixed pallet</td><td>Quote on request</td></tr>
+<thead><tr><th scope="col">Fruit</th><th scope="col">Case</th><th scope="col">Origin</th><th scope="col">Season</th><th scope="col">Cases per pallet</th><th scope="col">From</th></tr></thead>
+<tbody>${CASES.map((c) => `<tr><th scope="row">${esc(c.name)}</th><td>${esc(c.pack)}</td><td>${esc(c.origin)}</td><td>${CASE_ALL_YEAR.has(c.slug) ? "All year" : "By season, confirmed with your quote"}</td><td>${c.perPallet ? `about ${c.perPallet}` : "mixed pallet"}</td><td>${money(c.from, "USD", false)}/case</td></tr>`).join("")}
+<tr><th scope="row">Exotic fruit (mangosteen, rambutan, lychee, dragon fruit, passion fruit, soursop and more)</th><td>Case size by fruit and origin</td><td>By season</td><td>See the table below</td><td>mixed pallet</td><td>Quote on request</td></tr>
 </tbody></table></div>`;
+/** Cases whose fruit is in supply all year (same as the retail season in PRODUCTS); the others depend on one origin's harvest. */
+const CASE_ALL_YEAR = new Set(["bananas-green", "bananas-yellow", "strawberries", "blackberries", "oranges-valencia", "lemons", "limes", "cantaloupes", "apples-red-delicious"]);
+/** Tropical fruit sold by the case on request: origin and season from PRODUCTS. No case sizes or prices — the client quotes them. */
+const tropicalTable = () => `<div class="tbl-wrap"><table class="tbl">
+<caption>Tropical fruit by the case: where it comes from and when. Case size and price are confirmed with your quote.</caption>
+<thead><tr><th scope="col">Fruit</th><th scope="col">Origin</th><th scope="col">Season</th></tr></thead>
+<tbody>${PRODUCTS.filter((p) => p.cat === "exotic-fruit").map((p) => `<tr><th scope="row"><a href="/fruit/${p.slug}">${esc(p.name)}</a></th><td>${esc(p.origin)}</td><td>${esc(p.season)}</td></tr>`).join("")}</tbody></table></div>`;
 function wholesaleGuide() {
   const exotic = PRODUCTS.filter((p) => p.cat === "exotic-fruit").slice(0, 12).map((p) => `[${p.name.replace(/ \(.*\)$/, "").toLowerCase()}](/fruit/${p.slug})`);
   return `${md(`
@@ -283,6 +304,10 @@ ${caseTable()}
 ${md(`
 Prices move with season, origin and grade — the price shown is where each case starts, and your written quote confirms the exact price before you pay. For how packs and pallets compare between suppliers, read [wholesale case sizes and pallet counts explained](/guides/wholesale-produce-case-sizes-and-pallet-counts).
 
+## Bulk tropical fruit: origin and season
+Tropical fruit is quoted fruit by fruit, because the case changes with the origin. Use this table to plan a menu or a display, then list the fruits and number of cases you want in the form above. Any mix counts toward the ${MIN} minimum, so a juice bar can combine passion fruit and guava with bananas and berries, and a grocer can fill one pallet with several fruits.`)}
+${tropicalTable()}
+${md(`
 ## Exotic fruit by the case
 Depending on the season we supply ${exotic.join(", ")} by the case, plus [frozen tropical fruit and pulp](/shop/frozen-fruit) sourced to order. Write what you need in the "exotic fruit or other items" box above — for example "6 cases dragon fruit, 4 cases passion fruit" — and we'll confirm what is available and suggest an alternative when a fruit is between seasons. The [exotic fruit season calendar](/guides/exotic-fruit-season-calendar) shows when each one is usually at its best.
 
@@ -330,6 +355,7 @@ export function wholesale(): P {
     ["Are the case prices final?", "No — produce prices move with the season, origin and grade. The prices shown are where each case starts. Your written quote confirms the exact price, pack, count and delivery date before you pay."],
     ["Do you deliver wholesale to Canada?", "Yes. We quote freight to your door anywhere in the US or Canada. For Canadian deliveries we include what's needed to import fresh produce in the quote — tell us if you hold your own import licence or use a customs broker."],
     ["Can I buy exotic fruit wholesale?", "Yes. Mangosteen, rambutan, lychee, dragon fruit, passion fruit, soursop, papaya, guava and more are available by the case, subject to season. List what you need in the quote form."],
+    ["Can I buy tropical fruit in bulk?", `Yes. Bulk tropical fruit is sold by the case or on mixed pallets, fresh or frozen, from a ${MIN} minimum order. List each fruit and the number of cases in the quote form and we confirm the case size, origin, price and availability.`],
     ["How do I pay?", "Bank transfer (ACH or wire), Zelle, Chime, Apple Pay or Cash App. Payment details come with your quote."],
     ["Do I need to import exotic fruit myself?", "No. Our fruit is grown abroad and in warm US states, and it reaches you already in the US through our warehouse in Perrysburg, Ohio. You order by the case, with no container minimums and no import paperwork for US deliveries. Canadian buyers: see the Canada answer above."],
     ["Can I order on a regular schedule?", "Yes. Write your schedule (for example \"every Monday\") in the \"When do you need it?\" field. Each order is still confirmed by quote, because produce prices and availability change with the season."],
@@ -683,14 +709,16 @@ export function city(regionSlug: string, slug: string): P | null {
   const c = CITY_BY.get(`${regionSlug}/${slug}`); if (!c) return null;
   const r = REGION_BY.get(c.region)!;
   const path = `${DA}/${r.slug}/${c.slug}`, cr: [string, string][] = [...regionCrumbs(r), [path, c.name]];
-  const faq = regionFaq({ ...r, name: c.name, cities: [c.name, ...(c.areas ?? [])] }).slice(0, 3);
+  const faq = [...(c.faq ?? []), ...regionFaq({ ...r, name: c.name, cities: [c.name, ...(c.areas ?? [])] }).slice(0, 3)];
   const cityFruit = linkedFruit(c.body), siblings = CITIES.filter((x) => x.region === r.slug && x.slug !== c.slug);
-  const title = `Exotic Fruit Delivery in ${c.name}${c.name.length < 18 ? `, ${r.code}` : ""}`;
+  const gift = CITY_GIFTS[`${c.region}/${c.slug}`];
+  const title = c.title ?? `Exotic Fruit Delivery in ${c.name}${c.name.length < 18 ? `, ${r.code}` : ""}`;
   return {
     path, title, rawTitle: true, description: c.description, image: SITE.url + img(c.img ?? r.img ?? "market"),
     jsonLd: [crumbLd(cr), faqLd(faq)],
     body: `<section class="page-h"><div class="wrap narrow">${crumbs(cr)}<h1 class="h1">${esc(title)}</h1><p class="lead">${esc(c.lead)}</p></div></section>
 <section class="sec tight"><div class="wrap narrow prose"><img class="g-hero" src="${img(c.img ?? r.img ?? "market")}" alt="${esc(imgAlt(c.img ?? r.img ?? "market"))}" width="800" height="600">${md(c.body)}
+${gift ? md(`## A fruit gift idea for ${c.name}\n${gift}`) : ""}
 ${md(`## Ordering from ${c.name}
 Place your order online, and within ${PROMISES.replyHours} we email your total, including shipping to your ${c.name} address. Pay by Zelle, Chime, Apple Pay, Cash App or bank transfer, and we pack your fruit cold in ${PROMISES.shipsFrom}. Start with [exotic fruit](/shop/exotic-fruit), [fruit boxes and gift baskets](/shop/fruit-boxes) or [wholesale by the case](/wholesale).
 

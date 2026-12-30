@@ -14,9 +14,10 @@ export type Region = {
   cities: string[]; lead: string; description: string; body: string; published: string;
   img?: string; near?: string[];
 };
-export type City = { slug: string; name: string; region: string; areas?: string[]; lead: string; description: string; body: string; published: string; img?: string };
+export type City = { slug: string; name: string; region: string; areas?: string[]; lead: string; description: string; body: string; published: string; img?: string; /** optional custom title/H1 */ title?: string; /** optional extra questions, shown first */ faq?: [string, string][] };
 
 export const LOCATIONS_UPDATED = "2026-12-10";
+export { CITY_GIFTS } from "./locations/gifts";
 export const slugify = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export const COUNTRIES = [

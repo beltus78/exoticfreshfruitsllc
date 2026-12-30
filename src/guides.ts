@@ -17,12 +17,12 @@ export const GUIDES: Guide[] = [
     title: "What Is Mangosteen Fruit? Taste, How to Eat It & How to Pick One",
     description: "Mangosteen fruit explained: what it tastes like, how to open and eat mangosteens step by step, how to choose a ripe one, when it's in season and where to buy.",
     published: "2026-12-04",
-    updated: "2026-12-18",
+    updated: "2026-12-30",
     img: "mangosteen",
     body: `
 Mangosteen is a small, round tropical fruit with a thick purple shell and a green cap. Inside are soft, snow-white segments arranged like the cloves of a garlic bulb. It is often called the "queen of fruits", and once you open a few mangosteens and taste them it's easy to see why. This guide covers the taste, how to open and eat one, how to choose good fruit, when it's in season and how to get fresh mangosteens delivered.
 
-Also spelled mangostien, mongosteen, mangostine or mangostein; it is **măng cụt** in Vietnamese and **manggis** in Malay and Indonesian.
+Sometimes spelled mongosteen, mangostine, mangustine, mangostien or mangostein, it is the same fruit; it is **măng cụt** in Vietnamese and **manggis** in Malay and Indonesian.
 
 ## Buy fresh mangosteens
 - **[Fresh mangosteen, 1 lb pack](/fruit/mangosteen)** (about 6–8 fruits) — the easiest way to try it.
@@ -388,6 +388,7 @@ Ready to compare? Choose your cases and send your list on our [wholesale quote f
     title: "Exotic Fruit Delivery in the US: How It Works",
     description: "How exotic fruit delivery works: cold packing in Ohio, where we deliver in the US and Canada, which fruits travel well and what to do when your box arrives.",
     published: "2026-12-15",
+    updated: "2026-12-30",
     img: "market",
     body: `
 Ordering tropical fruit online can feel like a leap of faith. Will a mangosteen survive a trip across the country? Should a papaya arrive hard? Who decides what shipping costs? This guide walks through exotic fruit delivery with us from start to finish: how an order moves from our warehouse in Perrysburg, Ohio to your door, which fruits travel best, and what to do in the first hour after the box arrives.
@@ -407,7 +408,11 @@ The details are on [how to order and pay](/how-to-order) and our [delivery page]
 - **Canada:** home and wholesale orders across Canada. Your emailed total includes shipping and the paperwork for bringing fresh fruit into Canada. See [ordering from Canada](/canada).
 - **Not available:** Alaska, Hawaii, P.O. boxes and freight forwarders. Fresh fruit needs a real street address where someone can bring the box inside.
 
-If you want local tips for your state or province, find it in our [delivery areas](/exotic-fruit-delivery).
+If you want local tips for your state or province, find it in our [delivery areas](/exotic-fruit-delivery). City pages cover apartment, office and climate tips plus a gift idea for each place:
+- **East and Midwest:** [New York City](/exotic-fruit-delivery/new-york/new-york-city), [Boston](/exotic-fruit-delivery/massachusetts/boston), [Philadelphia](/exotic-fruit-delivery/pennsylvania/philadelphia), [Chicago](/exotic-fruit-delivery/illinois/chicago), [Detroit](/exotic-fruit-delivery/michigan/detroit), [Columbus](/exotic-fruit-delivery/ohio/columbus)
+- **South:** [Austin](/exotic-fruit-delivery/texas/austin), [Houston](/exotic-fruit-delivery/texas/houston), [Dallas](/exotic-fruit-delivery/texas/dallas), [Atlanta](/exotic-fruit-delivery/georgia/atlanta), [Miami](/exotic-fruit-delivery/florida/miami)
+- **West:** [Los Angeles](/exotic-fruit-delivery/california/los-angeles), [San Francisco](/exotic-fruit-delivery/california/san-francisco), [Seattle](/exotic-fruit-delivery/washington/seattle), [Denver](/exotic-fruit-delivery/colorado/denver)
+- **Canada:** [Toronto](/exotic-fruit-delivery/ontario/toronto), [Montreal](/exotic-fruit-delivery/quebec/montreal), [Vancouver](/exotic-fruit-delivery/british-columbia/vancouver)
 
 ## Ripe on arrival vs. ripen at home
 This is the part that surprises most first-time buyers. Not every fruit should arrive ready to eat.

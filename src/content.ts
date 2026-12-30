@@ -18,6 +18,9 @@ export function md(src: string) {
       const num = /^\d+\. (.+)$/.exec(t);
       if (num) { flushP(); if (!ordered) flush(); ordered = true; list.push(num[1] ?? ""); continue; }
       flush();
+      // ![alt](/img/name.webp) alone on a line = a picture
+      const pic = /^!\[([^\]]*)\]\((\/img\/[^)\s]+)\)$/.exec(t);
+      if (pic) { flushP(); out.push(`<img class="md-img" src="${pic[2]}" alt="${esc(pic[1])}" width="800" height="600" loading="lazy">`); continue; }
       if (t.startsWith("### ")) { flushP(); out.push(`<h3>${inline(t.slice(4))}</h3>`); }
       else if (t.startsWith("## ")) { flushP(); out.push(`<h2>${inline(t.slice(3))}</h2>`); }
       else if (t) para.push(t);

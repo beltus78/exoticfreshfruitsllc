@@ -130,10 +130,18 @@ Juice bars, restaurants, caterers, corporate cafeterias and grocers can buy by t
   {
     slug: "austin", name: "Austin", region: "texas", published: D, img: "passion-fruit",
     areas: ["Round Rock", "Cedar Park", "Pflugerville"],
-    lead: "Exotic fruit delivered to Austin, Round Rock, Cedar Park and the Hill Country.",
+    title: "Fresh & Exotic Fruit Delivery in Austin, TX",
+    lead: "Fresh fruit delivery for Austin, Round Rock, Cedar Park and the Hill Country, from everyday berries and citrus to mangosteen and passion fruit.",
+    faq: [
+      ["Do you deliver fresh everyday fruit in Austin too?", "Yes. Besides exotic fruit, you can order berries, citrus, mangoes, kiwifruit, melons, bananas and apples from the [everyday fruit](/shop/everyday-fruit) aisle and mix them with exotic fruit in one order."],
+      ["Can my Austin office order fruit?", "Yes. Order boxes from the shop for a small team, or use the [wholesale quote form](/wholesale) for fruit by the case (minimum order $1,000). Add the suite number and a contact who can bring the box inside."],
+    ],
     description: "Exotic fruit delivery in Austin: passion fruit, dragon fruit, mangosteen, soursop and gift boxes delivered to Austin, Round Rock, Cedar Park and Pflugerville.",
     body: `
 Austin loves food trends, and exotic fruit fits right in — in açaí-style bowls, craft cocktails and food-truck desserts. North Austin's Asian markets and East Austin's Mexican groceries carry some tropical fruit, but much of it is hard to find on a regular basis.
+
+## Fresh fruit delivery in Austin
+One order can cover the whole fruit bowl. Add [strawberries](/fruit/strawberries), [blueberries](/fruit/blueberries), [Valencia oranges](/fruit/valencia-oranges), [limes](/fruit/limes) and [honey mangoes](/fruit/ataulfo-mangoes) from the [everyday fruit](/shop/everyday-fruit) aisle to the exotic fruit you came for. Everything is packed cold together at our Ohio warehouse, and your emailed total shows shipping to your Austin address before you pay.
 
 ## What Austin orders
 - **[Passion fruit](/fruit/passion-fruit) and [dragon fruit](/fruit/dragon-fruit):** for smoothie bowls, margaritas and mocktails.

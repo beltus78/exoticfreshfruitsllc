@@ -2,12 +2,32 @@
 // Slugs are permanent URLs — never rename; add a redirect in src/index.ts if one must change.
 // Retail prices are starting prices set at launch (USD) — the client can change any of them here.
 
-export type Cat = { slug: string; name: string; short: string; title: string; intro: string; img: string; /** optional mini-markdown shown under the product grid */ more?: string };
+export type Cat = { slug: string; name: string; short: string; title: string; intro: string; img: string; /** optional mini-markdown shown under the product grid */ more?: string; /** optional page heading (default: name) */ h1?: string; /** optional questions shown under `more`, with FAQPage schema */ faq?: [string, string][] };
 export const CATS: Cat[] = [
   {
     slug: "exotic-fruit", name: "Exotic & tropical fruit", short: "Exotic fruit", img: "mangosteen",
-    title: "Buy Exotic Fruit Online — Delivered Across the US & Canada",
-    intro: "Mangosteen, rambutan, lychee, dragon fruit, soursop, durian and more — the fruit you rarely find at the supermarket, packed cold in Ohio and shipped to your door.",
+    title: "Buy Tropical Fruits & Exotic Fruit Online — US & Canada",
+    h1: "Exotic & tropical fruits",
+    intro: "Tropical fruits you rarely find at the supermarket — mangosteen, rambutan, lychee, dragon fruit, soursop, durian and more, packed cold and shipped to your door.",
+    more: `
+## Tropical fruits by taste
+Tropical fruits come from warm, frost-free countries, and most never reach an ordinary supermarket. If you know what flavors you like, start here:
+- **Sweet and floral:** [lychee](/fruit/lychee), [rambutan](/fruit/rambutan) and [longan](/fruit/longan) — small fruits you peel with your fingers.
+- **Sweet and tangy:** [mangosteen](/fruit/mangosteen), [passion fruit](/fruit/passion-fruit) and [star fruit](/fruit/star-fruit).
+- **Mild and refreshing:** [dragon fruit](/fruit/dragon-fruit), [yellow dragon fruit](/fruit/yellow-dragon-fruit) and [kiwano](/fruit/kiwano).
+- **Rich and creamy:** [soursop](/fruit/soursop), [durian](/fruit/durian), [cherimoya](/fruit/cherimoya), [mamey sapote](/fruit/mamey-sapote) and [sapodilla](/fruit/sapodilla).
+- **Classic tropical flavor:** [papaya](/fruit/papaya), [pink guava](/fruit/guava), [jackfruit](/fruit/jackfruit) and [Ataulfo mangoes](/fruit/ataulfo-mangoes).
+- **For the kitchen and bar:** [finger limes](/fruit/finger-limes), [Buddha's hand](/fruit/buddhas-hand) and [feijoa](/fruit/feijoa).
+
+Can't decide? A [tropical fruit box](/shop/fruit-boxes) mixes several of them. Our [exotic fruits list](/guides/exotic-fruits-list-names-and-how-to-eat-them) shows what each fruit looks like and how to eat it, and the [season calendar](/guides/exotic-fruit-season-calendar) shows when each one is at its best.
+
+## Tropical fruits in bulk
+Juice bars, restaurants and grocers can buy [bulk tropical fruit](/wholesale) by the case, fresh or [frozen](/shop/frozen-fruit).`,
+    faq: [
+      ["What are tropical fruits?", "Fruits from plants that need a warm, frost-free climate. Bananas, mangoes, papaya and pineapple are the best known; mangosteen, rambutan, durian, soursop and longan are tropical fruits that are harder to find in North America."],
+      ["What is the difference between tropical and exotic fruit?", "Tropical describes where a fruit grows. Exotic simply means unfamiliar where you live. Most exotic fruit sold in the US and Canada is tropical, but some is not: feijoa and cherimoya, for example, prefer cooler, subtropical climates."],
+      ["Which tropical fruits are available all year?", "Dragon fruit, passion fruit and papaya are grown in several countries, so supply is steady through the year. Mangosteen, lychee, longan and rambutan are seasonal. Each product page shows the season and origin."],
+    ],
   },
   {
     slug: "everyday-fruit", name: "Fresh everyday fruit", short: "Everyday fruit", img: "strawberry",
@@ -16,18 +36,26 @@ export const CATS: Cat[] = [
   },
   {
     slug: "fruit-boxes", name: "Fruit boxes & gift baskets", short: "Boxes & gifts", img: "basket",
-    title: "Exotic Fruit Boxes & Gift Baskets — Ship a Fruit Gift",
-    intro: "Mixed tropical boxes and hand-packed gift baskets. Add a gift message at checkout and send fruit to someone you love.",
+    title: "Exotic Fruit Boxes & Tropical Fruit Baskets — Delivered",
+    h1: "Exotic fruit boxes & tropical fruit baskets",
+    intro: "Mixed exotic fruit boxes in three sizes, hand-packed tropical fruit baskets and a deluxe 25-variety collection. Order for yourself or add a gift message.",
     more: `
 ## Send fruit online as a gift
 Ordering a fruit box online works the same way as ordering fruit for yourself: pick a box or basket, enter the recipient's address at checkout (anywhere in the lower 48 US states, Washington DC or Canada) and add your gift message. We pack it cold in Ohio and email you the final total, including shipping, before anything is charged — see [how ordering works](/how-to-order).
 
-## Which fruit box should I choose?
-- **[Tropical discovery box — small](/fruit/tropical-discovery-box-small):** a first taste of exotic fruit for one or two people.
-- **[Tropical discovery box — medium](/fruit/tropical-discovery-box-medium):** our best value, enough variety for a family or an office to share.
-- **[Tropical discovery box — large](/fruit/tropical-discovery-box-large):** for big households, parties and serious fruit lovers.
-- **[Exotic fruit gift basket](/fruit/exotic-fruit-gift-basket)** and the **[large basket](/fruit/exotic-fruit-gift-basket-large):** hand-packed in a reusable basket to look good the moment it's opened.
-- **[Deluxe exotic collection](/fruit/deluxe-exotic-collection):** the widest selection, for a gift that really stands out.
+## What's in each fruit box and basket?
+- **[Tropical discovery box — small](/fruit/tropical-discovery-box-small):** 6–8 varieties, about 6 lb. A seasonal mix such as mangosteen, rambutan, dragon fruit, passion fruit, guava and honey mangoes, for one or two people.
+- **[Tropical discovery box — medium](/fruit/tropical-discovery-box-medium):** 10–12 varieties, about 10 lb. Everything in the small box plus seasonal specials such as lychee, longan, star fruit, soursop or papaya. Our best value, for a family or an office to share.
+- **[Tropical discovery box — large](/fruit/tropical-discovery-box-large):** 14–16 varieties, about 16 lb. Our widest discovery mix, with rarer fruits when available, for parties and serious fruit lovers.
+- **[Exotic fruit gift basket](/fruit/exotic-fruit-gift-basket):** 10–14 exotic and everyday fruits, hand-packed in a reusable basket.
+- **[Exotic fruit gift basket — large](/fruit/exotic-fruit-gift-basket-large):** 20–30 fruits in a large basket, a centerpiece for a family or a host.
+- **[Deluxe exotic collection](/fruit/deluxe-exotic-collection):** 25 or more varieties, including fruits such as durian or jackfruit when available.
+
+## Fruit gifts by occasion
+- **Christmas, New Year and other holidays:** the [large basket](/fruit/exotic-fruit-gift-basket-large) for a host, or a [custom holiday box](/fruit/holiday-exotic-fruit-gift-box). For February, see [Lunar New Year fruit gifts](/guides/lunar-new-year-fruit-gifts).
+- **Birthdays and thank-yous:** the [gift basket](/fruit/exotic-fruit-gift-basket), or a [medium discovery box](/fruit/tropical-discovery-box-medium) for someone who loves trying new food.
+- **Get-well and "thinking of you":** the [gift basket](/fruit/exotic-fruit-gift-basket), because it needs no cooking. Send it to a home address; hospitals have their own rules on food gifts.
+- **Clients, staff and events:** [corporate fruit gift boxes](/fruit/corporate-fruit-gift-boxes), one quote for many addresses.
 
 Box contents change with the season, so each one is packed with the best exotic fruit we have that week. For ideas on who gets which box, read our [exotic fruit gift box guide](/guides/exotic-fruit-gift-box-holiday-guide). Ordering boxes for a team, clients or an event? Ask about [wholesale](/wholesale).
 
@@ -36,6 +64,12 @@ Need something the shop doesn't list? We build gifts and bulk boxes to order, pr
 - **[Holiday exotic fruit gift box](/fruit/holiday-exotic-fruit-gift-box):** a custom box for Christmas, Lunar New Year or Diwali, packed with the best fruit of the season.
 - **[Corporate fruit gift boxes](/fruit/corporate-fruit-gift-boxes):** one gift sent to many clients or staff, with your message on every card.
 - **[Mangosteen box](/fruit/mangosteen-box)** and **[dragon fruit box](/fruit/dragon-fruit-box):** a full box of one favorite fruit for families, parties and fans.`,
+    faq: [
+      ["What comes in an exotic fruit box?", "A seasonal mix. The small box has 6–8 varieties, the medium 10–12, the large 14–16 and the deluxe collection 25 or more. Mangosteen, rambutan, dragon fruit, passion fruit, guava, lychee and star fruit are typical, depending on what is in season."],
+      ["Do you have an exotic fruit subscription box?", "There is no subscription on this site. Every exotic fruit box is a one-time order, so nothing renews and nothing is charged automatically. If you'd like fruit again, place a new order; because contents follow the season, the next box is usually different."],
+      ["What is the difference between a fruit box and a fruit basket?", "A box is chosen for variety and is best for tasting new fruit. A basket is hand-packed to be displayed and given, in a basket the recipient can keep."],
+      ["Where do you deliver fruit boxes?", "To street addresses in the lower 48 US states, Washington DC and Canada. We don't deliver to Alaska, Hawaii or P.O. boxes. Shipping is quoted by email after you order, before you pay anything."],
+    ],
   },
   {
     slug: "frozen-fruit", name: "Frozen tropical fruit & pulp", short: "Frozen fruit", img: "soursop",
@@ -43,7 +77,7 @@ Need something the shop doesn't list? We build gifts and bulk boxes to order, pr
     intro: "Frozen durian, soursop (guanábana) pulp, açaí and jackfruit for juice bars, restaurants, stores and home freezers — sourced to order and priced by quote.",
     more: `
 ## Buying frozen tropical fruit
-Frozen pulp and fruit let you serve soursop, açaí or durian all year, whatever the fresh season. Every frozen item here is **sourced to order**: ask for a price and we confirm the pack size, brand options, availability and a delivery quote before you pay anything.
+Need [bulk tropical fruit](/wholesale) for a business? Order frozen and fresh together by the case on the wholesale page. Frozen pulp and fruit let you serve soursop, açaí or durian all year, whatever the fresh season. Every frozen item here is **sourced to order**: ask for a price and we confirm the pack size, brand options, availability and a delivery quote before you pay anything.
 
 - **Businesses:** juice bars, smoothie shops, restaurants, bakeries and grocers usually buy frozen pulp by the case. Use the [wholesale quote form](/wholesale) (minimum order $1,000, mixed with fresh fruit if you like) and list the frozen items in the "exotic fruit or other items" box.
 - **Home buyers:** ask on the product page. Frozen goods ship separately from our fresh cold-packed boxes, so we tell you whether and how we can ship them frozen to your address before you order.
@@ -76,7 +110,7 @@ export const orderable = (slug: string) => { const p = BY_SLUG.get(slug); return
 export const PRODUCTS: Product[] = [
   // ---------- exotic ----------
   { slug: "mangosteen", name: "Mangosteen", cat: "exotic-fruit", img: "mangosteen", img2: "mangosteen-2", pack: "1 lb (about 6–8 fruits)", price: 14.99, origin: "Thailand, Mexico or Puerto Rico (by season)", season: "Best supply spring to fall", badge: "Featured",
-    aka: "mangostien, mongosteen, mangostine or mangostein; măng cụt in Vietnamese, manggis in Malay and Indonesian",
+    aka: "mongosteen, mangostine, mangustine, mangostien or mangostein; măng cụt in Vietnamese, manggis in Malay and Indonesian",
     seoTitle: "Mangosteen Fruit — Buy Fresh Mangosteens Online, US & Canada",
     seoDesc: "Buy fresh mangosteen fruit online: sweet, tangy purple mangosteens from Thailand, Mexico or Puerto Rico, packed cold in Ohio for the US and Canada.",
     blurb: "The \"queen of fruits\": a deep purple shell around snow-white segments.",
@@ -312,17 +346,20 @@ Its sweetness makes it a favorite for eating fresh, for fruit platters and for p
     blurb: "A first taste of the tropics — a seasonal mix of our favorite exotic fruit.",
     taste: "A seasonal mix such as mangosteen, rambutan, dragon fruit, passion fruit, guava and honey mangoes.",
     eat: "Our fruit guides (on this site) explain how to tell when each fruit is ripe and how to open it.",
-    keep: "Eat the softest fruit first; firmer fruit keeps a few days longer." },
+    keep: "Eat the softest fruit first; firmer fruit keeps a few days longer.",
+    seoTitle: "Exotic Fruit Box, Small (6–8 Varieties) — US & Canada" },
   { slug: "tropical-discovery-box-medium", name: "Tropical discovery box — medium", cat: "fruit-boxes", img: "market", photoPending: true, pack: "10–12 varieties, about 10 lb", price: 79.0, origin: "Mixed origins", season: "Contents change with the season", badge: "Best value",
     blurb: "Our mid-size box — enough to share with the family.",
     taste: "Everything in the small box plus seasonal specials such as lychee, longan, star fruit, soursop or papaya.",
     eat: "Our fruit guides (on this site) explain how to open and enjoy every fruit.",
-    keep: "Eat the softest fruit first; firmer fruit keeps a few days longer." },
+    keep: "Eat the softest fruit first; firmer fruit keeps a few days longer.",
+    seoTitle: "Exotic Fruit Box, Medium (10–12 Varieties) — US & Canada" },
   { slug: "tropical-discovery-box-large", name: "Tropical discovery box — large", cat: "fruit-boxes", img: "market", photoPending: true, pack: "14–16 varieties, about 16 lb", price: 129.0, origin: "Mixed origins", season: "Contents change with the season",
     blurb: "The full tour of the tropics for parties, offices and fruit lovers.",
     taste: "Our widest seasonal mix, including rarer fruits when available.",
     eat: "Our fruit guides (on this site) explain how to open and enjoy every fruit.",
-    keep: "Eat the softest fruit first; firmer fruit keeps a few days longer." },
+    keep: "Eat the softest fruit first; firmer fruit keeps a few days longer.",
+    seoTitle: "Exotic Fruit Box, Large (14–16 Varieties) — US & Canada" },
   { slug: "exotic-fruit-gift-basket", name: "Exotic fruit gift basket", cat: "fruit-boxes", img: "basket", photoPending: true, pack: "10–14 fruits in a reusable basket", price: 69.0, origin: "Mixed origins", season: "Contents change with the season",
     blurb: "A hand-packed basket of colorful exotic fruit with your gift message.",
     taste: "A colorful mix of seasonal exotic and everyday fruit.",

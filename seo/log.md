@@ -168,3 +168,15 @@ Every SEO change goes here (newest first): date, what changed, why.
 - Removed sales claims with no order data behind them ("Best sellers this week", "Best seller", "Popular", "most popular box").
 - Checkout: button is "Place order", refund policy linked, gift message field now stays hidden until "This is a gift" is ticked.
 - Checks: `npm run check`, `npm test` 5/5, every sitemap URL 200 locally, test order completed in a browser locally.
+
+## 2026-12-30 — Search Demand and Competitor Watch rows (project thread)
+- Sheet rows: Search Demand 8, 9, 125, 213–217; Competitor Watch 29, 78, 124–126. Competitor Watch 77 (subscription box) waits for Beltus: no recurring orders are offered, so none were advertised.
+- /guides/exotic-fruits-list-names-and-how-to-eat-them: buy block near the top, 13 photos + 8 of our illustrations, grown from 14 to 32 fruits (22 sold, 10 "worth knowing" marked as not sold), 4 FAQs, title "Exotic Fruits List: 32 Names, Pictures & How to Eat Them".
+- /shop/exotic-fruit: title and H1 now say "tropical fruits"; tropical fruits by taste with links; 3 FAQs; bulk link to /wholesale.
+- /shop/fruit-boxes: title "Exotic Fruit Boxes & Tropical Fruit Baskets — Delivered", contents of each box from the catalog, gifts by occasion, 4 FAQs (one says plainly there is no subscription). The three discovery boxes have "Exotic Fruit Box, <size>" titles.
+- Gift baskets + deluxe collection: "Sending it as a gift" steps. All priced boxes link 10 city pages.
+- Home: first buttons are "Shop fruit boxes" and "Wholesale quote"; the 3-step ordering strip moved up to directly under the hero.
+- /wholesale: "Bulk tropical fruit: origin and season" table (from PRODUCTS), season column in the case table, bulk FAQ. No case sizes invented for exotic fruit. Linked from /shop, /shop/exotic-fruit and /shop/frozen-fruit.
+- Austin: title "Fresh & Exotic Fruit Delivery in Austin, TX", fresh fruit section, 2 FAQs, link from Texas. All 35 city pages got their own gift idea (src/locations/gifts.ts). Delivery guide links 18 cities.
+- Mangosteen guide and product: "mangustine" added to the spellings line.
+- Code: mini-markdown pictures (`![alt](/img/x.webp)` alone on a line); `Cat.h1`, `Cat.faq`, `City.title`, `City.faq`. styles.css ?v=7.

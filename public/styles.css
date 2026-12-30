@@ -202,3 +202,4 @@ body.has-mcta .wa{bottom:calc(84px + env(safe-area-inset-bottom))}
 .form details.opt[open]{display:grid;gap:14px;padding-bottom:16px}
 /* hidden always wins over component display rules (e.g. the gift message field) */
 [hidden]{display:none!important}
+.md-img{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin:.6em 0 .8em}

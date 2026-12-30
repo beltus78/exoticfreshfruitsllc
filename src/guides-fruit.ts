@@ -414,67 +414,132 @@ Unpack it the same day. Refrigerate the delicate fruit, set the firm fruit on th
   },
   {
     slug: "exotic-fruits-list-names-and-how-to-eat-them",
-    updated: "2026-12-15",
-    title: "Exotic Fruits List: 14 Tropical Fruits & How to Eat Them",
-    description: "A list of 14 exotic and tropical fruits: what mangosteen, rambutan, durian, soursop, dragon fruit and the rest look and taste like, and how to eat each one.",
+    updated: "2026-12-30",
+    title: "Exotic Fruits List: 32 Names, Pictures & How to Eat Them",
+    description: "A list of 32 exotic fruits with pictures: what mangosteen, rambutan, durian, soursop, dragon fruit and others look and taste like, and how to eat each one.",
     published: D, img: "market",
     body: `
-New to exotic fruit? Here's a quick guide to the tropical fruits we sell most often: what each one looks like, what it tastes like, and how to eat it. Follow the links for a full guide or to order.
+New to exotic fruits? This list covers 32 of them: what each one looks like, what it tastes like and how to eat it. The first 22 are fruits you can order from us; the last ten are well worth knowing when you travel or visit an international market.
+
+## Buy these exotic fruits
+- **Peel and eat:** [mangosteen](/fruit/mangosteen) · [rambutan](/fruit/rambutan) · [lychee](/fruit/lychee) · [longan](/fruit/longan)
+- **Halve and scoop:** [dragon fruit](/fruit/dragon-fruit) · [passion fruit](/fruit/passion-fruit) · [papaya](/fruit/papaya) · [kiwifruit](/fruit/kiwi)
+- **Slice:** [star fruit](/fruit/star-fruit) · [guava](/fruit/guava) · [Ataulfo mangoes](/fruit/ataulfo-mangoes)
+- **Big and bold:** [soursop](/fruit/soursop) · [durian](/fruit/durian) · [jackfruit](/fruit/jackfruit)
+- **A bit of everything:** [exotic fruit boxes](/shop/fruit-boxes)
+
+We pack fruit cold in Ohio and deliver to the lower 48 US states, Washington DC and Canada. Shipping is quoted by email before you pay.
 
 ## Mangosteen
+![Mangosteen with purple shell and white segments](/img/mangosteen.webp)
 Purple shell, white segments. Sweet and tangy, with notes of peach, lychee and vanilla. Press the shell to crack it and lift out the segments. [Full guide](/guides/what-is-mangosteen-and-how-to-eat-it) · [Buy mangosteen](/fruit/mangosteen)
 
 ## Rambutan
+![Red, hairy rambutan fruit](/img/rambutan.webp)
 Red, hairy shell, translucent white flesh. Sweet and creamy, like a mild lychee. Nick the shell and squeeze out the fruit; eat around the seed. [Compare with lychee and longan](/guides/rambutan-vs-lychee-vs-longan) · [Buy rambutan](/fruit/rambutan)
 
 ## Lychee
+![Fresh lychee](/img/lychee.webp)
 Pink, bumpy shell, juicy white flesh. Floral and rose-scented. Peel like an egg and eat around the seed. [Buy lychee](/fruit/lychee)
 
 ## Longan
+![Fresh longan](/img/longan.webp)
 Small, tan shell, clear flesh. Mild, musky and honey-sweet. Pinch to peel. [Buy longan](/fruit/longan)
 
 ## Dragon fruit (pitaya)
+![Dragon fruit](/img/dragon-fruit.webp)
 Pink skin with green scales; white or magenta flesh with tiny black seeds. Mildly sweet, like kiwi and pear. Halve and scoop. [Ripeness guide](/guides/how-to-tell-if-dragon-fruit-is-ripe) · [Buy dragon fruit](/fruit/dragon-fruit)
 
 ## Passion fruit
+![Passion fruit](/img/passion-fruit.webp)
 Hard purple or yellow shell; seedy, golden pulp. Intensely sweet-tart and fragrant. Halve and scoop — seeds and all. [Full guide](/guides/how-to-eat-passion-fruit) · [Buy passion fruit](/fruit/passion-fruit)
 
 ## Soursop (guanábana)
+![Green, spiny soursop](/img/soursop.webp)
 Large, green and spiny; creamy white flesh. Strawberry-pineapple with a citrus-custard finish. Scoop and remove the seeds. [Full guide](/guides/how-to-eat-soursop) · [Buy soursop](/fruit/soursop)
 
 ## Durian
+![Durian](/img/durian.webp)
 Huge and spiky, with a strong smell. Custardy flesh tasting of caramel, almond and vanilla. Pry open along the seams. [Full guide](/guides/what-does-durian-taste-like) · [Buy durian](/fruit/durian)
 
 ## Jackfruit
+![Jackfruit](/img/jackfruit.webp)
 The largest tree fruit, green and bumpy. Golden pods taste like banana, pineapple and mango. Oil your knife and pull out the pods. [Full guide](/guides/how-to-cut-jackfruit) · [Buy jackfruit](/fruit/jackfruit)
 
 ## Guava
+![Guava](/img/guava.webp)
 Yellow-green skin; pink, fragrant flesh. Sweet, musky and tangy. Eat skin and all. [Full guide](/guides/how-to-eat-guava) · [Buy guava](/fruit/guava)
 
 ## Papaya
+![Papaya](/img/papaya.webp)
 Large, yellow-orange when ripe; buttery orange flesh. Sweet and mellow; best with lime. Halve, seed and scoop. [Full guide](/guides/how-to-tell-if-papaya-is-ripe) · [Buy papaya](/fruit/papaya)
 
 ## Star fruit (carambola)
+![Star fruit](/img/star-fruit.webp)
 Golden, ribbed and waxy. Crisp, juicy and sweet-tart. Slice into stars — skin and all. [Full guide](/guides/how-to-eat-star-fruit) · [Buy star fruit](/fruit/star-fruit)
 
 ## Ataulfo (honey) mango
 Small, golden and smooth-skinned. Very sweet with silky, fiber-free flesh. Slice the cheeks off the seed. [Buy Ataulfo mangoes](/fruit/ataulfo-mangoes)
 
 ## Kiwifruit
+![Kiwifruit](/img/kiwi.webp)
 Fuzzy brown skin; bright green flesh. Sweet-tart and juicy. Halve and scoop, or eat the skin. [Buy kiwifruit](/fruit/kiwi)
 
-## Rarer fruits we source to order
-Beyond the fruits above, we source these on request (price on request — ask on each page):
-- **[Cherimoya](/fruit/cherimoya):** green, scaly custard apple; creamy, banana-vanilla flesh. Halve and spoon; skip the black seeds.
-- **[Sapodilla](/fruit/sapodilla) (chico, chikoo):** brown skin, brown-sugar flesh. Eat only when soft.
-- **[Mamey sapote](/fruit/mamey-sapote):** salmon-orange flesh tasting of sweet potato and almond; the classic batido fruit.
-- **[Kiwano](/fruit/kiwano) (horned melon):** spiky orange shell, lime-green jelly. Halve and squeeze.
-- **[Feijoa](/fruit/feijoa) (pineapple guava):** small, green and very fragrant. Halve and scoop.
-- **[Buddha's hand](/fruit/buddhas-hand):** a fingered citron used for zest and candied peel.
-- **[Finger limes](/fruit/finger-limes):** "citrus caviar" pearls for seafood and cocktails.
-- **[Yellow dragon fruit](/fruit/yellow-dragon-fruit):** the sweetest pitaya, with golden skin and white flesh.
+## Rarer exotic fruits we source to order
+These eight are priced on request: ask on each fruit's page and we reply with a price and availability.
+
+### Cherimoya (custard apple)
+![Illustration of cherimoya](/img/art/cherimoya.svg)
+Green, scaly and heart-shaped, with creamy banana-vanilla flesh. Halve it and use a spoon; skip the black seeds, which are not edible. [Ask for cherimoya](/fruit/cherimoya)
+
+### Sapodilla (chico, chikoo)
+![Illustration of sapodilla](/img/art/sapodilla.svg)
+Plain brown skin, brown-sugar flesh. Eat it only when it is fully soft, and remove the shiny black seeds. [Ask for sapodilla](/fruit/sapodilla)
+
+### Mamey sapote
+![Illustration of mamey sapote](/img/art/mamey-sapote.svg)
+Rough brown skin around salmon-orange flesh that tastes of sweet potato, apricot and almond. The classic fruit for a batido (milkshake). [Ask for mamey sapote](/fruit/mamey-sapote)
+
+### Kiwano (horned melon)
+![Illustration of kiwano](/img/art/kiwano.svg)
+Spiky orange shell, lime-green jelly inside. Refreshing, like cucumber with a little banana. Halve and squeeze. [Ask for kiwano](/fruit/kiwano)
+
+### Feijoa (pineapple guava)
+![Illustration of feijoa](/img/art/feijoa.svg)
+Small, green and very fragrant. Halve it and scoop out the sweet-tart center. [Ask for feijoa](/fruit/feijoa)
+
+### Buddha's hand
+![Illustration of Buddha's hand](/img/art/buddhas-hand.svg)
+A citron with long yellow "fingers" and almost no juice. Used for zest, infusions and candied peel rather than eaten fresh. [Ask for Buddha's hand](/fruit/buddhas-hand)
+
+### Finger limes (citrus caviar)
+![Illustration of finger limes](/img/art/finger-limes.svg)
+Finger-shaped citrus full of tiny juice pearls that pop in the mouth. Squeeze them over seafood, desserts and cocktails. [Ask for finger limes](/fruit/finger-limes)
+
+### Yellow dragon fruit
+![Illustration of yellow dragon fruit](/img/art/yellow-dragon-fruit.svg)
+Golden skin and white flesh, sweeter than the pink-skinned kinds. Halve and scoop. [Ask for yellow dragon fruit](/fruit/yellow-dragon-fruit)
+
+## Ten more exotic fruits worth knowing
+We don't list these in the shop, but you may meet them at an international market or on a trip:
+- **Tamarind:** brown, brittle pods with sticky, sweet-sour pulp. Used in candies, drinks and sauces.
+- **Persimmon:** glossy orange fruit. Squat Fuyu persimmons are eaten crisp; pointed Hachiya must be completely soft first.
+- **Pomegranate:** a leathery red shell packed with juicy, ruby seeds.
+- **Prickly pear (tuna):** the fruit of a cactus, red or green. Remove the fine spines and peel before eating.
+- **Goldenberry (physalis):** a small orange berry in a papery husk, tart and sweet.
+- **Loquat:** apricot-colored, juicy and gently tart. Peel it and discard the large seeds.
+- **Salak (snake fruit):** scaly brown skin from Indonesia; crisp, sweet-tart segments inside.
+- **Jabuticaba:** a Brazilian fruit like a dark grape that grows straight from the tree's trunk.
+- **Breadfruit:** large, green and starchy. Roasted, boiled or fried like potato.
+- **Sugar apple (sweetsop):** a knobbly cousin of the cherimoya with sweet, grainy custard around black seeds.
 
 ## Where to start
-If you can only pick one, start with **mangosteen** or **rambutan** — easy to eat and loved by almost everyone. Or let us choose: a [tropical discovery box](/shop/fruit-boxes) brings 6 to 16 varieties at once. See what's best right now in our [exotic fruit season calendar](/guides/exotic-fruit-season-calendar), and check [where we deliver](/exotic-fruit-delivery).`,
+If you can only pick one, start with **mangosteen** or **rambutan** — easy to eat and loved by almost everyone. Or let us choose: a [tropical discovery box](/shop/fruit-boxes) brings 6 to 16 varieties at once. See what's best right now in our [exotic fruit season calendar](/guides/exotic-fruit-season-calendar), and check [where we deliver](/exotic-fruit-delivery). For businesses, the same fruits are available [wholesale by the case](/wholesale).`,
+    faq: [
+      ["What is the most exotic fruit?", "There is no official answer, because exotic just means unfamiliar where you live. In North America, mangosteen, durian and rambutan are the names people mention most, while Buddha's hand and finger limes are among the most unusual to look at."],
+      ["Where can I buy exotic fruits in the US?", "Asian, Latin American and Caribbean markets in larger cities carry some in season. You can also order online: we deliver [exotic fruit](/shop/exotic-fruit) to street addresses in the lower 48 states, Washington DC and Canada, packed cold in Ohio."],
+      ["Which exotic fruit should I try first?", "Mangosteen, rambutan and lychee are sweet and easy to like. Dragon fruit is the mildest. Leave durian until you are feeling adventurous."],
+      ["Are exotic fruits and tropical fruits the same?", "Not quite. Tropical fruits grow in warm, frost-free climates, while exotic means uncommon in your area. Many fruits are both; a banana is tropical but no longer exotic to most people."],
+    ],
   },
 ];

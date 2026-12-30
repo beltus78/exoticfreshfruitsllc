@@ -69,6 +69,8 @@ The Rio Grande Valley grows citrus — famously Ruby Red grapefruit — and some
 - **[Ataulfo mangoes](/fruit/ataulfo-mangoes)** and **[papaya](/fruit/papaya):** everyday staples in many Texas kitchens.
 - **[Rambutan](/fruit/rambutan), [longan](/fruit/longan) and [durian](/fruit/durian):** for Vietnamese, Chinese and Filipino families, especially at Tết and Lunar New Year.
 
+In Central Texas? See [fresh fruit delivery in Austin](/exotic-fruit-delivery/texas/austin) for everyday and exotic fruit in one order.
+
 ## Texas heat
 Summer temperatures across most of Texas sit in the high 90s °F or above for weeks. Boxes are insulated and chilled, but bring them inside quickly and refrigerate delicate fruit like [lychee](/fruit/lychee) and berries right away.
 

@@ -113,10 +113,12 @@ export function merchantFeed() {
 // ---------- sitemap ----------
 const CONTENT_UPDATED = "2026-12-15";
 /** Pages changed after CONTENT_UPDATED (own lastmod). */
-const PAGE_UPDATED: Record<string, string> = { "/": "2026-12-30", "/shop": "2026-12-28", "/wholesale": "2026-12-28", "/shipping": "2026-12-30", "/faq": "2026-12-30", "/returns": "2026-12-30" };
+const PAGE_UPDATED: Record<string, string> = { "/": "2026-12-30", "/shop": "2026-12-30", "/wholesale": "2026-12-30", "/shop/exotic-fruit": "2026-12-30", "/shop/fruit-boxes": "2026-12-30", "/shop/frozen-fruit": "2026-12-30", "/shipping": "2026-12-30", "/faq": "2026-12-30", "/returns": "2026-12-30" };
 /** 2026-12-28: state/province/city pages got fruit facts, boxes/wholesale/service notes and guide links;
  *  product pages got "More guides"; guides got related (shared-fruit) guide cards. */
 const LINKS_UPDATED = "2026-12-28";
+/** City pages: gift idea block added. */
+const CITY_GIFTS_UPDATED = "2026-12-30";
 const maxDate = (a: string, b: string) => (a > b ? a : b);
 const guideChanged = (slug: string) => {
   const g = GUIDES.find((x) => x.slug === slug)!;
@@ -126,14 +128,14 @@ const guideChanged = (slug: string) => {
 function sitemap() {
   const pages: [string, string][] = [
     ...["/", "/shop", "/wholesale", "/how-to-order", "/shipping", "/returns", "/canada", "/faq", "/about", "/contact"].map((p) => [p, PAGE_UPDATED[p] ?? CONTENT_UPDATED] as [string, string]),
-    ...CATS.map((c) => [`/shop/${c.slug}`, CONTENT_UPDATED] as [string, string]),
+    ...CATS.map((c) => [`/shop/${c.slug}`, PAGE_UPDATED[`/shop/${c.slug}`] ?? CONTENT_UPDATED] as [string, string]),
     ...PRODUCTS.map((p) => [`/fruit/${p.slug}`, hasPrice(p) ? "2026-12-30" : P.productGuides(p.slug).length ? LINKS_UPDATED : CONTENT_UPDATED] as [string, string]),
     ["/guides", GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)!],
     ...GUIDES.map((g) => [`/guides/${g.slug}`, guideChanged(g.slug) ? maxDate(g.updated ?? g.published, LINKS_UPDATED) : g.updated ?? g.published] as [string, string]),
     ["/exotic-fruit-delivery", LOCATIONS_UPDATED],
     ...COUNTRIES.map((c) => [`/exotic-fruit-delivery/${c.slug}`, LOCATIONS_UPDATED] as [string, string]),
-    ...REGIONS.map((r) => [`/exotic-fruit-delivery/${r.slug}`, maxDate(r.published, LINKS_UPDATED)] as [string, string]),
-    ...CITIES.map((c) => [`/exotic-fruit-delivery/${c.region}/${c.slug}`, maxDate(c.published, LINKS_UPDATED)] as [string, string]),
+    ...REGIONS.map((r) => [`/exotic-fruit-delivery/${r.slug}`, r.slug === "texas" ? "2026-12-30" : maxDate(r.published, LINKS_UPDATED)] as [string, string]),
+    ...CITIES.map((c) => [`/exotic-fruit-delivery/${c.region}/${c.slug}`, CITY_GIFTS_UPDATED] as [string, string]),
   ];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([p, d]) => `<url><loc>${SITE.url}${p}</loc><lastmod>${d}</lastmod></url>`).join("")}</urlset>`,
     { headers: { "content-type": "application/xml", "cache-control": "public, max-age=3600" } });
