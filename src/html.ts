@@ -41,6 +41,9 @@ export const crumbLd = (items: [string, string][]) => ({
 const fitTitle = (s: string) => (s.length <= 65 ? s : s.slice(0, 66).replace(/\s+\S*$/, "").replace(/[\s—–|,:-]+$/, ""));
 const TAG = "Exotic and fresh fruit packed cold in Ohio and delivered across the US and Canada.";
 
+/** Matches /returns: perishable fruit in good condition can't be returned (damaged or missing fruit is replaced or refunded). */
+export const RETURN_LD = { "@type": "MerchantReturnPolicy", applicableCountry: ["US", "CA"], returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted", merchantReturnLink: `${SITE.url}/returns` };
+
 export const storeLd = () => {
   const phone = shown(SITE.phone);
   return {
@@ -48,6 +51,7 @@ export const storeLd = () => {
     logo: `${SITE.url}/favicon.svg`, image: `${SITE.url}/og-default.jpg`, email: SITE.email, ...(phone ? { telephone: phone } : {}),
     address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.postal, addressCountry: "US" },
     areaServed: [{ "@type": "Country", name: "United States" }, { "@type": "Country", name: "Canada" }],
+    hasMerchantReturnPolicy: RETURN_LD,
     currenciesAccepted: "USD", paymentAccepted: PAY.map((m) => PAY_LABEL[m]).join(", "), priceRange: "$$",
   };
 };
@@ -62,7 +66,7 @@ export function layout(pg: Page) {
   const nav: [string, string][] = [["/shop", "Shop all"], ["/shop/exotic-fruit", "Exotic fruit"], ["/shop/fruit-boxes", "Boxes & gifts"], ["/wholesale", "Wholesale"], ["/shipping", "Delivery"], ["/guides", "Fruit guides"]];
   const other = pg.cur === "USD" ? "CAD" : "USD";
   const phone = shown(SITE.phone), wa = shown(SITE.whatsapp);
-  const noCta = ["/cart", "/thanks", "/contact", "/terms", "/privacy"].includes(pg.path);
+  const noCta = ["/cart", "/thanks", "/contact", "/returns", "/terms", "/privacy"].includes(pg.path);
   const mcta = noCta || pg.mobileCta === false ? "" : pg.mobileCta ?? `<a class="btn btn-mango" href="/shop">Shop fruit</a><a class="btn btn-line" href="/wholesale">Wholesale quote</a>`;
   return `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script async src="https://www.googletagmanager.com/gtag/js?id=G-QW82KKTSB7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QW82KKTSB7');</script>
 <title>${esc(title)}</title><meta name="description" content="${esc(d)}">
@@ -72,7 +76,7 @@ ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="can
 ${VERIFY.google ? `<meta name="google-site-verification" content="${esc(VERIFY.google)}">` : ""}${VERIFY.bing ? `<meta name="msvalidate.01" content="${esc(VERIFY.bing)}">` : ""}
 <meta name="theme-color" content="#12372A"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/fraunces-900.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=5">
+<link rel="stylesheet" href="/styles.css?v=6">
 ${[storeLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("")}
 </head><body${mcta ? ' class="has-mcta"' : ""}>
 <a class="skip" href="#main">Skip to content</a>
@@ -91,7 +95,7 @@ ${mcta ? `<nav class="mcta" aria-label="Quick actions">${mcta}</nav>` : ""}
 <div class="ft-grid">
 <div>${LOGO}<p class="small">${esc(SITE.company)}<br>${esc(SITE.street)}<br>${esc(`${SITE.city}, ${SITE.region} ${SITE.postal}`)}<br><a href="mailto:${SITE.email}">${SITE.email}</a>${phone ? `<br><a href="tel:${phone.replace(/[^\d+]/g, "")}">${esc(phone)}</a>` : ""}${wa ? `<br><a href="https://wa.me/${wa.replace(/\D/g, "")}">WhatsApp ${esc(wa)}</a>` : ""}<br>${esc(SITE.hours)}</p></div>
 <div><h4>Shop</h4><a href="/shop">All fruit</a>${CATS.map((c) => `<a href="/shop/${c.slug}">${esc(c.name)}</a>`).join("")}<a href="/wholesale">Wholesale &amp; trade</a></div>
-<div><h4>Help</h4><a href="/how-to-order">How to order &amp; pay</a><a href="/shipping">Delivery US &amp; Canada</a><a href="/canada">Ordering from Canada</a><a href="/exotic-fruit-delivery">Delivery areas</a><a href="/faq">FAQ</a><a href="/guides">Fruit guides</a></div>
+<div><h4>Help</h4><a href="/how-to-order">How to order &amp; pay</a><a href="/shipping">Delivery US &amp; Canada</a><a href="/returns">Refunds &amp; returns</a><a href="/canada">Ordering from Canada</a><a href="/exotic-fruit-delivery">Delivery areas</a><a href="/faq">FAQ</a><a href="/guides">Fruit guides</a></div>
 <div><h4>Company</h4><a href="/about">About us</a><a href="/contact">Contact</a><a href="/terms">Terms of sale</a><a href="/privacy">Privacy</a></div>
 </div>
 <p class="small ft-pay">We accept: ${PAY.map((m) => PAY_LABEL[m]).join(" · ")}. Payment details are sent by email with your order total.</p>

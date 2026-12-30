@@ -1,8 +1,8 @@
 import { BY_SLUG, CASES, CATS, CAT_BY, PRODUCTS, hasPrice, img, imgAlt, isArt, type Product } from "./catalog";
-import { FAQ, PRIVACY, TERMS, md } from "./content";
+import { FAQ, PRIVACY, RETURNS, TERMS, md } from "./content";
 import { GUIDES, GUIDE_BY } from "./guides";
 import { CITIES, CITY_BY, COUNTRIES, REGIONS, REGION_BY, slugify, type Region } from "./locations";
-import { card, crumbLd, crumbs, esc, type Page } from "./html";
+import { RETURN_LD, card, crumbLd, crumbs, esc, type Page } from "./html";
 import { CAD_RATE, CA_PROV, PAY, PAY_LABEL, PROMISES, SITE, US_STATES, addressLine, money, shown, type Cur } from "./site";
 
 type P = Omit<Page, "cur">;
@@ -36,7 +36,7 @@ export function home(cur: Cur): P {
     path: "/", rawTitle: true,
     title: "Exotic Fresh Fruits — Exotic Fruit Delivery US & Canada",
     description: "Buy exotic and fresh fruit online: mangosteen, rambutan, dragon fruit, lychee and fruit gift boxes, packed cold in Ohio and delivered across the US and Canada.",
-    jsonLd: [{ "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url }, listLd("Best sellers", best)],
+    jsonLd: [{ "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url }, listLd("Featured fruit", best)],
     scriptData: { catalog: catalogData() },
     body: `
 <section class="story" data-story style="--n:3"><div class="story-stage"><div class="story-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
@@ -56,7 +56,7 @@ ${flies.map(([i, im, name, pos]) => `<div class="fly-pos" style="${pos}"><a clas
 </div></section>
 
 <section class="sec sec-cream"><div class="wrap">
-<div class="sec-h row" data-reveal><div><p class="kicker">Favorites</p><h2 class="h2" data-split>Best sellers this week</h2></div><a class="link" href="/shop">All fruit →</a></div>
+<div class="sec-h row" data-reveal><div><p class="kicker">Favorites</p><h2 class="h2" data-split>Exotic fruit to try first</h2></div><a class="link" href="/shop">All fruit →</a></div>
 <div class="grid" data-stagger>${best.map((p, i) => card(p, cur, i < 2)).join("")}</div>
 </div></section>
 
@@ -198,21 +198,22 @@ export function product(cur: Cur, slug: string): P | null {
     // Product + Offer only with a real price; "Price on request" pages carry breadcrumbs only (no Product markup without offers).
     jsonLd: !priced ? [crumbLd(crumbItems)] : [{
       "@context": "https://schema.org", "@type": "Product", name: p.name, image: pics.map((x) => SITE.url + img(x)), description: `${p.blurb} ${p.taste}`, sku: p.slug, category: c.name,
-      brand: { "@type": "Brand", name: SITE.name },
+      // Loose fruit has no brand; our own boxes and baskets do.
+      ...(p.cat === "fruit-boxes" ? { brand: { "@type": "Brand", name: SITE.name } } : {}),
       offers: { "@type": "Offer", url: `${SITE.url}/fruit/${p.slug}`, priceCurrency: "USD", price: p.price.toFixed(2), availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@id": `${SITE.url}/#store` },
-        // Matches /terms "Damaged or missing fruit": perishable fruit in good condition cannot be returned (damaged fruit is replaced or refunded). No shippingDetails: shipping is quoted per order and must not be published.
-        hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: ["US", "CA"], returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted", merchantReturnLink: `${SITE.url}/terms` } },
+        // No shippingDetails: shipping is quoted per order and must not be published.
+        hasMerchantReturnPolicy: RETURN_LD },
     }, crumbLd(crumbItems)],
     body: `
 <section class="page-h slim"><div class="wrap">${crumbs([["/shop", "Shop"], [`/shop/${c.slug}`, c.name], [`/fruit/${p.slug}`, p.name]])}</div></section>
 <section class="sec tight"><div class="wrap pdp">
 <div class="pdp-gal" data-reveal="zoom">${pics.map((x, i) => `<img src="${img(x)}" alt="${esc(p.name)}${isArt(x) ? " — illustration" : i ? " — close-up" : ""}" width="800" height="600"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join("")}${p.badge ? `<span class="chip">${esc(p.badge)}</span>` : ""}</div>
 <div class="pdp-info"><p class="kicker">${esc(c.name)}</p><h1 class="h1">${esc(p.name)}</h1><p class="lead">${esc(p.blurb)}</p>${p.aka ? `<p class="aka">Also spelled or called: ${esc(p.aka)}</p>` : ""}
-${priced ? `<p class="pdp-price"><b>${money(p.price)}</b> <span>${esc(p.pack)}</span>${cur === "CAD" ? `<small>${money(p.price, "CAD")}</small>` : ""}</p>
+${priced ? `<p class="pdp-price"><b>${money(p.price)}</b> <span>USD · ${esc(p.pack)}</span>${cur === "CAD" ? `<small>${money(p.price, "CAD")}</small>` : ""}</p>
 <div class="pdp-buy"><label class="qty"><span class="sr">Quantity</span><button type="button" data-q="-1" aria-label="Less">−</button><input type="number" min="1" max="20" value="1" data-qty inputmode="numeric"><button type="button" data-q="1" aria-label="More">+</button></label>
 <button class="btn btn-mango" type="button" data-add="${p.slug}" data-withqty>Add to cart</button></div>` : `<p class="pdp-price pdp-por"><b>Price on request</b> <span>${esc(p.pack)}</span></p>
 <div class="pdp-buy"><a class="btn btn-mango" href="#quote">Request a price</a><a class="btn btn-line" href="/wholesale">Wholesale quote</a></div>`}
-<ul class="facts"><li><b>Origin</b>${esc(p.origin)}</li><li><b>Season</b>${esc(p.season)}</li>${priced ? "" : "<li><b>Availability</b>Sourced to order — ask for availability</li>"}<li><b>Ships from</b>${esc(PROMISES.shipsFrom)}, packed cold</li><li><b>Delivery</b>Lower 48 US states &amp; Canada · shipping quoted after you order</li></ul>
+<ul class="facts"><li><b>Origin</b>${esc(p.origin)}</li><li><b>Season</b>${esc(p.season)}</li>${priced ? "<li><b>Availability</b>Available to order online</li>" : "<li><b>Availability</b>Sourced to order — ask for availability</li>"}<li><b>Ships from</b>${esc(PROMISES.shipsFrom)}, packed cold</li><li><b>Delivery</b>Lower 48 US states &amp; Canada · shipping quoted after you order</li><li><b>Returns</b><span>Damaged or missing fruit replaced or refunded · <a href="/returns">refund policy</a></span></li></ul>
 <div class="pdp-acc"><details open><summary>What it tastes like</summary><p>${esc(p.taste)}</p></details><details><summary>How to eat it</summary><p>${esc(p.eat)}</p></details><details><summary>Ripeness &amp; storage</summary><p>${esc(p.keep)}</p></details></div>
 <p class="note">Buying for a store or restaurant? <a href="/wholesale">Get wholesale case prices</a>.</p></div>
 </div></section>
@@ -241,9 +242,9 @@ export function cart(): P {
 <label data-giftmsg hidden>Gift message<textarea name="giftMessage" maxlength="400" rows="3"></textarea></label>
 <label>Notes (delivery instructions, preferred delivery day…)<textarea name="notes" maxlength="2000" rows="3"></textarea></label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="chk"><input type="checkbox" name="agree" required> I agree to the <a href="/terms" target="_blank">terms of sale</a>.</label>
+<label class="chk"><input type="checkbox" name="agree" required><span>I agree to the <a href="/terms" target="_blank">terms of sale</a> and <a href="/returns" target="_blank">refund policy</a>.</span></label>
 <p class="err" data-err role="alert" hidden></p>
-<button class="btn btn-mango wide" type="submit">Place order — get my total</button>
+<button class="btn btn-mango wide" type="submit">Place order</button>
 <p class="note">Home delivery: lower 48 US states, DC and Canada. Not available to Alaska, Hawaii or P.O. boxes.</p>
 </form></div></section>`,
   };
@@ -414,7 +415,7 @@ Shipping is quoted by email after you place your order, based on your address an
 After payment, we ship on the next available shipping day and email you the tracking number. Please bring your box inside and unpack it as soon as it arrives.
 
 ## Damaged fruit
-Email ${SITE.email} within 24 hours of delivery with your order number and photos. We replace or refund the affected items.
+Email ${SITE.email} within 24 hours of delivery with your order number and photos. We replace or refund the affected items. Read the full [refund and return policy](/returns).
 
 ## Wholesale freight
 Wholesale orders ship by refrigerated freight to your loading dock or door anywhere in the US and Canada. See [wholesale](/wholesale).`));
@@ -494,6 +495,7 @@ Wholesale buyers: the fastest way to get prices is the [wholesale quote form](/w
 }
 
 export const terms = (): P => ({ ...info("/terms", "Terms of Sale", "Terms of sale for orders from Exotic Fresh Fruits LLC: orders, prices, payment, delivery, damaged fruit and wholesale.", "Terms of sale", md(TERMS)), noindex: true });
+export const returns = () => info("/returns", "Refund & Return Policy", "Refund and return policy of Exotic Fresh Fruits LLC: damaged or missing fruit is replaced or refunded when you email us within 24 hours of delivery.", "Refund & return policy", md(RETURNS));
 export const privacy = (): P => ({ ...info("/privacy", "Privacy Policy", "How Exotic Fresh Fruits LLC collects, uses and protects the personal information you share when you order or contact us.", "Privacy policy", md(PRIVACY)), noindex: true });
 
 // ---------------- guides ----------------

@@ -4,7 +4,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BY_SLUG, PRODUCTS, hasPrice, orderable } from "../src/catalog";
 import { card } from "../src/html";
-import { catalogData, product, category } from "../src/pages";
+import { catalogData, product, category, returns } from "../src/pages";
+import { feedProducts, merchantFeed } from "../src/index";
 
 const priced = PRODUCTS.filter(hasPrice);
 const onRequest = PRODUCTS.filter((p) => !hasPrice(p));
@@ -55,4 +56,20 @@ test("frozen category lists only quote items", () => {
   const pg = category("USD", "frozen-fruit")!;
   assert.match(pg.body, /Price on request/);
   assert.doesNotMatch(pg.body, /data-add=/);
+});
+
+test("merchant feed: priced products with a matching photo only, same price as the page", () => {
+  const xml = merchantFeed();
+  const items = xml.split("<item>").slice(1);
+  assert.equal(items.length, feedProducts().length);
+  assert.ok(items.length >= 21);
+  for (const p of onRequest) assert.ok(!xml.includes(`/fruit/${p.slug}<`), `${p.slug} must not be in the feed`);
+  assert.doesNotMatch(xml, /g:shipping>|\/img\/(market|basket)\.webp|\.svg|undefined|NaN/);
+  feedProducts().forEach((p, i) => {
+    assert.ok(items[i]!.includes(`<g:price>${p.price.toFixed(2)} USD</g:price>`));
+    const ld = product("CAD", p.slug)!.jsonLd!.find((j) => (j as { "@type": string })["@type"] === "Product") as { offers: { price: string; hasMerchantReturnPolicy: { merchantReturnLink: string } } };
+    assert.equal(ld.offers.price, p.price.toFixed(2));
+    assert.match(ld.offers.hasMerchantReturnPolicy.merchantReturnLink, /\/returns$/);
+  });
+  assert.equal(returns().noindex, undefined);
 });
