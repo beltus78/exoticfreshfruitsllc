@@ -35,7 +35,7 @@ export const FAQ: [string, string][] = [
   ["Can I order from Canada?", `Yes. Exotic Fresh Fruits ships both home and wholesale orders to Canada. Prices are in US dollars (we show an approximate CAD price for reference). Your quote includes shipping and the import paperwork for fresh produce. See [ordering from Canada](/canada).`],
   ["Do you sell wholesale?", `Yes — grocery stores, restaurants, juice bars, caterers, hotels and resellers can buy by the case or pallet. The minimum wholesale order is $${PROMISES.wholesaleMinUsd.toLocaleString("en-US")}. See [wholesale](/wholesale) for case prices and the quote form.`],
   ["Why do prices say \"from\" on wholesale?", `Produce prices move with the season, the origin and the quality grade. The case price shown is where prices start; we confirm the exact price in your quote before you pay.`],
-  ["What if fruit arrives damaged?", `Email us at ${SITE.email} within 24 hours of delivery with your order number and photos of the box and the fruit. We'll make it right with a replacement or a refund for the affected items.`],
+  ["What if fruit arrives damaged?", `Email us at ${SITE.email} within 24 hours of delivery with your order number and photos of the box and the fruit. We'll make it right with a replacement or a refund for the affected items. See our [refund and return policy](/returns).`],
   ["Is exotic fruit ripe when it arrives?", `Some fruit arrives ready to eat (berries, lychee, mangosteen, rambutan). Others — like papaya, soursop, mangoes and bananas — are shipped slightly firm so they survive the trip and finish ripening in your kitchen. Each product page explains how to tell when it's ready.`],
   ["Can I send fruit as a gift?", `Yes. Choose any fruit box or gift basket, enter the recipient's address at checkout and add a gift message.`],
 ];
@@ -54,13 +54,41 @@ We accept Zelle, Chime, Apple Pay, Cash App and bank transfer (ACH or wire). Pay
 We deliver to the lower 48 US states, Washington DC and Canada. Risk passes to you on delivery. Please make sure someone can bring the box inside promptly — fresh fruit should not be left outside in heat or frost.
 
 ## Damaged or missing fruit
-Contact us within 24 hours of delivery with photos. We replace or refund affected items. Because fruit is perishable, we can't accept returns of fruit that arrived in good condition.
+Contact us within 24 hours of delivery with photos. We replace or refund affected items. Because fruit is perishable, we can't accept returns of fruit that arrived in good condition. See the full [refund and return policy](/returns).
 
 ## Wholesale
 Wholesale orders have a minimum value of $${PROMISES.wholesaleMinUsd.toLocaleString("en-US")}. Case prices shown on the website are starting prices; the price, pack, count and delivery date in your written quote apply. Canadian wholesale buyers are responsible for import requirements agreed in the quote.
 
 ## Contact
 Questions about these terms: ${SITE.email}.`;
+
+/** Refund & return policy (/returns). Same rules as TERMS "Damaged or missing fruit" — change both together. */
+export const RETURNS = `
+This policy covers orders placed with ${SITE.company} for delivery in the United States and Canada.
+
+## In short
+- **Damaged or missing fruit:** we replace or refund the affected items. Email us within 24 hours of delivery.
+- **Fruit that arrived in good condition:** it can't be returned, because fresh fruit is perishable.
+- **Before you pay:** you can cancel at no cost.
+
+## Damaged or missing fruit
+1. Email [${SITE.email}](mailto:${SITE.email}) within 24 hours of delivery.
+2. Include your order number, photos of the box and photos of the fruit. If something is missing, tell us which items.
+3. We replace or refund the affected items.
+
+Please open your box as soon as it arrives, so you can check the fruit in time.
+
+## Returns
+Fresh fruit is perishable, so we don't accept returns of fruit that arrived in good condition. Some fruit, such as papaya, soursop and mangoes, is shipped slightly firm and finishes ripening at home. That is normal and not damage. Each product page explains how to tell when the fruit is ready.
+
+## Cancelling an order
+Placing an order doesn't charge you. We email your final total, including shipping, and the order is confirmed only when you accept that total and pay. If you change your mind before paying, email us or simply don't pay, and you owe nothing. Orders are held for ${PROMISES.holdHours} hours while payment arrives.
+
+## Unavailable items
+If an item turns out to be unavailable, we tell you before you pay and offer a substitute or remove it from your order.
+
+## Contact
+${SITE.company}, ${addressLine()}, USA. Email: [${SITE.email}](mailto:${SITE.email}). Hours: ${SITE.hours}. See also our [terms of sale](/terms) and [delivery details](/shipping).`;
 
 export const PRIVACY = `
 ## What we collect

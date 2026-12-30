@@ -65,6 +65,8 @@ export type Product = {
   seoTitle?: string; seoDesc?: string;
   /** optional mini-markdown shown on the product page above "How ordering works" */
   about?: string;
+  /** true when the photo does not show exactly this item (wrong variety, or a generic market photo). Google rejects those, so the item stays out of /merchant-feed.xml until a real photo is added — then delete this line. */
+  photoPending?: boolean;
 };
 /** True when the product has a real price and can go in the cart. */
 export const hasPrice = (p: Product): p is Product & { price: number } => typeof p.price === "number" && Number.isFinite(p.price) && p.price > 0;
@@ -73,7 +75,7 @@ export const orderable = (slug: string) => { const p = BY_SLUG.get(slug); return
 
 export const PRODUCTS: Product[] = [
   // ---------- exotic ----------
-  { slug: "mangosteen", name: "Mangosteen", cat: "exotic-fruit", img: "mangosteen", img2: "mangosteen-2", pack: "1 lb (about 6–8 fruits)", price: 14.99, origin: "Thailand, Mexico or Puerto Rico (by season)", season: "Best supply spring to fall", badge: "Best seller",
+  { slug: "mangosteen", name: "Mangosteen", cat: "exotic-fruit", img: "mangosteen", img2: "mangosteen-2", pack: "1 lb (about 6–8 fruits)", price: 14.99, origin: "Thailand, Mexico or Puerto Rico (by season)", season: "Best supply spring to fall", badge: "Featured",
     aka: "mangostien, mongosteen, mangostine or mangostein; măng cụt in Vietnamese, manggis in Malay and Indonesian",
     seoTitle: "Mangosteen Fruit — Buy Fresh Mangosteens Online, US & Canada",
     seoDesc: "Buy fresh mangosteen fruit online: sweet, tangy purple mangosteens from Thailand, Mexico or Puerto Rico, packed cold in Ohio for the US and Canada.",
@@ -96,7 +98,7 @@ export const PRODUCTS: Product[] = [
     taste: "Sweet and musky, a little like a milder lychee with a hint of caramel.",
     eat: "Pinch the thin shell to crack it, peel and pop the fruit off the round black seed.",
     keep: "Refrigerate and eat within a week." },
-  { slug: "dragon-fruit", name: "Dragon fruit (pitaya)", cat: "exotic-fruit", img: "dragon-fruit", img2: "dragon-fruit-2", pack: "2 fruits", price: 12.99, origin: "Ecuador, Vietnam or Mexico", season: "All year", badge: "Popular",
+  { slug: "dragon-fruit", name: "Dragon fruit (pitaya)", cat: "exotic-fruit", img: "dragon-fruit", img2: "dragon-fruit-2", pack: "2 fruits", price: 12.99, origin: "Ecuador, Vietnam or Mexico", season: "All year",
     blurb: "Bright pink skin with green scales and speckled flesh inside.",
     taste: "Mild, refreshing and lightly sweet, like a cross between kiwi and pear, with tiny crunchy seeds.",
     eat: "Cut in half lengthwise and scoop out the flesh with a spoon, or peel and slice. Lovely in smoothie bowls.",
@@ -250,7 +252,7 @@ Its sweetness makes it a favorite for eating fresh, for fruit platters and for p
 
 **When you ask for a price, tell us:** how many fruits or cases you need, whether it's for home or a business, and your delivery ZIP or postal code.` },
   // ---------- everyday ----------
-  { slug: "ataulfo-mangoes", name: "Ataulfo (honey) mangoes", cat: "everyday-fruit", img: "mango", pack: "4 mangoes", price: 8.99, origin: "Mexico or Ecuador", season: "Spring and summer; Ecuador in winter",
+  { slug: "ataulfo-mangoes", name: "Ataulfo (honey) mangoes", cat: "everyday-fruit", img: "mango", photoPending: true, pack: "4 mangoes", price: 8.99, origin: "Mexico or Ecuador", season: "Spring and summer; Ecuador in winter",
     blurb: "Golden honey mangoes with silky, fiber-free flesh.",
     taste: "Very sweet and creamy with almost no fibers.",
     eat: "Slice the two cheeks off either side of the flat seed, score in a grid and turn inside out.",
@@ -295,7 +297,7 @@ Its sweetness makes it a favorite for eating fresh, for fruit platters and for p
     taste: "Sharp, zesty and aromatic.",
     eat: "Cut into wedges or squeeze fresh into drinks, salsa and dressings.",
     keep: "Refrigerate for up to 3 weeks." },
-  { slug: "cantaloupe", name: "Cantaloupe", cat: "everyday-fruit", img: "cantaloupe", pack: "2 melons", price: 7.99, origin: "Guatemala, Honduras or the US", season: "All year",
+  { slug: "cantaloupe", name: "Cantaloupe", cat: "everyday-fruit", img: "cantaloupe", photoPending: true, pack: "2 melons", price: 7.99, origin: "Guatemala, Honduras or the US", season: "All year",
     blurb: "Netted melons with sweet orange flesh.",
     taste: "Sweet, juicy and fragrant.",
     eat: "Wash the rind, halve, scoop out the seeds and slice.",
@@ -306,32 +308,32 @@ Its sweetness makes it a favorite for eating fresh, for fruit platters and for p
     eat: "Wash and eat, or slice with peanut butter.",
     keep: "Refrigerate for up to 4 weeks." },
   // ---------- boxes ----------
-  { slug: "tropical-discovery-box-small", name: "Tropical discovery box — small", cat: "fruit-boxes", img: "market", pack: "6–8 varieties, about 6 lb", price: 49.0, origin: "Mixed origins", season: "Contents change with the season",
+  { slug: "tropical-discovery-box-small", name: "Tropical discovery box — small", cat: "fruit-boxes", img: "market", photoPending: true, pack: "6–8 varieties, about 6 lb", price: 49.0, origin: "Mixed origins", season: "Contents change with the season",
     blurb: "A first taste of the tropics — a seasonal mix of our favorite exotic fruit.",
     taste: "A seasonal mix such as mangosteen, rambutan, dragon fruit, passion fruit, guava and honey mangoes.",
     eat: "Our fruit guides (on this site) explain how to tell when each fruit is ripe and how to open it.",
     keep: "Eat the softest fruit first; firmer fruit keeps a few days longer." },
-  { slug: "tropical-discovery-box-medium", name: "Tropical discovery box — medium", cat: "fruit-boxes", img: "market", pack: "10–12 varieties, about 10 lb", price: 79.0, origin: "Mixed origins", season: "Contents change with the season", badge: "Best value",
-    blurb: "Our most popular box — enough to share with the family.",
+  { slug: "tropical-discovery-box-medium", name: "Tropical discovery box — medium", cat: "fruit-boxes", img: "market", photoPending: true, pack: "10–12 varieties, about 10 lb", price: 79.0, origin: "Mixed origins", season: "Contents change with the season", badge: "Best value",
+    blurb: "Our mid-size box — enough to share with the family.",
     taste: "Everything in the small box plus seasonal specials such as lychee, longan, star fruit, soursop or papaya.",
     eat: "Our fruit guides (on this site) explain how to open and enjoy every fruit.",
     keep: "Eat the softest fruit first; firmer fruit keeps a few days longer." },
-  { slug: "tropical-discovery-box-large", name: "Tropical discovery box — large", cat: "fruit-boxes", img: "market", pack: "14–16 varieties, about 16 lb", price: 129.0, origin: "Mixed origins", season: "Contents change with the season",
+  { slug: "tropical-discovery-box-large", name: "Tropical discovery box — large", cat: "fruit-boxes", img: "market", photoPending: true, pack: "14–16 varieties, about 16 lb", price: 129.0, origin: "Mixed origins", season: "Contents change with the season",
     blurb: "The full tour of the tropics for parties, offices and fruit lovers.",
     taste: "Our widest seasonal mix, including rarer fruits when available.",
     eat: "Our fruit guides (on this site) explain how to open and enjoy every fruit.",
     keep: "Eat the softest fruit first; firmer fruit keeps a few days longer." },
-  { slug: "exotic-fruit-gift-basket", name: "Exotic fruit gift basket", cat: "fruit-boxes", img: "basket", pack: "10–14 fruits in a reusable basket", price: 69.0, origin: "Mixed origins", season: "Contents change with the season",
+  { slug: "exotic-fruit-gift-basket", name: "Exotic fruit gift basket", cat: "fruit-boxes", img: "basket", photoPending: true, pack: "10–14 fruits in a reusable basket", price: 69.0, origin: "Mixed origins", season: "Contents change with the season",
     blurb: "A hand-packed basket of colorful exotic fruit with your gift message.",
     taste: "A colorful mix of seasonal exotic and everyday fruit.",
     eat: "Add your gift message at checkout. Our fruit guides (on this site) explain how to open every fruit.",
     keep: "Eat the softest fruit first." },
-  { slug: "exotic-fruit-gift-basket-large", name: "Exotic fruit gift basket — large", cat: "fruit-boxes", img: "basket", pack: "20–30 fruits in a large basket", price: 109.0, origin: "Mixed origins", season: "Contents change with the season",
+  { slug: "exotic-fruit-gift-basket-large", name: "Exotic fruit gift basket — large", cat: "fruit-boxes", img: "basket", photoPending: true, pack: "20–30 fruits in a large basket", price: 109.0, origin: "Mixed origins", season: "Contents change with the season",
     blurb: "A generous showpiece basket for birthdays, thank-yous and the holidays.",
     taste: "A wide mix of seasonal exotic and everyday fruit.",
     eat: "Add your gift message at checkout. Our fruit guides (on this site) explain how to open every fruit.",
     keep: "Eat the softest fruit first." },
-  { slug: "deluxe-exotic-collection", name: "Deluxe exotic collection", cat: "fruit-boxes", img: "market", pack: "25+ varieties", price: 299.0, origin: "Mixed origins", season: "Contents change with the season", badge: "Gift",
+  { slug: "deluxe-exotic-collection", name: "Deluxe exotic collection", cat: "fruit-boxes", img: "market", photoPending: true, pack: "25+ varieties", price: 299.0, origin: "Mixed origins", season: "Contents change with the season", badge: "Gift",
     blurb: "Our most generous box: 25 or more varieties, including premium fruit.",
     taste: "A wide seasonal selection, including higher-priced fruits such as durian or jackfruit when available.",
     eat: "Add your gift message at checkout. Our fruit guides (on this site) explain how to open every fruit.",

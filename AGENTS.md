@@ -6,13 +6,14 @@
 - "Price on request" items: leave `price` out of a `PRODUCTS` entry. The item then shows "Price on request" with a price-request form, is never in the cart or `/api/order`, and gets no Product JSON-LD. Never invent a price. `npm test` covers this. Illustrations for fruit without a free photo live in `public/img/art/*.svg` (img: "art/<name>.svg").
 - Business rules (client's decisions): consumer + wholesale; US (lower 48 + DC, no AK/HI, no P.O. boxes) and Canada (full service, consumer and trade). Payment is manual only (Zelle, Chime, Apple Pay, Cash App, bank transfer) — no card checkout. Consumer shipping is **quoted by email after the order** — never publish a shipping fee or delivery-time promise. Wholesale minimum **$1,000**; wholesale prices are "from" prices, confirmed by quote.
 - Images: `public/img/*.webp` are Pexels photos (free licence) plus the client's own hero photo (`hero.webp`). Only add free-licence or client photos — never copy images from other shops (e.g. myexoticfruit.com, the design reference).
+- Google Merchant Center: feed at `/merchant-feed.xml` (`merchantFeed()` in `src/index.ts`) = priced products without `photoPending`. Set `photoPending: true` on an item whose photo doesn't show exactly that item; remove it when a real photo is added. Shipping is left out on purpose (rates aren't published). Refund rules: `/returns` (`RETURNS` in `src/content.ts`) must match `TERMS`. Don't use sales claims such as "best seller" without order data.
 - Scroll animations: `public/motion.js` + the motion block at the end of `public/styles.css` (data-story/data-chap/data-fly/data-split/data-stagger/data-reveal).
 - Run `npm run check` before committing. Bump `?v=` on styles.css/app.js in `src/html.ts` after changing them.
 
 ## SEO (automated tasks run on this repo)
 - Deploys from `main` (Cloudflare Workers Builds: push = deploy).
 - Guides: `src/guides.ts` (format notes at top). Served at `/guides/<slug>`. Append to `GUIDES` with `published: "YYYY-MM-DD"`, unique slug, title ≤ 65 chars, description 110–160 chars, `img` = an existing file in public/img.
-- Real internal URLs: `/`, `/shop`, `/shop/exotic-fruit`, `/shop/everyday-fruit`, `/shop/fruit-boxes`, `/fruit/<slug>` (PRODUCTS), `/wholesale`, `/how-to-order`, `/shipping`, `/canada`, `/faq`, `/about`, `/contact`, `/guides`, `/guides/<slug>`.
+- Real internal URLs: `/`, `/shop`, `/shop/exotic-fruit`, `/shop/everyday-fruit`, `/shop/fruit-boxes`, `/fruit/<slug>` (PRODUCTS), `/wholesale`, `/how-to-order`, `/shipping`, `/returns`, `/canada`, `/faq`, `/about`, `/contact`, `/guides`, `/guides/<slug>`.
 - Sitemap `/sitemap.xml` is built in `src/index.ts`; static pages use `CONTENT_UPDATED` — bump it only when those pages really change. Guides use their own dates. /cart, /thanks, /terms, /privacy are noindex on purpose.
 - Schema: GroceryStore (site-wide), WebSite, ItemList on listings, Product + Offer on /fruit pages, FAQPage on /faq and /wholesale, Article on guides, BreadcrumbList.
 - Log every SEO change in `seo/log.md`. IndexNow key: `49adc5740592dd40e3f2b626bf9da8cd` (file in `public/`).

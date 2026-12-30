@@ -1,4 +1,4 @@
-import { CASE_BY, CATS, PRODUCTS, orderable } from "./catalog";
+import { CASE_BY, CATS, PRODUCTS, hasPrice, img, orderable } from "./catalog";
 import { GUIDES } from "./guides";
 import { CITIES, COUNTRIES, LOCATIONS_UPDATED, REGIONS } from "./locations";
 import { esc, layout, setVerify, type Page } from "./html";
@@ -44,8 +44,10 @@ export default {
       if (path === "/api/contact") return contactMsg(req, env);
       return json({ ok: false }, 405);
     }
-    if (path === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /cart\nDisallow: /thanks\nSitemap: ${SITE.url}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
+    if (path === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /cart\nDisallow: /thanks\n\n# Google's store crawler checks prices and checkout for Merchant Center\nUser-agent: Storebot-Google\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE.url}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
     if (path === "/sitemap.xml") return sitemap();
+    if (path === "/merchant-feed.xml") return new Response(merchantFeed(), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+    if (RETURNS_ALIAS.has(path)) return Response.redirect(new URL("/returns", url).toString(), 301);
     if (/\.[a-z0-9]+$/i.test(path)) return env.ASSETS.fetch(req);
 
     const curQ = url.searchParams.get("cur");
@@ -74,6 +76,7 @@ function route(cur: Cur, path: string, url: URL) {
     case "/faq": return P.faq();
     case "/about": return P.about();
     case "/contact": return P.contact();
+    case "/returns": return P.returns();
     case "/terms": return P.terms();
     case "/privacy": return P.privacy();
     case "/guides": return P.guides();
@@ -88,10 +91,29 @@ function route(cur: Cur, path: string, url: URL) {
   return null;
 }
 
+const RETURNS_ALIAS = new Set(["/refund-policy", "/return-policy", "/returns-policy", "/refunds", "/refund"]);
+
+// ---------- Google Merchant Center product feed ----------
+/** Priced products whose photo shows the item. No shipping here: rates are not published (client rule), so they must be set in Merchant Center once the client decides on them. */
+export const feedProducts = () => PRODUCTS.filter(hasPrice).filter((p) => !p.photoPending);
+export function merchantFeed() {
+  const items = feedProducts().map((p) => {
+    const f: [string, string][] = [
+      ["g:id", p.slug], ["g:title", `${p.name} — ${p.pack}`], ["g:description", `${p.blurb} ${p.taste} Pack size: ${p.pack}. Origin: ${p.origin}. Packed cold in ${PROMISES.shipsFrom}.`],
+      ["g:link", `${SITE.url}/fruit/${p.slug}`], ["g:image_link", SITE.url + img(p.img)], ...(p.img2 ? [["g:additional_image_link", SITE.url + img(p.img2)] as [string, string]] : []),
+      ["g:availability", "in_stock"], ["g:price", `${p.price.toFixed(2)} USD`], ["g:condition", "new"], ["g:identifier_exists", "no"],
+      ["g:google_product_category", "5795"], // Fresh & Frozen Fruits
+      ["g:product_type", CATS.find((c) => c.slug === p.cat)!.name], ["g:ships_from_country", "US"],
+    ];
+    return `<item>${f.map(([k, x]) => `<${k}>${esc(x)}</${k}>`).join("")}</item>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>${SITE.name}</title><link>${SITE.url}</link><description>Fresh and exotic fruit from ${SITE.company}</description>${items.join("")}</channel></rss>`;
+}
+
 // ---------- sitemap ----------
 const CONTENT_UPDATED = "2026-12-15";
 /** Pages changed after CONTENT_UPDATED (own lastmod). */
-const PAGE_UPDATED: Record<string, string> = { "/": "2026-12-28", "/shop": "2026-12-28", "/wholesale": "2026-12-28" };
+const PAGE_UPDATED: Record<string, string> = { "/": "2026-12-30", "/shop": "2026-12-28", "/wholesale": "2026-12-28", "/shipping": "2026-12-30", "/faq": "2026-12-30", "/returns": "2026-12-30" };
 /** 2026-12-28: state/province/city pages got fruit facts, boxes/wholesale/service notes and guide links;
  *  product pages got "More guides"; guides got related (shared-fruit) guide cards. */
 const LINKS_UPDATED = "2026-12-28";
@@ -103,9 +125,9 @@ const guideChanged = (slug: string) => {
 };
 function sitemap() {
   const pages: [string, string][] = [
-    ...["/", "/shop", "/wholesale", "/how-to-order", "/shipping", "/canada", "/faq", "/about", "/contact"].map((p) => [p, PAGE_UPDATED[p] ?? CONTENT_UPDATED] as [string, string]),
+    ...["/", "/shop", "/wholesale", "/how-to-order", "/shipping", "/returns", "/canada", "/faq", "/about", "/contact"].map((p) => [p, PAGE_UPDATED[p] ?? CONTENT_UPDATED] as [string, string]),
     ...CATS.map((c) => [`/shop/${c.slug}`, CONTENT_UPDATED] as [string, string]),
-    ...PRODUCTS.map((p) => [`/fruit/${p.slug}`, P.productGuides(p.slug).length ? LINKS_UPDATED : CONTENT_UPDATED] as [string, string]),
+    ...PRODUCTS.map((p) => [`/fruit/${p.slug}`, hasPrice(p) ? "2026-12-30" : P.productGuides(p.slug).length ? LINKS_UPDATED : CONTENT_UPDATED] as [string, string]),
     ["/guides", GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)!],
     ...GUIDES.map((g) => [`/guides/${g.slug}`, guideChanged(g.slug) ? maxDate(g.updated ?? g.published, LINKS_UPDATED) : g.updated ?? g.published] as [string, string]),
     ["/exotic-fruit-delivery", LOCATIONS_UPDATED],
