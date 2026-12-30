@@ -168,3 +168,6 @@ Every SEO change goes here (newest first): date, what changed, why.
 - Removed sales claims with no order data behind them ("Best sellers this week", "Best seller", "Popular", "most popular box").
 - Checkout: button is "Place order", refund policy linked, gift message field now stays hidden until "This is a gift" is ticked.
 - Checks: `npm run check`, `npm test` 5/5, every sitemap URL 200 locally, test order completed in a browser locally.
+
+## 2026-12-30 — Free US shipping (client decision)
+- Shop orders to the lower 48 + DC ship free. Every page, the cart, order emails and the product feed now say so; US checkout shows a real total. Canada is still quoted by email, wholesale freight is still quoted.

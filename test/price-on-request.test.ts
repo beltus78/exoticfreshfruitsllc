@@ -64,8 +64,10 @@ test("merchant feed: priced products with a matching photo only, same price as t
   assert.equal(items.length, feedProducts().length);
   assert.ok(items.length >= 21);
   for (const p of onRequest) assert.ok(!xml.includes(`/fruit/${p.slug}<`), `${p.slug} must not be in the feed`);
-  assert.doesNotMatch(xml, /g:shipping>|\/img\/(market|basket)\.webp|\.svg|undefined|NaN/);
+  assert.doesNotMatch(xml, /\/img\/(market|basket)\.webp|\.svg|undefined|NaN/);
   feedProducts().forEach((p, i) => {
+    assert.equal(items[i]!.split("<g:price>0.00 USD</g:price>").length - 1, 49); // free shipping: lower 48 + DC
+    assert.doesNotMatch(items[i]!, /<g:region>(AK|HI)</);
     assert.ok(items[i]!.includes(`<g:price>${p.price.toFixed(2)} USD</g:price>`));
     const ld = product("CAD", p.slug)!.jsonLd!.find((j) => (j as { "@type": string })["@type"] === "Product") as { offers: { price: string; hasMerchantReturnPolicy: { merchantReturnLink: string } } };
     assert.equal(ld.offers.price, p.price.toFixed(2));

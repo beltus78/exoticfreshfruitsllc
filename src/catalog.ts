@@ -20,7 +20,7 @@ export const CATS: Cat[] = [
     intro: "Mixed tropical boxes and hand-packed gift baskets. Add a gift message at checkout and send fruit to someone you love.",
     more: `
 ## Send fruit online as a gift
-Ordering a fruit box online works the same way as ordering fruit for yourself: pick a box or basket, enter the recipient's address at checkout (anywhere in the lower 48 US states, Washington DC or Canada) and add your gift message. We pack it cold in Ohio and email you the final total, including shipping, before anything is charged — see [how ordering works](/how-to-order).
+Ordering a fruit box online works the same way as ordering fruit for yourself: pick a box or basket, enter the recipient's address at checkout (anywhere in the lower 48 US states, Washington DC or Canada) and add your gift message. Shipping is free within the lower 48 states and DC, and shipping to Canada is quoted by email before you pay. We pack it cold in Ohio — see [how ordering works](/how-to-order).
 
 ## Which fruit box should I choose?
 - **[Tropical discovery box — small](/fruit/tropical-discovery-box-small):** a first taste of exotic fruit for one or two people.
