@@ -1,7 +1,7 @@
 // Delivery-area pages — served at /exotic-fruit-delivery, /exotic-fruit-delivery/<country>,
 // /exotic-fruit-delivery/<region> and /exotic-fruit-delivery/<region>/<city>.
 // RULES (same as guides): every region/city body must be unique, useful local content — never a
-// find-and-replace copy of another page. No shipping fees, delivery times, health claims, invented
+// find-and-replace copy of another page. No shipping fees (US shop orders ship free), delivery times, health claims, invented
 // statistics, invented company facts or prices in text. Description 110–160 chars. American English.
 // Region bodies live in src/locations/*.ts; add a city page only when it has real local substance.
 import { CA_REGIONS } from "./locations/canada";
@@ -36,7 +36,7 @@ Most supermarkets carry a handful of tropical fruit — bananas, pineapple, the 
 - P.O. boxes, freight forwarders and parcel lockers — fresh fruit needs a street address where someone can bring the box inside.
 
 ## Shipping cost and timing
-Shipping is quoted by email after you order, because cold shipping depends on your distance from Ohio and the size of your box. Your emailed total shows everything before you pay. See [how to order and pay](/how-to-order).
+Shipping is free on shop orders to all of the lower 48 states and Washington DC. The total at checkout is what you pay, and we email the payment details after you order. See [how to order and pay](/how-to-order).
 
 ## Wholesale anywhere in the US
 Stores, restaurants, juice bars and caterers can buy by the case or pallet, delivered by refrigerated freight. The minimum order is $1,000 — see [wholesale](/wholesale).`,

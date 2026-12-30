@@ -127,12 +127,12 @@
       var form = $("[data-checkout]");
       if (!keys.length) { cartEl.innerHTML = '<h2 class="h3" style="margin-top:0">Your cart is empty</h2><p>Find something juicy in the shop.</p><p><a class="btn btn-mango" href="/shop">Shop fruit</a></p>'; form.hidden = true; return; }
       form.hidden = false;
-      var total = 0;
+      var total = 0, toCA = $("[data-country]", form).value === "CA";
       cartEl.innerHTML = '<h2 class="h3" style="margin-top:0">Your order</h2>' + keys.map(function (s) {
         var p = D.catalog[s], q = o[s]; total += p.p * q;
         return '<div class="cart-row"><img src="' + escH(p.i) + '" alt=""><div><h3>' + escH(p.n) + "</h3><p>" + escH(p.k) + " · " + usd(p.p) + ' each</p><label class="qty"><span class="sr">Quantity</span><button type="button" data-q="-1" aria-label="Less">−</button><input type="number" min="0" max="50" value="' + q + '" data-cq="' + escH(s) + '"><button type="button" data-q="1" aria-label="More">+</button></label><button type="button" class="rm" data-rm="' + escH(s) + '">Remove</button></div><b>' + usd(p.p * q) + "</b></div>";
-      }).join("") + '<p class="cart-tot"><span>Cold shipping</span><span>quoted by email</span></p><p class="cart-tot big"><span>Fruit subtotal</span><span>' + usd(total) + "</span></p>" +
-        (window.__CUR === "CAD" ? '<p class="note">Prices are in US dollars.</p>' : "") + '<p class="note">We email your final total with shipping and payment details. Nothing is charged before you accept it.</p>';
+      }).join("") + '<p class="cart-tot"><span>Cold shipping</span><span>' + (toCA ? "quoted by email" : "Free") + '</span></p><p class="cart-tot big"><span>' + (toCA ? "Fruit subtotal" : "Total (USD)") + "</span><span>" + usd(total) + "</span></p>" +
+        (window.__CUR === "CAD" ? '<p class="note">Prices are in US dollars.</p>' : "") + '<p class="note">' + (toCA ? "We email your final total with shipping to Canada and the payment details. Nothing is charged before you accept it." : "Free shipping to the lower 48 states and DC. We email the payment details after you place your order.") + "</p>";
     };
     cartEl.addEventListener("input", function (e) { var i = e.target.closest("[data-cq]"); if (!i) return; var o = read(), q = Math.floor(+i.value) || 0; if (q > 0) o[i.getAttribute("data-cq")] = Math.min(50, q); else delete o[i.getAttribute("data-cq")]; write(o); render(); });
     cartEl.addEventListener("click", function (e) { var r = e.target.closest("[data-rm]"); if (r) { var o = read(); delete o[r.getAttribute("data-rm")]; write(o); render(); } });
@@ -145,15 +145,15 @@
       $("[data-region-label]", form).textContent = ca ? "Province" : "State";
       $("[data-postal-label]", form).textContent = ca ? "Postal code" : "ZIP code";
     };
-    ctry.addEventListener("change", setRegions);
-    if (window.__CUR === "CAD") { ctry.value = "CA"; setRegions(); }
+    ctry.addEventListener("change", function () { setRegions(); render(); });
+    if (window.__CUR === "CAD") { ctry.value = "CA"; setRegions(); render(); }
     $("[data-gift]", form).addEventListener("change", function (e) { $("[data-giftmsg]", form).hidden = !e.target.checked; });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (invalid(form)) return;
       var d = formData(form); d.items = read();
       if (!d.gift) d.giftMessage = "";
-      post(form, "/api/order", d, function (j) { write({}); location.href = "/thanks?n=" + encodeURIComponent(j.orderNumber); });
+      post(form, "/api/order", d, function (j) { write({}); location.href = "/thanks?" + (j.country === "CA" ? "k=ca&" : "") + "n=" + encodeURIComponent(j.orderNumber); });
     });
   }
 

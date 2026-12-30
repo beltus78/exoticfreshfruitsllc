@@ -80,7 +80,7 @@ ${VERIFY.google ? `<meta name="google-site-verification" content="${esc(VERIFY.g
 ${[storeLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("")}
 </head><body${mcta ? ' class="has-mcta"' : ""}>
 <a class="skip" href="#main">Skip to content</a>
-<div class="util"><div class="wrap util-in"><span>Packed cold in Ohio · Delivered across the US &amp; Canada · Wholesale from $1,000</span>
+<div class="util"><div class="wrap util-in"><span>Free shipping in the lower 48 states &amp; DC · Delivery to Canada · Wholesale from $1,000</span>
 <a class="cur" href="?cur=${other}" rel="nofollow" title="Show prices in ${other}"><b>${pg.cur}</b><span> / ${other}</span></a></div></div>
 <header class="hd"><div class="wrap hd-in">
 <a href="/" class="hd-logo" aria-label="${SITE.name} — home">${LOGO}</a>
@@ -98,10 +98,10 @@ ${mcta ? `<nav class="mcta" aria-label="Quick actions">${mcta}</nav>` : ""}
 <div><h4>Help</h4><a href="/how-to-order">How to order &amp; pay</a><a href="/shipping">Delivery US &amp; Canada</a><a href="/returns">Refunds &amp; returns</a><a href="/canada">Ordering from Canada</a><a href="/exotic-fruit-delivery">Delivery areas</a><a href="/faq">FAQ</a><a href="/guides">Fruit guides</a></div>
 <div><h4>Company</h4><a href="/about">About us</a><a href="/contact">Contact</a><a href="/terms">Terms of sale</a><a href="/privacy">Privacy</a></div>
 </div>
-<p class="small ft-pay">We accept: ${PAY.map((m) => PAY_LABEL[m]).join(" · ")}. Payment details are sent by email with your order total.</p>
+<p class="small ft-pay">We accept: ${PAY.map((m) => PAY_LABEL[m]).join(" · ")}. Payment details are sent by email after you order.</p>
 <p class="small ft-copy">© ${new Date().getUTCFullYear()} ${esc(SITE.company)} · ${esc(addressLine())}. All rights reserved.</p></div></footer>
 ${wa ? `<a class="wa" href="https://wa.me/${wa.replace(/\D/g, "")}" aria-label="Chat on WhatsApp">WA</a>` : ""}
 <script>window.__CUR=${JSON.stringify(pg.cur)};${pg.scriptData ? `window.__D=${JSON.stringify(pg.scriptData).replace(/</g, "\\u003c")};` : ""}</script>
-<script src="/app.js?v=5" defer></script><script src="/motion.js?v=1" defer></script>
+<script src="/app.js?v=6" defer></script><script src="/motion.js?v=1" defer></script>
 </body></html>`;
 }
