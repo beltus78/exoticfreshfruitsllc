@@ -20,7 +20,7 @@ const listLd = (name: string, items: Product[]) => ({
 export const catalogData = () => Object.fromEntries(PRODUCTS.filter(hasPrice).map((p) => [p.slug, { n: p.name, k: p.pack, p: p.price, i: img(p.img) }]));
 const steps = `<ol class="steps" data-stagger>
 <li><b>1</b><h3>Pick your fruit</h3><p>Add fruit, boxes or gift baskets to your cart and place your order — no payment yet.</p></li>
-<li><b>2</b><h3>Get your total</h3><p>Within ${PROMISES.replyHours} we email your final total with shipping and the payment details.</p></li>
+<li><b>2</b><h3>Get payment details</h3><p>US shipping is free, so your checkout total is final. We email how to pay within ${PROMISES.replyHours}. For Canada, we email your total with shipping first.</p></li>
 <li><b>3</b><h3>Pay &amp; we ship</h3><p>Pay by Zelle, Chime, Apple Pay, Cash App or bank transfer. Your box is packed cold and shipped.</p></li></ol>`;
 
 // ---------------- home ----------------
@@ -51,8 +51,8 @@ ${flies.map(([i, im, name, pos]) => `<div class="fly-pos" style="${pos}"><a clas
 <div class="marquee" aria-hidden="true"><div class="marquee-in">${Array(2).fill(["Mangosteen", "Rambutan", "Lychee", "Dragon fruit", "Passion fruit", "Soursop", "Durian", "Jackfruit", "Longan", "Guava", "Papaya", "Star fruit"].map((n) => `<span>${n}</span>`).join("")).join("")}</div></div>
 
 <section class="sec sec-cream"><div class="wrap split">
-<div data-reveal="left"><p class="kicker">How ordering works</p><h2 class="h2" data-split>Order now, pay when you see the total</h2>
-<p class="lead">Fresh fruit shipping depends on where you live and how much you order, so we never guess. You place your order, we email the exact total, and you pay only when you're happy with it.</p>
+<div data-reveal="left"><p class="kicker">How ordering works</p><h2 class="h2" data-split>Free US shipping, no surprises</h2>
+<p class="lead">Shop orders ship free to the lower 48 states and Washington DC, so the total at checkout is what you pay. For Canada, we work out shipping for your address and email the total before you pay.</p>
 <p><a class="btn btn-green" href="/how-to-order">How to order &amp; pay</a></p></div>
 <div data-reveal="right">${steps}</div>
 </div></section>
@@ -94,7 +94,7 @@ const shopBody = (cur: Cur, items: Product[], active: string, h1: string, intro:
 <form class="filters" data-filters onsubmit="return false"><label><span class="sr">Search</span><input type="search" name="q" placeholder="Search fruit…"></label>
 <label><span class="sr">Sort</span><select name="sort"><option value="">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label><output data-count-out></output></form>
 <div class="grid" data-list>${items.map((p, i) => card(p, cur, i < 4)).join("")}</div><p data-empty hidden class="lead">No fruit matches that search.</p>
-<p class="note">Prices in US dollars${cur === "CAD" ? ` (CAD shown at about ${CAD_RATE} for reference)` : ""}. Shipping is quoted by email after you order — <a href="/how-to-order">how it works</a>.</p>
+<p class="note">Prices in US dollars${cur === "CAD" ? ` (CAD shown at about ${CAD_RATE} for reference)` : ""}. Free shipping to the lower 48 states and DC. Shipping to Canada is quoted by email — <a href="/how-to-order">how it works</a>.</p>
 </div></section>${more ? `<section class="sec tight"><div class="wrap narrow prose">${md(more)}</div></section>` : ""}${faq.length ? `<section class="sec sec-cream"><div class="wrap narrow"><h2 class="h2">Questions</h2>${faqHtml(faq)}</div></section>` : ""}`;
 
 export function shop(cur: Cur): P {
@@ -154,7 +154,7 @@ Restaurants, juice bars and stores can ask about ${p.name.toLowerCase()} and oth
 Order ${box ? "this box" : p.name.toLowerCase()} (${p.pack}) here for delivery to homes in the lower 48 US states, Washington DC and across Canada (no Alaska, Hawaii or P.O. boxes). ${box ? "Contents change with the season" : `Origin: ${p.origin}. Season: ${p.season.charAt(0).toLowerCase() + p.season.slice(1)}`}. Every order is packed in an insulated box with cold packs at our warehouse in ${PROMISES.shipsFrom}.${box ? " Sending it as a gift? Tick \"This is a gift\" at checkout and add your message." : ""}
 
 ${GIFT_BOXES.has(p.slug) ? `## Sending it as a gift
-1. Add it to your cart and enter the **recipient's name and street address** under delivery details. Use **your own email**, so the total and payment details come to you and not to them.
+1. Add it to your cart and enter the **recipient's name and street address** under delivery details. Use **your own email**, so the payment details come to you and not to them.
 2. Tick **"This is a gift"** and write your message (up to 400 characters).
 3. Aiming for a date? Write it in the order notes. Our reply tells you when we can ship, so you can decide before you pay.
 4. Pay from the emailed instructions. We then pack the gift cold and email you the tracking number.
@@ -165,7 +165,8 @@ Let the recipient know a perishable box is coming so someone can bring it inside
 
 ` : ""}## How ordering works
 - Add it to your cart and place your order — nothing is charged yet.
-- Within ${PROMISES.replyHours} we email your final total, including shipping, with payment instructions (${PAY.map((m) => m === "bank" ? "bank transfer" : PAY_LABEL[m]).join(", ").replace(/, ([^,]+)$/, " or $1")}).
+- Shipping is free to the lower 48 states and Washington DC. For Canada, we email your total with shipping before you pay.
+- Within ${PROMISES.replyHours} we email the payment details (${PAY.map((m) => m === "bank" ? "bank transfer" : PAY_LABEL[m]).join(", ").replace(/, ([^,]+)$/, " or $1")}).
 - Once your payment arrives, we pack and ship. Read [how to order and pay](/how-to-order) or the [delivery details](/shipping)${box ? "" : `, and Canadian customers can read [ordering from Canada](/canada)`}.
 ${g ? `
 New to ${box ? "exotic fruit gifts" : p.name.toLowerCase()}? Read our guide: [${g.title}](/guides/${g.slug}).
@@ -215,7 +216,7 @@ export function product(cur: Cur, slug: string): P | null {
       // Loose fruit has no brand; our own boxes and baskets do.
       ...(p.cat === "fruit-boxes" ? { brand: { "@type": "Brand", name: SITE.name } } : {}),
       offers: { "@type": "Offer", url: `${SITE.url}/fruit/${p.slug}`, priceCurrency: "USD", price: p.price.toFixed(2), availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@id": `${SITE.url}/#store` },
-        // No shippingDetails: shipping is quoted per order and must not be published.
+        // No shippingDetails: Google requires deliveryTime in it, and delivery times must not be published. The feed carries the free US shipping.
         hasMerchantReturnPolicy: RETURN_LD },
     }, crumbLd(crumbItems)],
     body: `
@@ -227,7 +228,7 @@ ${priced ? `<p class="pdp-price"><b>${money(p.price)}</b> <span>USD · ${esc(p.p
 <div class="pdp-buy"><label class="qty"><span class="sr">Quantity</span><button type="button" data-q="-1" aria-label="Less">−</button><input type="number" min="1" max="20" value="1" data-qty inputmode="numeric"><button type="button" data-q="1" aria-label="More">+</button></label>
 <button class="btn btn-mango" type="button" data-add="${p.slug}" data-withqty>Add to cart</button></div>` : `<p class="pdp-price pdp-por"><b>Price on request</b> <span>${esc(p.pack)}</span></p>
 <div class="pdp-buy"><a class="btn btn-mango" href="#quote">Request a price</a><a class="btn btn-line" href="/wholesale">Wholesale quote</a></div>`}
-<ul class="facts"><li><b>Origin</b>${esc(p.origin)}</li><li><b>Season</b>${esc(p.season)}</li>${priced ? "<li><b>Availability</b>Available to order online</li>" : "<li><b>Availability</b>Sourced to order — ask for availability</li>"}<li><b>Ships from</b>${esc(PROMISES.shipsFrom)}, packed cold</li><li><b>Delivery</b>Lower 48 US states &amp; Canada · shipping quoted after you order</li><li><b>Returns</b><span>Damaged or missing fruit replaced or refunded · <a href="/returns">refund policy</a></span></li></ul>
+<ul class="facts"><li><b>Origin</b>${esc(p.origin)}</li><li><b>Season</b>${esc(p.season)}</li>${priced ? "<li><b>Availability</b>Available to order online</li>" : "<li><b>Availability</b>Sourced to order — ask for availability</li>"}<li><b>Ships from</b>${esc(PROMISES.shipsFrom)}, packed cold</li><li><b>Delivery</b>${priced ? "<span><strong>Free shipping</strong> to the lower 48 US states &amp; DC · Canada quoted by email</span>" : "Lower 48 US states, DC &amp; Canada"}</li><li><b>Returns</b><span>Damaged or missing fruit replaced or refunded · <a href="/returns">refund policy</a></span></li></ul>
 <div class="pdp-acc"><details open><summary>What it tastes like</summary><p>${esc(p.taste)}</p></details><details><summary>How to eat it</summary><p>${esc(p.eat)}</p></details><details><summary>Ripeness &amp; storage</summary><p>${esc(p.keep)}</p></details></div>
 <p class="note">Buying for a store or restaurant? <a href="/wholesale">Get wholesale case prices</a>.</p></div>
 </div></section>
@@ -242,7 +243,7 @@ export function cart(): P {
   const opt = (list: string[]) => list.map((s) => `<option>${s}</option>`).join("");
   return {
     path: "/cart", title: "Your cart", description: "Your cart at Exotic Fresh Fruits.", noindex: true, scriptData: { catalog: catalogData(), us: US_STATES, ca: CA_PROV },
-    body: `<section class="page-h slim"><div class="wrap"><h1 class="h1">Your cart</h1><p class="lead">Place your order now — we email your final total with shipping and payment details within ${PROMISES.replyHours}. Nothing is charged until you accept it.</p></div></section>
+    body: `<section class="page-h slim"><div class="wrap"><h1 class="h1">Your cart</h1><p class="lead">Free shipping to the lower 48 US states and DC. Place your order and we email the payment details within ${PROMISES.replyHours}. For Canada, we email your total with shipping before you pay.</p></div></section>
 <section class="sec tight"><div class="wrap checkout">
 <div class="cart" data-cart></div>
 <form class="form" data-checkout hidden novalidate>
@@ -269,7 +270,7 @@ export function thanks(n: string, kind: string): P {
     path: "/thanks", title: "Thank you", description: "Thank you for your order.", noindex: true,
     body: `<section class="page-h"><div class="wrap narrow center"><p class="kicker">${ws ? "Quote request received" : "Order received"}</p><h1 class="h1">Thank you!</h1>
 ${n ? `<p class="lead">Your ${ws ? "request" : "order"} number is <b>${esc(n)}</b>.</p>` : ""}
-<p class="lead">${ws ? `We'll reply with prices, availability and a delivery date within ${PROMISES.replyHours}.` : `We'll email your final total — fruit plus shipping — and the payment details within ${PROMISES.replyHours}. Your fruit is packed and shipped once payment arrives.`}</p>
+<p class="lead">${ws ? `We'll reply with prices, availability and a delivery date within ${PROMISES.replyHours}.` : `We'll email the payment details within ${PROMISES.replyHours}${kind === "ca" ? ", with your final total including shipping to Canada" : ". US shipping is free, so your total is the one you saw at checkout"}. Your fruit is packed and shipped once payment arrives.`}</p>
 <p>A copy has been sent to your email. Didn't get it? Check your spam folder or write to <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
 <p><a class="btn btn-green" href="/shop">Back to the shop</a></p></div></section>`,
   };
@@ -406,10 +407,12 @@ const info = (path: string, title: string, description: string, h1: string, body
   body: `<section class="page-h"><div class="wrap narrow">${crumbs([[path, h1]])}<h1 class="h1">${esc(h1)}</h1></div></section><section class="sec tight"><div class="wrap narrow prose">${body}</div></section>`,
 });
 
-export const howToOrder = () => info("/how-to-order", "How to Order & Pay", "How ordering works at Exotic Fresh Fruits: place your order, get your total with shipping by email, then pay by Zelle, Chime, Apple Pay, Cash App or bank transfer.", "How to order & pay",
+export const howToOrder = () => info("/how-to-order", "How to Order & Pay", "How ordering works at Exotic Fresh Fruits: free US shipping, place your order, get the payment details by email, then pay by Zelle, Chime, Apple Pay, Cash App or bank transfer.", "How to order & pay",
   `${steps}${md(`
-## Why do you quote shipping after the order?
-Cold shipping costs depend on the distance from ${PROMISES.shipsFrom}, the size of the box and the delivery speed your fruit needs. Instead of charging a flat fee that's too high for most people, we work out the real cost and send it to you. Nothing is charged before you agree.
+## What does shipping cost?
+- **United States:** free on shop orders to the lower 48 states and Washington DC. The total at checkout is what you pay.
+- **Canada:** quoted by email after you order, because the cost depends on your address and the size of the box. You pay nothing until you accept the total.
+- **Wholesale:** freight is part of your written quote.
 
 ## Payment methods
 ${PAY.map((m) => `- ${PAY_LABEL[m]}`).join("\n")}
@@ -435,7 +438,9 @@ Find your state or province in our [delivery areas](/exotic-fruit-delivery) for 
 Orders are packed at our warehouse in ${PROMISES.shipsFrom} in insulated boxes with cold packs and ${PROMISES.shipping}. Delicate fruit such as berries, lychee and mangosteen is packed to arrive ready to eat; firmer fruit such as papaya, soursop and mangoes may arrive slightly underripe so it survives the trip and finishes ripening at home.
 
 ## What shipping costs
-Shipping is quoted by email after you place your order, based on your address and the size of your order. You see the full total before you pay.
+- **United States:** free on shop orders to the lower 48 states and Washington DC.
+- **Canada:** quoted by email after you place your order, based on your address and the size of your order. You see the full total before you pay.
+- **Wholesale:** freight is part of your written quote.
 
 ## When it arrives
 After payment, we ship on the next available shipping day and email you the tracking number. Please bring your box inside and unpack it as soon as it arrives.
@@ -482,7 +487,7 @@ In our [online shop](/shop) you'll find [exotic and tropical fruit](/shop/exotic
 
 ## How we work
 - Prices are in US dollars; Canadian visitors also see an approximate price in Canadian dollars.
-- You place your order first. Within ${PROMISES.replyHours} we email your final total, including shipping, with payment instructions — nothing is charged before you agree. See [how to order and pay](/how-to-order).
+- You place your order first. Shipping is free within the lower 48 states and Washington DC. Within ${PROMISES.replyHours} we email the payment details, and for Canada your total with shipping. See [how to order and pay](/how-to-order).
 - We accept ${PAY.map((m) => m === "bank" ? "bank transfer" : PAY_LABEL[m]).join(", ").replace(/, ([^,]+)$/, " and $1")}.
 - Every order is packed in an insulated box with cold packs at our warehouse in ${PROMISES.shipsFrom}.
 
@@ -509,7 +514,7 @@ export function contact(): P {
 Wholesale buyers: the fastest way to get prices is the [wholesale quote form](/wholesale).
 
 ## Quick answers
-- **Placing an order:** [how to order and pay](/how-to-order) — we email your total, including shipping, within ${PROMISES.replyHours}.
+- **Placing an order:** [how to order and pay](/how-to-order) — US shipping is free, and we email the payment details within ${PROMISES.replyHours}.
 - **Delivery areas:** the lower 48 US states, Washington DC and Canada — see [delivery details](/shipping) and [ordering from Canada](/canada).
 - **Gifts:** browse [fruit boxes and gift baskets](/shop/fruit-boxes) and add your message at checkout.
 - **Everything else:** our [FAQ](/faq) covers payment, damaged fruit and wholesale minimums.`)}</div>
@@ -610,10 +615,11 @@ const regionFaq = (r: Region): [string, string][] => {
     [`Do you deliver exotic fruit to ${r.name}?`, ca
       ? `Yes. We deliver home and wholesale orders across ${r.name}, including ${top}. Your emailed quote covers shipping and the paperwork for bringing fresh fruit into Canada. See [ordering from Canada](/canada).`
       : `Yes. We deliver to street addresses across ${r.name}, including ${top}. We can't deliver to P.O. boxes or freight forwarders.`],
-    [`How much does delivery to ${r.name} cost?`, `Shipping is quoted by email after you place your order, based on your address and the size of your order. Within ${PROMISES.replyHours} we send your full total, and nothing is charged before you agree to it.`],
+    [`How much does delivery to ${r.name} cost?`, ca ? `Shipping is quoted by email after you place your order, based on your address and the size of your order. Within ${PROMISES.replyHours} we send your full total, and nothing is charged before you agree to it.`
+      : `Shipping to ${r.name} is free on shop orders, so the total at checkout is what you pay. Wholesale freight is quoted with your order.`],
     [`Can businesses in ${r.name} buy fruit wholesale?`, `Yes. Stores, restaurants, juice bars, caterers and offices in ${r.name} can order by the case or pallet. The minimum wholesale order is ${MIN}, and every order is confirmed by quote. See [wholesale](/wholesale).`],
     ...(ca ? [[`Do I pay in Canadian dollars?`, `Prices are charged in US dollars. Canadian visitors see an approximate Canadian-dollar price next to each item for reference, and your quote explains any customs fees or taxes.`] as [string, string]] : []),
-    [`How do I pay for my order?`, `After you order we email your total with payment details. We accept ${PAY.map((m) => m === "bank" ? "bank transfer" : PAY_LABEL[m]).join(", ").replace(/, ([^,]+)$/, " and $1")}. There's no card checkout on this site.`],
+    [`How do I pay for my order?`, `After you order we email the payment details. We accept ${PAY.map((m) => m === "bank" ? "bank transfer" : PAY_LABEL[m]).join(", ").replace(/, ([^,]+)$/, " and $1")}. There's no card checkout on this site.`],
   ];
 };
 const cityHref = (r: Region, c: string) => { const x = CITY_BY.get(`${r.slug}/${slugify(c)}`); return x ? `[${c}](${DA}/${r.slug}/${x.slug})` : c; };
@@ -639,7 +645,8 @@ ${CITIES.map((c) => `[${c.name}](${DA}/${c.region}/${c.slug})`).join(" · ")}
 
 ## How it works everywhere
 - Place your order online; nothing is charged yet.
-- Within ${PROMISES.replyHours} we email your final total, including shipping to your address.
+- Shipping is free to the lower 48 states and Washington DC. For Canada, we email your total with shipping before you pay.
+- Within ${PROMISES.replyHours} we email the payment details.
 - Pay by Zelle, Chime, Apple Pay, Cash App or bank transfer and we pack your box cold and ship it.
 
 Read [how to order and pay](/how-to-order), [delivery details](/shipping) or browse [all exotic fruit](/shop/exotic-fruit).`), { jsonLd: [{ "@context": "https://schema.org", "@type": "ItemList", name: "Delivery areas", itemListElement: REGIONS.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE.url}${DA}/${r.slug}`, name: r.name })) }] });
@@ -690,7 +697,7 @@ ${guideList(areaGuides(r.body, fruit))}
 
 ## How ordering works from ${r.name}
 - Add fruit, boxes or gift baskets to your cart and place the order — no payment yet.
-- Within ${PROMISES.replyHours} we email your final total, including shipping to your ${r.country === "US" ? "address" : "address in Canada"}.
+${r.country === "US" ? `- Shipping to ${r.name} is free on shop orders. Within ${PROMISES.replyHours} we email the payment details.` : `- Within ${PROMISES.replyHours} we email your final total, including shipping to your address in Canada.`}
 - Pay by Zelle, Chime, Apple Pay, Cash App or bank transfer. Your fruit is packed cold in ${PROMISES.shipsFrom} and shipped.
 ${r.country === "CA" ? `\nPrices are charged in US dollars with an approximate Canadian-dollar price shown for reference. Read [ordering from Canada](/canada) for import details.` : ""}
 
@@ -720,7 +727,7 @@ export function city(regionSlug: string, slug: string): P | null {
 <section class="sec tight"><div class="wrap narrow prose"><img class="g-hero" src="${img(c.img ?? r.img ?? "market")}" alt="${esc(imgAlt(c.img ?? r.img ?? "market"))}" width="800" height="600">${md(c.body)}
 ${gift ? md(`## A fruit gift idea for ${c.name}\n${gift}`) : ""}
 ${md(`## Ordering from ${c.name}
-Place your order online, and within ${PROMISES.replyHours} we email your total, including shipping to your ${c.name} address. Pay by Zelle, Chime, Apple Pay, Cash App or bank transfer, and we pack your fruit cold in ${PROMISES.shipsFrom}. Start with [exotic fruit](/shop/exotic-fruit), [fruit boxes and gift baskets](/shop/fruit-boxes) or [wholesale by the case](/wholesale).
+${r.country === "US" ? `Shipping to ${c.name} is free on shop orders. Place your order online and we email the payment details within ${PROMISES.replyHours}.` : `Place your order online, and within ${PROMISES.replyHours} we email your total, including shipping to your ${c.name} address.`} Pay by Zelle, Chime, Apple Pay, Cash App or bank transfer, and we pack your fruit cold in ${PROMISES.shipsFrom}. Start with [exotic fruit](/shop/exotic-fruit), [fruit boxes and gift baskets](/shop/fruit-boxes) or [wholesale by the case](/wholesale).
 
 ${cityFruit.length ? `## Season and origin of the fruit above
 ${fruitFacts(cityFruit, 5)}

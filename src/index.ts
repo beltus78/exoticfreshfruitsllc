@@ -94,9 +94,10 @@ function route(cur: Cur, path: string, url: URL) {
 const RETURNS_ALIAS = new Set(["/refund-policy", "/return-policy", "/returns-policy", "/refunds", "/refund"]);
 
 // ---------- Google Merchant Center product feed ----------
-/** Priced products whose photo shows the item. No shipping here: rates are not published (client rule), so they must be set in Merchant Center once the client decides on them. */
+/** Priced products whose photo shows the item. Shipping: free to each lower-48 state + DC. US only (client decision). */
 export const feedProducts = () => PRODUCTS.filter(hasPrice).filter((p) => !p.photoPending);
 export function merchantFeed() {
+  const shipping = US_STATES.map((s) => `<g:shipping><g:country>US</g:country><g:region>${s}</g:region><g:price>0.00 USD</g:price></g:shipping>`).join("");
   const items = feedProducts().map((p) => {
     const f: [string, string][] = [
       ["g:id", p.slug], ["g:title", `${p.name} — ${p.pack}`], ["g:description", `${p.blurb} ${p.taste} Pack size: ${p.pack}. Origin: ${p.origin}. Packed cold in ${PROMISES.shipsFrom}.`],
@@ -105,15 +106,15 @@ export function merchantFeed() {
       ["g:google_product_category", "5795"], // Fresh & Frozen Fruits
       ["g:product_type", CATS.find((c) => c.slug === p.cat)!.name], ["g:ships_from_country", "US"],
     ];
-    return `<item>${f.map(([k, x]) => `<${k}>${esc(x)}</${k}>`).join("")}</item>`;
+    return `<item>${f.map(([k, x]) => `<${k}>${esc(x)}</${k}>`).join("")}${shipping}</item>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>${SITE.name}</title><link>${SITE.url}</link><description>Fresh and exotic fruit from ${SITE.company}</description>${items.join("")}</channel></rss>`;
 }
 
 // ---------- sitemap ----------
-const CONTENT_UPDATED = "2026-12-15";
+const CONTENT_UPDATED = "2026-12-30";
 /** Pages changed after CONTENT_UPDATED (own lastmod). */
-const PAGE_UPDATED: Record<string, string> = { "/": "2026-12-30", "/shop": "2026-12-30", "/wholesale": "2026-12-30", "/shop/exotic-fruit": "2026-12-30", "/shop/fruit-boxes": "2026-12-30", "/shop/frozen-fruit": "2026-12-30", "/shipping": "2026-12-30", "/faq": "2026-12-30", "/returns": "2026-12-30" };
+const PAGE_UPDATED: Record<string, string> = { "/": "2026-12-30", "/shop": "2026-12-30", "/wholesale": "2026-12-30" };
 /** 2026-12-28: state/province/city pages got fruit facts, boxes/wholesale/service notes and guide links;
  *  product pages got "More guides"; guides got related (shared-fruit) guide cards. */
 const LINKS_UPDATED = "2026-12-28";
@@ -128,13 +129,13 @@ const guideChanged = (slug: string) => {
 function sitemap() {
   const pages: [string, string][] = [
     ...["/", "/shop", "/wholesale", "/how-to-order", "/shipping", "/returns", "/canada", "/faq", "/about", "/contact"].map((p) => [p, PAGE_UPDATED[p] ?? CONTENT_UPDATED] as [string, string]),
-    ...CATS.map((c) => [`/shop/${c.slug}`, PAGE_UPDATED[`/shop/${c.slug}`] ?? CONTENT_UPDATED] as [string, string]),
-    ...PRODUCTS.map((p) => [`/fruit/${p.slug}`, hasPrice(p) ? "2026-12-30" : P.productGuides(p.slug).length ? LINKS_UPDATED : CONTENT_UPDATED] as [string, string]),
+    ...CATS.map((c) => [`/shop/${c.slug}`, CONTENT_UPDATED] as [string, string]),
+    ...PRODUCTS.map((p) => [`/fruit/${p.slug}`, hasPrice(p) ? "2026-12-30" : P.productGuides(p.slug).length ? LINKS_UPDATED : "2026-12-15"] as [string, string]),
     ["/guides", GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)!],
     ...GUIDES.map((g) => [`/guides/${g.slug}`, guideChanged(g.slug) ? maxDate(g.updated ?? g.published, LINKS_UPDATED) : g.updated ?? g.published] as [string, string]),
     ["/exotic-fruit-delivery", LOCATIONS_UPDATED],
     ...COUNTRIES.map((c) => [`/exotic-fruit-delivery/${c.slug}`, LOCATIONS_UPDATED] as [string, string]),
-    ...REGIONS.map((r) => [`/exotic-fruit-delivery/${r.slug}`, r.slug === "texas" ? "2026-12-30" : maxDate(r.published, LINKS_UPDATED)] as [string, string]),
+    ...REGIONS.map((r) => [`/exotic-fruit-delivery/${r.slug}`, r.country === "US" ? "2026-12-30" : maxDate(r.published, LINKS_UPDATED)] as [string, string]),
     ...CITIES.map((c) => [`/exotic-fruit-delivery/${c.region}/${c.slug}`, CITY_GIFTS_UPDATED] as [string, string]),
   ];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([p, d]) => `<url><loc>${SITE.url}${p}</loc><lastmod>${d}</lastmod></url>`).join("")}</urlset>`,
@@ -202,19 +203,20 @@ async function order(req: Request, env: Env) {
     await env.DB.prepare(`INSERT INTO orders (id, order_number, full_name, email, phone, country, region, address, city, postal, payment, gift_message, notes, items, subtotal_usd) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
       .bind(crypto.randomUUID(), n, o.full_name, o.email, o.phone, o.country, o.region, o.address, o.city, o.postal, o.payment, o.gift, o.notes, JSON.stringify(items), subtotal).run();
 
+    const ca = country === "CA"; // US shop orders ship free; Canada is quoted
     const table = `<table cellpadding="8" style="border-collapse:collapse;font-size:14px;width:100%">${items.map((i) => `<tr style="border-bottom:1px solid #EADFC8"><td>${i.qty} × ${esc(i.name)} <span style="color:#6B6B5E">(${esc(i.pack)})</span></td><td align="right">${money(i.line_usd)}</td></tr>`).join("")}
-<tr><td>Shipping (packed cold)</td><td align="right"><i>quoted by email</i></td></tr><tr><td><b>Fruit subtotal (USD)</b></td><td align="right"><b>${money(subtotal)}</b></td></tr></table>`;
+<tr><td>Shipping (packed cold)</td><td align="right">${ca ? "<i>quoted by email</i>" : "Free"}</td></tr><tr><td><b>${ca ? "Fruit subtotal" : "Total"} (USD)</b></td><td align="right"><b>${money(subtotal)}</b></td></tr></table>`;
     const where = `${o.address}, ${o.city}, ${o.region} ${o.postal}, ${country === "CA" ? "Canada" : "USA"}`;
     await Promise.all([
-      sendEmail(env, env.SALES_EMAIL, `New order ${n} — ${money(subtotal)} + shipping — ${o.full_name} (${o.region}, ${country})`,
-        mail("New order — send the total with shipping", fields([["Order", n], ["Name", o.full_name], ["Email", o.email], ["Phone", o.phone], ["Ship to", where], ["Preferred payment", PAY_LABEL[o.payment]], ["Gift message", o.gift], ["Notes", o.notes]]) + table +
-          `<p style="margin-top:16px">Next step: reply to the customer with the shipping cost, the final total and the payment details for ${esc(PAY_LABEL[o.payment])}. Reference: ${n}.</p>`), o.email),
+      sendEmail(env, env.SALES_EMAIL, `New order ${n} — ${money(subtotal)}${ca ? " + shipping" : " (free US shipping)"} — ${o.full_name} (${o.region}, ${country})`,
+        mail(ca ? "New order — send the total with shipping" : "New order — send the payment details", fields([["Order", n], ["Name", o.full_name], ["Email", o.email], ["Phone", o.phone], ["Ship to", where], ["Preferred payment", PAY_LABEL[o.payment]], ["Gift message", o.gift], ["Notes", o.notes]]) + table +
+          `<p style="margin-top:16px">Next step: reply to the customer with ${ca ? "the shipping cost, the final total and" : `the total (${money(subtotal)}, shipping is free) and`} the payment details for ${esc(PAY_LABEL[o.payment])}. Reference: ${n}.</p>`), o.email),
       sendEmail(env, o.email, `We received your order ${n} — ${SITE.name}`,
         mail("Thank you — we've received your order", `<p>Hello ${esc(o.full_name.split(" ")[0])},</p><p>Thank you for your order <b>${n}</b>. Here's what you ordered:</p>${table}
-<p><b>What happens next:</b> within ${PROMISES.replyHours} we'll email your final total including cold shipping to ${esc(where)}, with the payment details for ${esc(PAY_LABEL[o.payment])}. Nothing is charged before you accept the total. Your fruit is packed and shipped once payment arrives.</p>
+<p><b>What happens next:</b> within ${PROMISES.replyHours} ${ca ? `we'll email your final total including cold shipping to ${esc(where)}, with the payment details for ${esc(PAY_LABEL[o.payment])}. Nothing is charged before you accept the total.` : `we'll email the payment details for ${esc(PAY_LABEL[o.payment])}. Your total is ${money(subtotal)}, with free shipping to ${esc(where)}.`} Your fruit is packed and shipped once payment arrives.</p>
 <p style="font-size:13px">Only pay to payment details sent from ${SITE.email}. We never ask for card numbers or one-time codes.</p><p>Questions? Just reply to this email.</p>`), env.SALES_EMAIL),
     ]);
-    return json({ ok: true, orderNumber: n });
+    return json({ ok: true, orderNumber: n, country });
   });
 }
 

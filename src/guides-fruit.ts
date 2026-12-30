@@ -428,7 +428,7 @@ New to exotic fruits? This list covers 32 of them: what each one looks like, wha
 - **Big and bold:** [soursop](/fruit/soursop) · [durian](/fruit/durian) · [jackfruit](/fruit/jackfruit)
 - **A bit of everything:** [exotic fruit boxes](/shop/fruit-boxes)
 
-We pack fruit cold in Ohio and deliver to the lower 48 US states, Washington DC and Canada. Shipping is quoted by email before you pay.
+We pack fruit cold in Ohio and deliver to the lower 48 US states, Washington DC and Canada. US shipping is free; shipping to Canada is quoted by email before you pay.
 
 ## Mangosteen
 ![Mangosteen with purple shell and white segments](/img/mangosteen.webp)

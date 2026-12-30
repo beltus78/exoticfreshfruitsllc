@@ -32,9 +32,9 @@ export function md(src: string) {
 
 export const FAQ: [string, string][] = [
   ["Where do you deliver?", `Home delivery goes to the lower 48 US states, Washington DC and every Canadian province and territory we can reach by courier. We don't deliver to Alaska, Hawaii or P.O. boxes. Wholesale orders ship by refrigerated freight across the US and Canada.`],
-  ["How much is shipping?", `Shipping depends on where you are and how much you order, so we quote it after you place your order. Within ${PROMISES.replyHours} we email your final total — fruit plus shipping — together with payment instructions. Nothing is charged before you agree to the total.`],
+  ["How much is shipping?", `Shipping is free on shop orders to the lower 48 US states and Washington DC, so the total in your cart is what you pay. For Canada, shipping depends on where you are and how much you order: within ${PROMISES.replyHours} we email your total with shipping, and you decide before paying anything. Wholesale freight is quoted with your order.`],
   ["How is the fruit kept fresh?", `Orders are packed in insulated boxes with cold packs at our warehouse in ${PROMISES.shipsFrom} and ${PROMISES.shipping}.`],
-  ["How do I pay?", `We accept Zelle, Chime, Apple Pay, Cash App and bank transfer. After you order we email your total and the payment details. Your fruit ships once payment arrives. We never ask for card numbers on this site.`],
+  ["How do I pay?", `We accept Zelle, Chime, Apple Pay, Cash App and bank transfer. After you order we email the payment details. Your fruit ships once payment arrives. We never ask for card numbers on this site.`],
   ["Can I order from Canada?", `Yes. Exotic Fresh Fruits ships both home and wholesale orders to Canada. Prices are in US dollars (we show an approximate CAD price for reference). Your quote includes shipping and the import paperwork for fresh produce. See [ordering from Canada](/canada).`],
   ["Do you sell wholesale?", `Yes — grocery stores, restaurants, juice bars, caterers, hotels and resellers can buy by the case or pallet. The minimum wholesale order is $${PROMISES.wholesaleMinUsd.toLocaleString("en-US")}. See [wholesale](/wholesale) for case prices and the quote form.`],
   ["Why do prices say \"from\" on wholesale?", `Produce prices move with the season, the origin and the quality grade. The case price shown is where prices start; we confirm the exact price in your quote before you pay.`],
@@ -48,13 +48,13 @@ export const TERMS = `
 This website is operated by ${SITE.company}, ${addressLine()}, USA. Email: ${SITE.email}.
 
 ## Orders and prices
-Prices are in US dollars. Placing an order is a request to buy: within ${PROMISES.replyHours} we email you the final total including shipping, and the order is confirmed when you accept that total and pay. Fresh produce prices and availability change with the season; if an item is unavailable we will tell you before you pay and offer a substitute or remove it.
+Prices are in US dollars. Placing an order is a request to buy: within ${PROMISES.replyHours} we email you the payment details, and the order is confirmed when you pay. For US shop orders, shipping is free and the total is the one shown at checkout. For Canada, our email gives the final total including shipping, for you to accept before paying. Fresh produce prices and availability change with the season; if an item is unavailable we will tell you before you pay and offer a substitute or remove it.
 
 ## Payment
 We accept Zelle, Chime, Apple Pay, Cash App and bank transfer (ACH or wire). Payment details are sent only by email from ${SITE.email}. Orders are held for ${PROMISES.holdHours} hours while payment arrives.
 
 ## Delivery
-We deliver to the lower 48 US states, Washington DC and Canada. Risk passes to you on delivery. Please make sure someone can bring the box inside promptly — fresh fruit should not be left outside in heat or frost.
+We deliver to the lower 48 US states, Washington DC and Canada. Shipping is free on shop orders to the lower 48 states and Washington DC. Shipping to Canada and wholesale freight are quoted. Risk passes to you on delivery. Please make sure someone can bring the box inside promptly — fresh fruit should not be left outside in heat or frost.
 
 ## Damaged or missing fruit
 Contact us within 24 hours of delivery with photos. We replace or refund affected items. Because fruit is perishable, we can't accept returns of fruit that arrived in good condition. See the full [refund and return policy](/returns).
@@ -85,7 +85,7 @@ Please open your box as soon as it arrives, so you can check the fruit in time.
 Fresh fruit is perishable, so we don't accept returns of fruit that arrived in good condition. Some fruit, such as papaya, soursop and mangoes, is shipped slightly firm and finishes ripening at home. That is normal and not damage. Each product page explains how to tell when the fruit is ready.
 
 ## Cancelling an order
-Placing an order doesn't charge you. We email your final total, including shipping, and the order is confirmed only when you accept that total and pay. If you change your mind before paying, email us or simply don't pay, and you owe nothing. Orders are held for ${PROMISES.holdHours} hours while payment arrives.
+Placing an order doesn't charge you. We email the payment details (and, for Canada, your total with shipping), and the order is confirmed only when you pay. If you change your mind before paying, email us or simply don't pay, and you owe nothing. Orders are held for ${PROMISES.holdHours} hours while payment arrives.
 
 ## Unavailable items
 If an item turns out to be unavailable, we tell you before you pay and offer a substitute or remove it from your order.

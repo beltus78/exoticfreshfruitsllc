@@ -169,6 +169,9 @@ Every SEO change goes here (newest first): date, what changed, why.
 - Checkout: button is "Place order", refund policy linked, gift message field now stays hidden until "This is a gift" is ticked.
 - Checks: `npm run check`, `npm test` 5/5, every sitemap URL 200 locally, test order completed in a browser locally.
 
+## 2026-12-30 — Free US shipping (client decision)
+- Shop orders to the lower 48 + DC ship free. Every page, the cart, order emails and the product feed now say so; US checkout shows a real total. Canada is still quoted by email, wholesale freight is still quoted.
+
 ## 2026-12-30 — Search Demand and Competitor Watch rows (project thread)
 - Sheet rows: Search Demand 8, 9, 125, 213–217; Competitor Watch 29, 78, 124–126. Competitor Watch 77 (subscription box) waits for Beltus: no recurring orders are offered, so none were advertised.
 - /guides/exotic-fruits-list-names-and-how-to-eat-them: buy block near the top, 13 photos + 8 of our illustrations, grown from 14 to 32 fruits (22 sold, 10 "worth knowing" marked as not sold), 4 FAQs, title "Exotic Fruits List: 32 Names, Pictures & How to Eat Them".

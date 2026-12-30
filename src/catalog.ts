@@ -41,7 +41,7 @@ Juice bars, restaurants and grocers can buy [bulk tropical fruit](/wholesale) by
     intro: "Mixed exotic fruit boxes in three sizes, hand-packed tropical fruit baskets and a deluxe 25-variety collection. Order for yourself or add a gift message.",
     more: `
 ## Send fruit online as a gift
-Ordering a fruit box online works the same way as ordering fruit for yourself: pick a box or basket, enter the recipient's address at checkout (anywhere in the lower 48 US states, Washington DC or Canada) and add your gift message. We pack it cold in Ohio and email you the final total, including shipping, before anything is charged — see [how ordering works](/how-to-order).
+Ordering a fruit box online works the same way as ordering fruit for yourself: pick a box or basket, enter the recipient's address at checkout (anywhere in the lower 48 US states, Washington DC or Canada) and add your gift message. Shipping is free within the lower 48 states and DC, and shipping to Canada is quoted by email before you pay. We pack it cold in Ohio — see [how ordering works](/how-to-order).
 
 ## What's in each fruit box and basket?
 - **[Tropical discovery box — small](/fruit/tropical-discovery-box-small):** 6–8 varieties, about 6 lb. A seasonal mix such as mangosteen, rambutan, dragon fruit, passion fruit, guava and honey mangoes, for one or two people.
@@ -68,7 +68,7 @@ Need something the shop doesn't list? We build gifts and bulk boxes to order, pr
       ["What comes in an exotic fruit box?", "A seasonal mix. The small box has 6–8 varieties, the medium 10–12, the large 14–16 and the deluxe collection 25 or more. Mangosteen, rambutan, dragon fruit, passion fruit, guava, lychee and star fruit are typical, depending on what is in season."],
       ["Do you have an exotic fruit subscription box?", "There is no subscription on this site. Every exotic fruit box is a one-time order, so nothing renews and nothing is charged automatically. If you'd like fruit again, place a new order; because contents follow the season, the next box is usually different."],
       ["What is the difference between a fruit box and a fruit basket?", "A box is chosen for variety and is best for tasting new fruit. A basket is hand-packed to be displayed and given, in a basket the recipient can keep."],
-      ["Where do you deliver fruit boxes?", "To street addresses in the lower 48 US states, Washington DC and Canada. We don't deliver to Alaska, Hawaii or P.O. boxes. Shipping is quoted by email after you order, before you pay anything."],
+      ["Where do you deliver fruit boxes?", "To street addresses in the lower 48 US states, Washington DC and Canada. We don't deliver to Alaska, Hawaii or P.O. boxes. Shipping is free in the US; for Canada it is quoted by email before you pay anything."],
     ],
   },
   {

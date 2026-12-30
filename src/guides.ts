@@ -29,7 +29,7 @@ Sometimes spelled mongosteen, mangostine, mangustine, mangostien or mangostein, 
 - **[Mangosteen box (bulk)](/fruit/mangosteen-box)** — a full box for a family, a party or a gift; we confirm the weight with your quote.
 - **[Tropical discovery boxes](/shop/fruit-boxes)** — mangosteen together with rambutan, dragon fruit, passion fruit and other seasonal fruit.
 
-Every order is packed cold in Perrysburg, Ohio. We deliver to street addresses in the lower 48 US states, Washington DC and across Canada (no Alaska, Hawaii or P.O. boxes). Shipping is quoted by email after you order — see [how ordering works](/how-to-order).
+Every order is packed cold in Perrysburg, Ohio. We deliver to street addresses in the lower 48 US states, Washington DC and across Canada (no Alaska, Hawaii or P.O. boxes). US shipping is free, and shipping to Canada is quoted by email before you pay — see [how ordering works](/how-to-order).
 
 ## What does mangosteen taste like?
 Mangosteen tastes sweet and gently tangy, with notes of peach, lychee, pineapple and a hint of vanilla. The white segments are soft and very juicy, so they melt in your mouth rather than crunch. A ripe mangosteen is clearly sweet but never heavy or sugary, because a light, fresh acidity balances it.
@@ -94,7 +94,7 @@ Ready to taste the queen of fruits? Order [fresh mangosteen](/fruit/mangosteen) 
       ["Can you eat the mangosteen rind or seeds?", "No. The purple rind is tough and very bitter, and its juice stains. Eat only the white segments and leave the firm seeds that sit in the larger segments."],
       ["When is mangosteen season?", "Thai mangosteen is mainly harvested from late spring through summer; Mexican, Central American and Puerto Rican fruit comes mostly in summer and fall. Winter supply is smaller and changes week to week."],
       ["How do you know if a mangosteen is ripe?", "Look for a deep, even purple shell and a fresh green cap, and press gently: a ripe mangosteen gives slightly. A rock-hard shell usually means the fruit is old and dry inside."],
-      ["Do you deliver mangosteen to my state or to Canada?", "We deliver to street addresses in the lower 48 US states, Washington DC and across Canada, packed cold in Ohio. We can't ship to Alaska, Hawaii or P.O. boxes. Shipping is quoted by email after you order."],
+      ["Do you deliver mangosteen to my state or to Canada?", "We deliver to street addresses in the lower 48 US states, Washington DC and across Canada, packed cold in Ohio. We can't ship to Alaska, Hawaii or P.O. boxes. US shipping is free, and shipping to Canada is quoted by email before you pay."],
     ],
   },
   {
@@ -283,7 +283,7 @@ Large or strong-smelling fruit such as durian and jackfruit is best for an adven
 1. **Choose the gift** and add it to your cart.
 2. **Enter the recipient's street address** at checkout — anywhere in the lower 48 US states, Washington DC or Canada (no Alaska, Hawaii, P.O. boxes or freight forwarders).
 3. **Tick "This is a gift"** and write your message (up to 400 characters). Add any date you're aiming for in the order notes.
-4. **Get your total by email.** Within one business day we email the final total including shipping. Nothing is charged before that.
+4. **Get the payment details by email.** Within one business day we email how to pay. US shipping is free, so your total is the one shown at checkout. For Canada we email the total with shipping first.
 5. **Pay** by Zelle, Chime, Apple Pay, Cash App or bank transfer. The gift is packed cold in Perrysburg, Ohio once payment arrives.
 
 Full details are on [how to order](/how-to-order). Canadian recipients get the same boxes and baskets; prices are in US dollars with an approximate Canadian-dollar figure, and shipping to Canada is included in the quote we email — see [ordering from Canada](/canada).
@@ -396,7 +396,7 @@ Ordering tropical fruit online can feel like a leap of faith. Will a mangosteen 
 ## How exotic fruit delivery works, step by step
 We keep the process simple and we don't charge anything until you have seen the full total.
 - **1. Choose your fruit.** Add single fruits, [tropical discovery boxes](/shop/fruit-boxes) or gift baskets to your cart from the [shop](/shop), then place the order. No payment is taken at this point.
-- **2. Get your total by email.** Within one business day we email your final total, fruit plus shipping to your address, with payment instructions. Shipping is worked out for your order rather than charged as a flat fee, because cold shipping depends on your distance from Ohio and the size of your box.
+- **2. Get the payment details by email.** Shipping is free to the lower 48 states and Washington DC, so the total at checkout is what you pay. For Canada, we work out shipping for your address and box size and email you the full total. Either way you hear from us within one business day.
 - **3. Pay the way that suits you.** We accept Zelle, Chime, Apple Pay, Cash App and bank transfer. Payment details only ever come by email with your order number, and we hold your order for 48 hours while payment arrives.
 - **4. We pack it cold.** Your fruit is hand-packed at our Perrysburg warehouse in an insulated box with cold packs.
 - **5. We ship and send tracking.** After payment, we ship on the next available shipping day with the carrier service that suits the distance, and we email you the tracking number.
@@ -460,7 +460,7 @@ Exotic fruit delivery works the same way for gifts. Choose a box or basket from 
 Our [exotic fruit gift box guide](/guides/exotic-fruit-gift-box-holiday-guide) helps you choose between boxes and baskets. Ordering for a business or by the case? Use the [wholesale quote form](/wholesale) instead.
 
 ## Order exotic fruit for delivery
-Browse the [shop](/shop), add the fruit or box you want and place your order. Within one business day we email your total, including shipping, so you know exactly what you're paying before anything is charged.`,
+Browse the [shop](/shop), add the fruit or box you want and place your order. US shipping is free, so the total you see at checkout is what you pay. For Canada we email your total with shipping first. Payment details follow by email within one business day.`,
   },
 ];
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));

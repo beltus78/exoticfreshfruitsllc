@@ -25,7 +25,8 @@ export const PROMISES = {
   wholesaleMinUsd: 1000, // minimum wholesale order value
   shipsFrom: "Perrysburg, Ohio",
   shipping: "shipped with the carrier service that suits the distance",
-  replyHours: "one business day", // we reply to every order with the final total within this time
+  // Shipping (client decision 2026-12-30): shop orders ship free to the lower 48 + DC; Canada and wholesale freight are quoted. The Google listing is US only.
+  replyHours: "one business day", // we reply to every order with payment details (and the shipping quote for Canada) within this time
   holdHours: 48, // an order is held this long while payment arrives
 };
 

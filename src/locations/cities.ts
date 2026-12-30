@@ -141,7 +141,7 @@ Juice bars, restaurants, caterers, corporate cafeterias and grocers can buy by t
 Austin loves food trends, and exotic fruit fits right in — in açaí-style bowls, craft cocktails and food-truck desserts. North Austin's Asian markets and East Austin's Mexican groceries carry some tropical fruit, but much of it is hard to find on a regular basis.
 
 ## Fresh fruit delivery in Austin
-One order can cover the whole fruit bowl. Add [strawberries](/fruit/strawberries), [blueberries](/fruit/blueberries), [Valencia oranges](/fruit/valencia-oranges), [limes](/fruit/limes) and [honey mangoes](/fruit/ataulfo-mangoes) from the [everyday fruit](/shop/everyday-fruit) aisle to the exotic fruit you came for. Everything is packed cold together at our Ohio warehouse, and your emailed total shows shipping to your Austin address before you pay.
+One order can cover the whole fruit bowl. Add [strawberries](/fruit/strawberries), [blueberries](/fruit/blueberries), [Valencia oranges](/fruit/valencia-oranges), [limes](/fruit/limes) and [honey mangoes](/fruit/ataulfo-mangoes) from the [everyday fruit](/shop/everyday-fruit) aisle to the exotic fruit you came for. Everything is packed cold together at our Ohio warehouse, and shipping to your Austin address is free on shop orders.
 
 ## What Austin orders
 - **[Passion fruit](/fruit/passion-fruit) and [dragon fruit](/fruit/dragon-fruit):** for smoothie bowls, margaritas and mocktails.
