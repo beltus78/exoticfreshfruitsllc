@@ -123,6 +123,8 @@ export const PRODUCTS: Product[] = [
     eat: "Nick the skin with your thumbnail or a small knife, peel it away and eat the white fruit around the seed. Don't eat the seed.",
     keep: "Refrigerate in the bag and eat within 4–5 days. The 'hairs' darken first — the fruit inside stays fresh longer." },
   { slug: "lychee", name: "Lychee", cat: "exotic-fruit", img: "lychee", pack: "1 lb", price: 11.99, origin: "Mexico, Florida or imported (by season)", season: "Late spring and summer; imported off-season",
+    seoTitle: "Buy Fresh Lychee Fruit Online — Imported, US & Canada",
+    seoDesc: "Where to buy fresh lychee: order imported or US-grown lychee fruit online in 1 lb packs, packed cold in Ohio for the lower 48, DC and Canada.",
     blurb: "Perfumed, translucent fruit in a bumpy pink-red shell.",
     taste: "Very sweet with a rose-like perfume and crisp, juicy flesh.",
     eat: "Peel the thin shell with your fingers and eat around the shiny brown seed. Great in cocktails, fruit salads and with ice cream.",

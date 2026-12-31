@@ -183,3 +183,8 @@ Every SEO change goes here (newest first): date, what changed, why.
 - Austin: title "Fresh & Exotic Fruit Delivery in Austin, TX", fresh fruit section, 2 FAQs, link from Texas. All 35 city pages got their own gift idea (src/locations/gifts.ts). Delivery guide links 18 cities.
 - Mangosteen guide and product: "mangustine" added to the spellings line.
 - Code: mini-markdown pictures (`![alt](/img/x.webp)` alone on a line); `Cat.h1`, `Cat.faq`, `City.title`, `City.faq`. styles.css ?v=7.
+
+## 2027-01-01 — Snippet rewrite: /fruit/lychee (low CTR)
+- Search Console (Dec 2026): /fruit/lychee 733 impressions, 0 clicks, avg position 12; queries "where to buy imported lychee", "where to buy magnificent lychee", "lychee fruit".
+- Title "Lychee — Buy Online, Delivered Fresh | Exotic Fresh Fruits" → "Buy Fresh Lychee Fruit Online — Imported, US & Canada" (seoTitle). Description → "Where to buy fresh lychee: order imported or US-grown lychee fruit online in 1 lb packs, packed cold in Ohio for the lower 48, DC and Canada." (141 chars, seoDesc). H1, URL, price, origin text unchanged; no shipping fee, delivery time or health claim.
+- Checks: `npm run check`, `npm test` 5/5; local page 200, one H1, canonical OK. IndexNow ping after deploy.
