@@ -44,7 +44,7 @@ Eat the segments chilled with a spoon, or use the pulp in drinks and desserts.
 - **Freezing:** scoop out the pulp, remove the seeds, and freeze it in bags. Frozen pulp keeps for months and is perfect for drinks.
 
 ## Where to buy soursop
-Fresh soursop is mostly found in Latin American, Caribbean and Asian markets, and only some of the year. We source [fresh soursop](/fruit/soursop) from Mexico, Colombia or the Caribbean and deliver it packed cold to the lower 48 US states and Canada — see our [delivery areas](/exotic-fruit-delivery). For other creamy tropical fruit, try [mangosteen](/guides/what-is-mangosteen-and-how-to-eat-it) or a [tropical discovery box](/shop/fruit-boxes).`,
+Fresh soursop is mostly found in Latin American, Caribbean and Asian markets, and only some of the year. We source [fresh soursop](/fruit/soursop) from Mexico, Colombia or the Caribbean and deliver it packed cold to the lower 48 US states and Canada — see our [delivery areas](/exotic-fruit-delivery), or read [where to buy soursop in the US and Canada](/guides/where-to-buy-soursop-guanabana) for every option, fresh and frozen. For other creamy tropical fruit, try [mangosteen](/guides/what-is-mangosteen-and-how-to-eat-it) or a [tropical discovery box](/shop/fruit-boxes).`,
   },
   {
     slug: "how-to-eat-passion-fruit",

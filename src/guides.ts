@@ -462,5 +462,88 @@ Our [exotic fruit gift box guide](/guides/exotic-fruit-gift-box-holiday-guide) h
 ## Order exotic fruit for delivery
 Browse the [shop](/shop), add the fruit or box you want and place your order. US shipping is free, so the total you see at checkout is what you pay. For Canada we email your total with shipping first. Payment details follow by email within one business day.`,
   },
+  {
+    slug: "where-to-buy-soursop-guanabana",
+    title: "Where to Buy Soursop (Guanábana) in the US & Canada",
+    description: "Can you buy soursop in the US? Where to find fresh guanábana and frozen pulp, the names to search for, how to pick a good fruit and how to order it online.",
+    published: "2027-01-01",
+    img: "soursop",
+    body: `
+Yes, you can buy soursop in the US and Canada — it just takes a little more looking than a mango or a pineapple. Fresh soursop is a large, spiny green fruit with creamy white flesh, and it is a favorite in Latin American, Caribbean, West African and Southeast Asian kitchens. Because the ripe fruit is soft and doesn't keep long, most stores never stock it, and the ones that do often have it only part of the year. This guide explains where to buy soursop, fresh or frozen, what to look for and how to get a whole fruit delivered.
+
+## Buy soursop online
+- **[Fresh soursop, 1 whole fruit](/fruit/soursop)** (about 2–3 lb) — from Mexico, Colombia or the Caribbean, depending on the season.
+- **[Frozen soursop (guanábana) pulp](/fruit/frozen-soursop-pulp)** — seedless pulp for juice, batidos and ice cream, sourced to order in retail packs or food-service cases.
+- **[Tropical discovery boxes](/shop/fruit-boxes)** — mixed boxes where soursop sometimes appears among the seasonal specials.
+
+Every order is packed cold in Perrysburg, Ohio, and delivered to street addresses in the lower 48 US states, Washington DC and across Canada (no Alaska, Hawaii or P.O. boxes). See [how ordering works](/how-to-order) for the steps.
+
+## Search for soursop under all its names
+Half the trouble of finding soursop is that it is sold under many names. If a store or website has nothing under "soursop", try:
+- **Guanábana** (or guanabana) — the Spanish name, used in most Latin American markets.
+- **Graviola** — the Brazilian Portuguese name.
+- **Guyabano** — the Filipino name, common in Filipino and Asian grocery stores.
+- **Corossol** — the French and Haitian Creole name, used in Caribbean and Quebec shops.
+- **Mãng cầu xiêm** — the Vietnamese name.
+
+Don't mix it up with **sweetsop** (sugar apple) or **cherimoya**, which are relatives with bumpy, scaly skin rather than soft spines. They taste different and are sold separately — see [cherimoya](/fruit/cherimoya) if that's what you are after.
+
+## Where to buy soursop in the US
+**Latin American and Caribbean markets.** Neighborhood tiendas, Caribbean grocers and larger Hispanic supermarket chains are the most likely places to find whole fresh soursop, usually near the papaya and mamey. Supply comes and goes, so ask the produce manager when the next delivery arrives.
+
+**Asian supermarkets.** Filipino, Vietnamese and pan-Asian supermarkets often carry guyabano fresh or frozen, especially in cities with large communities.
+
+**Regular supermarkets.** A few regional chains list fresh soursop in some stores, mostly in the South and Southwest, but it is rarely a permanent item. In most of the Midwest and Northeast you are unlikely to see it at all.
+
+**The freezer aisle.** Frozen guanábana pulp is by far the easiest form to find. Latin American brands sell it in small retail packs, and it is available all year.
+
+**Online.** Ordering online is the simplest option if you live far from a large Latin or Caribbean community. Look for a seller who ships whole fruit cold, tells you where it comes from and explains what to do if it arrives damaged.
+
+## Where to buy soursop in Canada
+In Canada, fresh soursop turns up mostly in Caribbean, Latin American and Asian grocers in Toronto, Montreal and Vancouver, where you may also see it labeled corossol or guanábana. Outside those cities, frozen pulp is the common form. We deliver fresh soursop across Canada too; shipping to Canadian addresses is quoted by email before you pay — read more on our [Canada page](/canada).
+
+## Fresh soursop or frozen pulp?
+Both are the same fruit, but they suit different uses.
+- **Choose fresh soursop** when you want to eat the segments with a spoon, serve it to guests, or make drinks with the fullest flavor. A whole fruit gives you a good amount of pulp once the seeds and skin are removed.
+- **Choose frozen pulp** for regular juice, batidos, smoothies, popsicles and ice cream. It is already seeded, it keeps for months in the freezer and you can thaw only what you need.
+
+Many households do both: a fresh fruit when it's in season and frozen pulp the rest of the year. Juice bars and restaurants usually rely on frozen pulp for steady supply and buy fresh fruit for specials.
+
+## How to choose a good soursop
+Whether you buy in a store or open a delivery box, look for:
+- **Shape:** an even heart or oval shape. Lopsided fruit often has underdeveloped flesh on one side.
+- **Skin:** green to yellowish green, with no large black patches, mold or split skin. A few brown marks on the spines are normal.
+- **Feel:** a firm fruit is fine — soursop ripens after picking. Avoid fruit that is very soft in one spot and hard elsewhere, or that leaks juice.
+- **Smell:** a ripe fruit smells sweet and fruity; a sour, fermented smell means it is past its best.
+
+Soursop is usually shipped firm so it survives the trip, then finishes ripening on your counter. It's ready when it gives to gentle pressure like a ripe avocado and the spines feel soft. Our guide on [how to eat soursop](/guides/how-to-eat-soursop) shows how to tell when it's ripe, how to cut it and how to remove the seeds.
+
+## When is soursop in season?
+Soursop is available most of the year from different growing regions, with the best supply in spring. Fruit from Mexico, Colombia and the Caribbean fills the gaps as one region's harvest ends and another begins, but there can still be weeks with little fresh fruit. Our [exotic fruit season calendar](/guides/exotic-fruit-season-calendar) shows what is at its peak each month.
+
+## What to ask before you buy soursop online
+A good seller answers these questions clearly:
+- **Where does the fruit come from** this week?
+- **How is it packed?** Soursop bruises easily, so it should travel cold and well padded.
+- **Will it arrive ripe or firm?** Firm is normal; you should know to let it ripen.
+- **What happens if it arrives damaged?** With us, email sales@exoticfreshfruitsllc.com within 24 hours of delivery with photos and we replace or refund the affected fruit — see our [returns policy](/returns).
+
+Once it arrives, keep a firm fruit at room temperature, out of the sun, and check it every day. When it softens, eat it within a day or two or scoop out the pulp, remove the seeds and freeze it. Our guide to [storing and ripening tropical fruit](/guides/how-to-store-and-ripen-tropical-fruit) has more tips.
+
+A note on what this guide covers: you'll also see soursop leaf teas and supplements sold online. This guide is about the fruit as food only.
+
+## Buying soursop for a business
+Juice bars, Latin and Caribbean restaurants, bakeries and ice cream makers can order fresh soursop and frozen guanábana pulp by the case together with other tropical fruit. Send your list on the [wholesale quote form](/wholesale) and we reply with a written quote, or read our guide to [wholesale fruit for juice bars and smoothie shops](/guides/wholesale-fruit-for-juice-bars-and-smoothie-shops).
+
+## Order fresh soursop
+Ready to try it? Order a [fresh soursop](/fruit/soursop) or ask a price for [frozen guanábana pulp](/fruit/frozen-soursop-pulp), and browse more [exotic and tropical fruit](/shop/exotic-fruit) in our shop. We email your order confirmation and payment details within one business day.`,
+    faq: [
+      ["Can you buy soursop in the US?", "Yes. Fresh soursop is sold in many Latin American, Caribbean and Asian markets and online, though supply varies through the year. Frozen guanábana pulp is easier to find and available all year."],
+      ["What is soursop called in Spanish?", "Guanábana. It is also called graviola in Brazil, guyabano in the Philippines and corossol in French-speaking countries."],
+      ["Why is soursop hard to find?", "Ripe soursop is soft, bruises easily and only keeps a day or two, so most supermarkets don't stock it. It is usually sold firm and left to ripen at home."],
+      ["Is frozen soursop pulp as good as fresh?", "For drinks, batidos and ice cream, frozen pulp works very well and saves you seeding the fruit. For eating with a spoon, fresh soursop has the best texture."],
+      ["Do you deliver soursop to Canada?", "Yes. We deliver fresh soursop to street addresses across Canada. Shipping to Canada is quoted by email before you pay."],
+    ],
+  },
 ];
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));
